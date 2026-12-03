@@ -19,7 +19,8 @@ import { citedAnswer } from "../../lib/chat/sources";
 import { withArchive } from "../../lib/profile/archive";
 import { judgeBinary, loadEnv } from "./judge";
 
-type Golden = { id: string; kind: string; q: string; expect: string[][]; forbid: string[] };
+/** `turns` are earlier user questions asked first on the same thread; `q` is the graded follow-up. */
+type Golden = { id: string; kind: string; q: string; turns?: string[]; expect: string[][]; forbid: string[] };
 type Part = { type: string; state?: string; toolName?: string; output?: unknown };
 type Row = {
   id: string; kind: string; q: string; answer: string; raw: string; tools: string[];
@@ -34,14 +35,16 @@ const ONLY = process.env.EVAL_ONLY?.split(",").filter(Boolean);
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 3);
 const JUDGE = process.env.EVAL_JUDGE !== "0";
 
-async function ask(question: string): Promise<{ raw: string; parts: Part[]; ms: number; ttftMs: number | null }> {
+type Turn = { role: "user" | "assistant"; text: string };
+
+async function ask(question: string, prior: readonly Turn[] = [], threadId = `eval${crypto.randomUUID().replaceAll("-", "")}`): Promise<{ raw: string; parts: Part[]; ms: number; ttftMs: number | null }> {
   const started = performance.now();
   const response = await fetch(`${URL_BASE}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      threadId: `eval${crypto.randomUUID().replaceAll("-", "")}`,
-      messages: [{ id: crypto.randomUUID(), role: "user", parts: [{ type: "text", text: question }] }],
+      threadId,
+      messages: [...prior, { role: "user" as const, text: question }].map((turn) => ({ id: crypto.randomUUID(), role: turn.role, parts: [{ type: "text", text: turn.text }] })),
     }),
   });
   if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
@@ -117,7 +120,13 @@ function score(item: Golden, answer: string): Pick<Row, "recall" | "violation" |
 
 async function runOne(item: Golden): Promise<Row> {
   try {
-    const { raw, parts, ms, ttftMs } = await ask(item.q);
+    const threadId = `eval${crypto.randomUUID().replaceAll("-", "")}`;
+    const prior: Turn[] = [];
+    for (const earlier of item.turns ?? []) {
+      const turn = await ask(earlier, prior, threadId);
+      prior.push({ role: "user", text: earlier }, { role: "assistant", text: turn.raw.trim() ? citedAnswer(turn.parts, turn.raw).answer : "" });
+    }
+    const { raw, parts, ms, ttftMs } = await ask(item.q, prior, threadId);
     const answer = raw.trim() ? citedAnswer(parts, raw).answer : "";
     const graded = await judge(item.q, answer, evidenceOf(parts));
     return { id: item.id, kind: item.kind, q: item.q, answer, raw, tools: parts.map((part) => part.toolName ?? part.type), ms: Math.round(ms), ttftMs: ttftMs === null ? null : Math.round(ttftMs), ...score(item, answer), ...graded };

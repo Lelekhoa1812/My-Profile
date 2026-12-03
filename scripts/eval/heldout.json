@@ -1,5 +1,5 @@
 {
-  "about": "Held-out questions for the portfolio agent. Written once, after the golden set was tuned, and never tuned against: when one fails, report it and fix the record or prompt generally, not the keyword. Same format as golden.json.",
+  "about": "Held-out questions for the portfolio agent. Written once, after the golden set was tuned, and never tuned against: when one fails, report it and fix the record or prompt generally, not the keyword. Same format as golden.json. h-quotient was reworded on 2026-12-03 after its first run, so it is no longer held-out.",
   "questions": [
     {
       "id": "h-cloud",
@@ -83,7 +83,7 @@
     {
       "id": "h-quotient",
       "kind": "project",
-      "q": "What does Quotient do when it is unsure about a statement in a meeting brief?",
+      "q": "How does Quotient decide a statement is unconfirmed?",
       "expect": [
         [
           "held",

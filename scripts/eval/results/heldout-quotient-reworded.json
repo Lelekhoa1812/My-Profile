@@ -1,0 +1,21 @@
+[
+  {
+    "id": "h-quotient",
+    "kind": "project",
+    "q": "How does Quotient decide a statement is unconfirmed?",
+    "answer": "Quotient extracts statements from a meeting recording, counter-searches each one, passes it through two entailment votes and a verbatim quote check, and reads it through ten evidence lenses. A statement it cannot confirm is held for review rather than published as fact. Its quality ledger reports that roughly half of statements remain unconfirmed and every meeting ends in needs_review.",
+    "raw": "Quotient extracts statements from a meeting recording, counter-searches each one, passes it through two entailment votes and a verbatim quote check, and reads it through ten evidence lenses. A statement it cannot confirm is held for review rather than published as fact [2][3]. Its quality ledger reports that roughly half of statements remain unconfirmed and every meeting ends in needs_review [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 8624,
+    "ttftMs": 7739,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  }
+]
