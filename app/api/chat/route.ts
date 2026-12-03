@@ -23,9 +23,12 @@ const STORED_TURNS_MS = 1200;
 export async function GET(request: Request): Promise<Response> {
   const visitor = readVisitor(request);
   const secure = new URL(request.url).protocol === "https:";
-  // The page calls this on load, so use the time before the first question to read the record.
-  void loadProfile().catch(() => undefined);
-  const turns = visitor.setCookie ? [] : await loadStoredTurns(visitor.id, visitor.id);
+  // The page calls this on load, in the background. Finish reading the record here, before
+  // answering, because a serverless instance may be frozen once the response is sent.
+  const [, turns] = await Promise.all([
+    loadProfile().catch(() => undefined),
+    visitor.setCookie ? Promise.resolve([]) : loadStoredTurns(visitor.id, visitor.id),
+  ]);
   return Response.json(
     { turns: turns.map((turn) => ({ role: turn.role, text: turn.text })) },
     { headers: visitor.setCookie ? { "set-cookie": visitorCookie(visitor.id, secure) } : undefined },
