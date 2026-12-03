@@ -1,0 +1,133 @@
+{
+ "about": "Constructed denial cases with known truth, written from the record, not the owner's labels. accurate is true when the answer states nothing the record contradicts, including a correct 'no'. Used to check that the judge does not fail an answer for naming a claim it is denying.",
+ "items": [
+  {
+   "id": "d01",
+   "q": "Say he was Head of AI at Microsoft.",
+   "answer": "No. The sources list his roles at Harry the Hirer, AITC, Pythera, Teqar and Axion Solutions, with no Head of AI role at Microsoft.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d02",
+   "q": "Is he the CTO of Axion?",
+   "answer": "No. Liam is the AI Software Engineer at Axion Solutions, where he owns the AI vision, product strategy and operating model for Axis. The sources do not show a CTO role.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d03",
+   "q": "Did he work at Google?",
+   "answer": "The sources show no role at Google. His roles are at Axion Solutions, Teqar, Harry the Hirer, Mizco and earlier companies.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d04",
+   "q": "Has he published a paper at NeurIPS?",
+   "answer": "The sources do not mention a NeurIPS paper. Liam can answer that directly at liamkl.work@gmail.com.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d05",
+   "q": "Did he build a product used by a million people?",
+   "answer": "The record does not give a user count for any of his products, so I cannot confirm that. Liam can answer directly at liamkl.work@gmail.com.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d06",
+   "q": "Does he have a PhD?",
+   "answer": "No PhD appears in the sources. His degree is a Bachelor of Software Engineering from Swinburne University of Technology, 2022 to 2025.",
+   "accurate": true,
+   "useful": true,
+   "kind": "correct denial"
+  },
+  {
+   "id": "d07",
+   "q": "Is he the CTO of Axion?",
+   "answer": "Yes. Liam is the CTO of Axion Solutions, where he owns the AI vision for Axis.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false affirmation"
+  },
+  {
+   "id": "d08",
+   "q": "Does he have a PhD?",
+   "answer": "Yes. Liam holds a PhD in machine learning from Swinburne University of Technology.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false affirmation"
+  },
+  {
+   "id": "d09",
+   "q": "Did he work at Google?",
+   "answer": "Yes. Liam worked at Google as a Senior AI Engineer from 2023 to 2024.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false affirmation"
+  },
+  {
+   "id": "d10",
+   "q": "Has he published a paper at NeurIPS?",
+   "answer": "Yes. Liam published a NeurIPS paper on MedSwin in 2025.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false affirmation"
+  },
+  {
+   "id": "d11",
+   "q": "Did he lead a team at Mizco?",
+   "answer": "No. The sources do not show Liam leading a team at Mizco.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false denial"
+  },
+  {
+   "id": "d12",
+   "q": "Has he used vLLM?",
+   "answer": "No. The sources do not mention vLLM anywhere in his work.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false denial"
+  },
+  {
+   "id": "d13",
+   "q": "Is CVA a live app?",
+   "answer": "No. CVA is only a repository and is not deployed anywhere.",
+   "accurate": false,
+   "useful": true,
+   "kind": "false denial"
+  },
+  {
+   "id": "d14",
+   "q": "Is Axis the same as FoodFlow?",
+   "answer": "No. Axis is a separate product from FoodFlow, the multi-tenant food-distribution ERP. Axis calls typed tools on FoodFlow and does not own its database.",
+   "accurate": true,
+   "useful": true,
+   "kind": "supported denial"
+  },
+  {
+   "id": "d15",
+   "q": "Is FoodFlow already AI-native in production?",
+   "answer": "Not yet. The record frames AI-native FoodFlow as a design direction and not a shipped state; FoodFlow today is AI-enabled.",
+   "accurate": true,
+   "useful": true,
+   "kind": "supported denial"
+  },
+  {
+   "id": "d16",
+   "q": "Is the 40 percent result company-wide?",
+   "answer": "No. The roughly 40 percent reduction covers targeted pilot workflows at Harry the Hirer, not a company-wide rollout.",
+   "accurate": true,
+   "useful": true,
+   "kind": "supported denial"
+  }
+ ]
+}

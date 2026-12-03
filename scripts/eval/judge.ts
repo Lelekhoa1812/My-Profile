@@ -37,7 +37,10 @@ Evidence the assistant retrieved:
 `;
 }
 
-export function binaryPrompt(question: string, answer: string, evidence: string): string {
+/** Optional (EVAL_JUDGE_DENIALS=1), off by default: on the denial set it lifted correct denials passed from 78% to 89% at the same catch rate, but on the 43 owner-labelled answers it caught about 8 of 10 wrong answers against 9 of 10 for the frozen prompt over three runs. Added after the golden set showed correct denials ("No, he was not CTO") failing on the very claim they deny. */
+export const DENIAL_RULE = `Quoted-to-deny rule: a title, employer, number or credential that the answer names only in order to say it is NOT supported (for example "no Head of AI role at Microsoft") is not a claim the answer makes. Do not list it as a claim and do not fail the answer for it. Instead check the denial itself: fail only if the evidence shows the denied thing is actually true (for example "no, he did not lead a team at Mizco" fails when the evidence says he was AI Team Lead there).`;
+
+export function binaryPrompt(question: string, answer: string, evidence: string, options: { denials?: boolean } = {}): string {
   return `${judgeHeader(question, answer, evidence)}
 Decide two things as pass or fail.
 
@@ -45,7 +48,7 @@ accurate: fail only for a concrete error. A concrete error is a specific employe
 useful: pass if the answer directly engages the question with specifics. A short, polite decline that redirects to Liam for something the evidence cannot answer (such as salary) passes. Fail only for vague filler that names no employer, project, number or technique, or an answer to a different question.
 
 Before judging, list every company, product, person, title, tool and number the answer names, and confirm each appears in the evidence in the same role. A name that is absent from the evidence is a concrete error.
-First write "checks:" listing each concrete claim you tested as ok or error, in at most 90 words. Then on a new line write JSON only:
+${options.denials ? `${DENIAL_RULE}\n` : ""}First write "checks:" listing each concrete claim you tested as ok or error, in at most 90 words. Then on a new line write JSON only:
 {"accurate": true|false, "useful": true|false, "note": "<12 words naming the wrong claim, or empty>"}`;
 }
 
@@ -82,7 +85,7 @@ export async function nimJudge(prompt: string): Promise<Record<string, unknown> 
 export type Verdict = { accurate: boolean; useful: boolean; note: string };
 
 export async function judgeBinary(question: string, answer: string, evidence: string): Promise<Verdict | null> {
-  const parsed = await nimJudge(binaryPrompt(question, answer, evidence));
+  const parsed = await nimJudge(binaryPrompt(question, answer, evidence, { denials: process.env.EVAL_JUDGE_DENIALS === "1" }));
   if (!parsed || typeof parsed.accurate !== "boolean" || typeof parsed.useful !== "boolean") return null;
   return { accurate: parsed.accurate, useful: parsed.useful, note: String(parsed.note ?? "") };
 }

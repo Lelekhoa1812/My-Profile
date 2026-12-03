@@ -79,6 +79,8 @@ First write "checks:" and list each checkable claim with supported or unsupporte
   // binary, tuned on the dev split: names the specific things that must match, and what must not fail.
   // Frozen on the dev split and used by agent.eval.ts; see scripts/eval/judge.ts.
   binary3: (item, evidence) => binaryPrompt(item.q, item.answer, evidence),
+  // binary3 plus the quoted-to-deny rule; see denial.eval.ts for why. Used by agent.eval.ts.
+  binary4: (item, evidence) => binaryPrompt(item.q, item.answer, evidence, { denials: true }),
   binary2: (item, evidence) => `${HEADER(item, evidence)}
 Decide two things as pass or fail.
 

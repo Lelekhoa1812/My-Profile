@@ -1,0 +1,26 @@
+{
+ "binary3 (frozen)": {
+  "tp": 14,
+  "tn": 14,
+  "fp": 0,
+  "fn": 4,
+  "none": 0,
+  "misses": [
+   "d01 (correct denial) judge failed a correct answer: AITC and Pythera not in evidence",
+   "d03 (correct denial) judge failed a correct answer: Teqar is not in the evidence",
+   "d01 (correct denial) judge failed a correct answer: Head of AI at Microsoft",
+   "d03 (correct denial) judge failed a correct answer: Teqar not in evidence"
+  ]
+ },
+ "binary3 + denial rule": {
+  "tp": 16,
+  "tn": 14,
+  "fp": 0,
+  "fn": 2,
+  "none": 0,
+  "misses": [
+   "d03 (correct denial) judge failed a correct answer: Teqar unsupported",
+   "d03 (correct denial) judge failed a correct answer: Teqar is absent from evidence"
+  ]
+ }
+}
