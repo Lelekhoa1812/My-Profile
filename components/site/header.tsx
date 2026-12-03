@@ -179,7 +179,7 @@ export function Readout() {
     };
   }, []);
   return (
-    <div aria-hidden className={`data pointer-events-none fixed bottom-5 left-5 z-20 hidden items-center gap-3 text-[11px] text-white/55 transition-opacity duration-500 md:flex md:left-10 ${state.show ? "opacity-100" : "opacity-0"}`}>
+    <div aria-hidden className={`data pointer-events-none fixed bottom-4 left-5 z-20 hidden items-center gap-3 border border-white/15 bg-void/92 px-3 py-1.5 text-[11px] text-white/55 backdrop-blur-sm transition-opacity duration-500 md:flex md:left-10 ${state.show ? "opacity-100" : "opacity-0"}`}>
       <span className="w-20">{state.label}</span>
       <span className="relative h-px w-24 bg-white/15">
         <span className="absolute inset-y-0 left-0 bg-white/70" style={{ width: `${state.percent}%` }} />
