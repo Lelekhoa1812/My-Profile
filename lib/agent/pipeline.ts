@@ -141,6 +141,7 @@ export async function runPipeline(options: {
   let raw = "";
   let model = "";
   const emit = (text: string) => {
+    if (!raw && text) mark("ttft");
     raw += text;
     write({ type: "text-delta", id: "answer", delta: text });
   };
@@ -155,10 +156,7 @@ export async function runPipeline(options: {
       if (raw.trim() || signal?.aborted) break;
       const deadline = attempt < NIM_MODELS.length - 1 ? FIRST_TOKEN_MS : 20_000;
       const outcome = await streamAnswer(pool, candidate, messages, deadline, emit, signal);
-      if (outcome === "streamed") {
-        model = candidate;
-        timings.ttft ??= Math.round(performance.now() - started);
-      }
+      if (outcome === "streamed") model = candidate;
     }
     if (!raw.trim()) emit(`The assistant could not reach its model just now. Please ask again, or write to Liam at ${email}. [1]`);
   }

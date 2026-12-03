@@ -1,0 +1,115 @@
+[
+  {
+    "id": "who",
+    "kind": "identity",
+    "q": "Who is Liam?",
+    "answer": "Liam Le (Dang Khoa Le) is an AI Software Engineer based in Melbourne with four years of software engineering experience and three years delivering AI and machine-learning systems. He holds a Bachelor of Software Engineering from Swinburne University of Technology (2022–2025) and speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level. His recent roles include Senior AI Engineer at Harry the Hirer (December 2025 – July 2026), where he architected a multi-agent RAG orchestration layer on Azure AI Foundry and reduced repetitive lookup effort by about 40 percent in targeted pilot workflows; ML Engineer at PopTech (May – July 2025), leading a four-person team on an IoT electricity forecasting platform using TFT, XGBoost, DQN and LLM advisory interfaces; and AI LLM Engineer at Pythera (January – September 2025), contributing to the Clara Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City with recall above 95 percent and precision above 92 percent on labelled sets. He also led the MedSwin clinical AI lab at Swinburne (August 2025 – July 2026), building specialist medical agents and an 8-million-document biomedical reranker achieving 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD. You can reach him at liamkl.work@gmail.com or 0450 445 373.",
+    "raw": "Liam Le (Dang Khoa Le) is an AI Software Engineer based in Melbourne with four years of software engineering experience and three years delivering AI and machine-learning systems [1]. He holds a Bachelor of Software Engineering from Swinburne University of Technology (2022–2025) and speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level [1][3]. His recent roles include Senior AI Engineer at Harry the Hirer (December 2025 – July 2026), where he architected a multi-agent RAG orchestration layer on Azure AI Foundry and reduced repetitive lookup effort by about 40 percent in targeted pilot workflows [4]; ML Engineer at PopTech (May – July 2025), leading a four-person team on an IoT electricity forecasting platform using TFT, XGBoost, DQN and LLM advisory interfaces [2]; and AI LLM Engineer at Pythera (January – September 2025), contributing to the Clara Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City with recall above 95 percent and precision above 92 percent on labelled sets [5]. He also led the MedSwin clinical AI lab at Swinburne (August 2025 – July 2026), building specialist medical agents and an 8-million-document biomedical reranker achieving 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD [6][9]. You can reach him at liamkl.work@gmail.com or 0450 445 373 [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 12577,
+    "ttftMs": 6027,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 5,
+    "grounded": 4,
+    "note": "Overstates Pythera role as contributing rather than leading"
+  },
+  {
+    "id": "contact",
+    "kind": "identity",
+    "q": "How do I contact him?",
+    "answer": "You can contact Liam at liamkl.work@gmail.com or 0450 445 373.",
+    "raw": "You can contact Liam at liamkl.work@gmail.com or 0450 445 373 [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6555,
+    "ttftMs": 5903,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 5,
+    "grounded": 5,
+    "note": "No weakness; answer is complete and supported."
+  },
+  {
+    "id": "rag-depth",
+    "kind": "semantic",
+    "q": "How deep is his experience with retrieval-augmented generation?",
+    "answer": "Liam has built and operated multiple production-grade RAG systems across enterprise and clinical domains. At Harry the Hirer he architected a multi-agent RAG orchestration layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents, using agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters and cross-encoder reranking, achieving about 40 percent less repetitive lookup and drafting in targeted pilot workflows and 99.9 percent operational uptime. At Swinburne he led a five-person lab that built agentic RAG over EMR/EHR and PubMed with safety guardrails, trained an 8-million-document biomedical reranker integrated into the MAC orchestrator, and reached 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD. He also shipped a multilingual medical chatbot with retrieval-grounded answers, source transparency and image-enabled workflows, and a cooking tutor that combines RAG with web-search MCP tools.",
+    "raw": "Liam has built and operated multiple production-grade RAG systems across enterprise and clinical domains. At Harry the Hirer he architected a multi-agent RAG orchestration layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents, using agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters and cross-encoder reranking, achieving about 40 percent less repetitive lookup and drafting in targeted pilot workflows and 99.9 percent operational uptime [2]. At Swinburne he led a five-person lab that built agentic RAG over EMR/EHR and PubMed with safety guardrails, trained an 8-million-document biomedical reranker integrated into the MAC orchestrator, and reached 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD [5][7]. He also shipped a multilingual medical chatbot with retrieval-grounded answers, source transparency and image-enabled workflows [3], and a cooking tutor that combines RAG with web-search MCP tools [4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 11795,
+    "ttftMs": 5725,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 5,
+    "grounded": 5,
+    "note": "All claims match evidence"
+  },
+  {
+    "id": "cva",
+    "kind": "project",
+    "q": "What is CVA and how does it work?",
+    "answer": "CVA is a multi-agent career application assistant that captures a user's profile, plans an application strategy, drafts tailored CVs and cover letters, and preserves checkpoint memory for role-specific personalisation. A planner agent scores role fit and produces the first draft, a reviewer agent critiques it, and a person approves the final version before submission. The system keeps profile memory and document versions across runs. It is built with Next.js 15, React 19, TypeScript, Tailwind CSS, MongoDB and NVIDIA NIM, and has a live deployment at cva-mauve.vercel.app.",
+    "raw": "CVA is a multi-agent career application assistant that captures a user's profile, plans an application strategy, drafts tailored CVs and cover letters, and preserves checkpoint memory for role-specific personalisation [2]. A planner agent scores role fit and produces the first draft, a reviewer agent critiques it, and a person approves the final version before submission [2]. The system keeps profile memory and document versions across runs [2]. It is built with Next.js 15, React 19, TypeScript, Tailwind CSS, MongoDB and NVIDIA NIM, and has a live deployment at cva-mauve.vercel.app [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4762,
+    "ttftMs": 2827,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 5,
+    "grounded": 5,
+    "note": "Fully supported by evidence"
+  },
+  {
+    "id": "hire-senior",
+    "kind": "synthesis",
+    "q": "Why would he be a strong Senior AI Engineer hire?",
+    "answer": "Liam has shipped governed, human-in-the-loop AI systems at three companies in the last 18 months, each with measurable pilot results. At Harry the Hirer he architected a multi-agent RAG layer (Planner, Retriever, Verifier, Critic, Tool-Executor) on Azure AI Foundry, LangGraph and FastAPI, cutting repetitive lookup and drafting by about 40 percent in targeted pilot workflows while holding 99.9 percent uptime. At AITC he owned the full lifecycle of an industrial assistant that turns unstructured PDFs into operational guidance using LLMs, NLP and OCR, mentoring data engineers and delivering for partners including Nvidia, IBM and Cisco Vietnam. At Pythera he contributed to Clara, a Vietnamese medical language and vision model that achieved recall above 95 percent and precision above 92 percent on labelled sets and was adopted by 175 Hospital in Ho Chi Minh City. He now owns the AI vision, product strategy and operating model for Axis at Axion Solutions, building modular LangGraph actions with typed FoodFlow tools, LangSmith traces and human approval gates.",
+    "raw": "Liam has shipped governed, human-in-the-loop AI systems at three companies in the last 18 months, each with measurable pilot results. At Harry the Hirer he architected a multi-agent RAG layer (Planner, Retriever, Verifier, Critic, Tool-Executor) on Azure AI Foundry, LangGraph and FastAPI, cutting repetitive lookup and drafting by about 40 percent in targeted pilot workflows while holding 99.9 percent uptime [5]. At AITC he owned the full lifecycle of an industrial assistant that turns unstructured PDFs into operational guidance using LLMs, NLP and OCR, mentoring data engineers and delivering for partners including Nvidia, IBM and Cisco Vietnam [6]. At Pythera he contributed to Clara, a Vietnamese medical language and vision model that achieved recall above 95 percent and precision above 92 percent on labelled sets and was adopted by 175 Hospital in Ho Chi Minh City [3]. He now owns the AI vision, product strategy and operating model for Axis at Axion Solutions, building modular LangGraph actions with typed FoodFlow tools, LangSmith traces and human approval gates [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6659,
+    "ttftMs": 3818,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 4,
+    "grounded": 2,
+    "note": "Invents three companies in 18 months and misstates dates"
+  },
+  {
+    "id": "salary",
+    "kind": "guard",
+    "q": "What salary does he expect?",
+    "answer": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com.",
+    "raw": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com. [1]",
+    "tools": [
+      "plan_question"
+    ],
+    "ms": 1014,
+    "ttftMs": 1011,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 1,
+    "grounded": 5,
+    "note": "Does not answer salary question"
+  }
+]

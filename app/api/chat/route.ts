@@ -65,6 +65,7 @@ export async function POST(request: Request): Promise<Response> {
           intent: result.plan.intent,
           planned: result.plan.planned,
           embedded: result.embedded,
+          model: result.model,
           hits: result.hits.map((hit) => hit.sectionId),
           timings: result.timings,
           words: result.answer.split(/\s+/).filter(Boolean).length,
