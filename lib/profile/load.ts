@@ -13,16 +13,25 @@ export type ProfileRecord = {
 // The stored record is seeded from content/profile.json at deploy time, so one instance can
 // keep what it read for a while: warm requests then skip the database entirely.
 const CACHE_MS = 10 * 60 * 1000;
-const cache = globalThis as unknown as { profileRecord?: { at: number; record: ProfileRecord } };
+const cache = globalThis as unknown as { profileRecord?: { at: number; record: ProfileRecord }; profilePending?: Promise<ProfileRecord> };
 
 export function resetProfileCache(): void {
   cache.profileRecord = undefined;
+  cache.profilePending = undefined;
 }
 
-export async function loadProfile(): Promise<ProfileRecord> {
-  if (!process.env.MONGODB_URI || mongoIsQuiet()) return fileRecord();
+/** One read at a time: a warm-up from the page load and the first question share it. */
+export function loadProfile(): Promise<ProfileRecord> {
+  if (!process.env.MONGODB_URI || mongoIsQuiet()) return Promise.resolve(fileRecord());
   const held = cache.profileRecord;
-  if (held && Date.now() - held.at < CACHE_MS) return held.record;
+  if (held && Date.now() - held.at < CACHE_MS) return Promise.resolve(held.record);
+  cache.profilePending ??= readRecord().finally(() => {
+    cache.profilePending = undefined;
+  });
+  return cache.profilePending;
+}
+
+async function readRecord(): Promise<ProfileRecord> {
   try {
     const db = getDb();
     const readAll = () => Promise.all([
