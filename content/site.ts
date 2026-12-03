@@ -353,7 +353,6 @@ export const cases: Case[] = [
   },
   {
     id: "assistant",
-    hidden: true,
     sectionId: "project-portfolio-agent",
     headline: "Took this page's assistant from 50% to 100% key-fact recall on a golden question set",
     short: "The record assistant on this page",
