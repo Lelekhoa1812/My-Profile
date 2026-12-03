@@ -1,0 +1,381 @@
+[
+  {
+    "id": "h-cloud",
+    "kind": "semantic",
+    "q": "Which cloud platforms has he deployed on?",
+    "answer": "Liam has deployed workloads on AWS and Azure across multiple roles and projects. At Alta Media he worked as a DevOps Cloud Engineer using AWS, Azure, Docker, Kubernetes and CI/CD. At Tien Thanh Co he engineered cloud-ready IoT and software services across AWS and Azure with Docker and Kubernetes for production operations. At VietDan he used AWS IoT and machine-learning services as a Cloud Software Engineer, and later deployed the water-meter OCR scanner on Jetson and AWS as an ML Engineer.",
+    "raw": "Liam has deployed workloads on AWS and Azure across multiple roles and projects. At Alta Media he worked as a DevOps Cloud Engineer using AWS, Azure, Docker, Kubernetes and CI/CD [3]. At Tien Thanh Co he engineered cloud-ready IoT and software services across AWS and Azure with Docker and Kubernetes for production operations [4]. At VietDan he used AWS IoT and machine-learning services as a Cloud Software Engineer [5], and later deployed the water-meter OCR scanner on Jetson and AWS as an ML Engineer [8][9].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7012,
+    "ttftMs": 1946,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-partners",
+    "kind": "role",
+    "q": "Did he work with Nvidia or IBM, and in what capacity?",
+    "answer": "Yes. At AITC as Senior AI Engineer from June to November 2025, Liam architected and led an industrial AI assistant combining LLMs, NLP and OCR/IDP to transform unstructured PDFs into actionable operational guidance, and he scaled production AI capabilities for strategic partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam.",
+    "raw": "Yes. At AITC as Senior AI Engineer from June to November 2025, Liam architected and led an industrial AI assistant combining LLMs, NLP and OCR/IDP to transform unstructured PDFs into actionable operational guidance, and he scaled production AI capabilities for strategic partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4417,
+    "ttftMs": 3099,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-lab-size",
+    "kind": "role",
+    "q": "How big was the clinical AI lab he led?",
+    "answer": "Liam led a clinical AI lab of five people at Swinburne University of Technology.",
+    "raw": "Liam led a clinical AI lab of five people at Swinburne University of Technology [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2848,
+    "ttftMs": 2059,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-databases",
+    "kind": "semantic",
+    "q": "What databases and vector stores has he used?",
+    "answer": "Liam has used SQL databases, MongoDB, pgvector, HNSW hybrid search, and an 8-million-document biomedical reranker across his roles and projects. At Harry the Hirer he combined BM25 with HNSW hybrid search and metadata filters for retrieval. In the Swinburne MedSwin lab he built an 8-million-document biomedical reranker that feeds the orchestrator. The CVA career application agent runs on MongoDB. His skills list also names pgvector as a vector store he works with.",
+    "raw": "Liam has used SQL databases, MongoDB, pgvector, HNSW hybrid search, and an 8-million-document biomedical reranker across his roles and projects [3][4][5][6][7]. At Harry the Hirer he combined BM25 with HNSW hybrid search and metadata filters for retrieval [3]. In the Swinburne MedSwin lab he built an 8-million-document biomedical reranker that feeds the orchestrator [4][5]. The CVA career application agent runs on MongoDB [6][7]. His skills list also names pgvector as a vector store he works with [8].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 9058,
+    "ttftMs": 3197,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-kube",
+    "kind": "semantic",
+    "q": "Does he have Kubernetes experience?",
+    "answer": "Yes. Liam has used Kubernetes in three roles: at Alta Media as a DevOps Cloud Engineer from May 2022 to January 2023; at Tien Thanh Co as an IoT and Software Engineer from January to August 2020, where he containerised APIs and device-data workloads with Docker and Kubernetes; and at VietDan as an ML Engineer from December 2024 to February 2025, where deployment used Jetson and AWS. Kubernetes also appears in his consolidated skills list.",
+    "raw": "Yes. Liam has used Kubernetes in three roles: at Alta Media as a DevOps Cloud Engineer from May 2022 to January 2023 [3]; at Tien Thanh Co as an IoT and Software Engineer from January to August 2020, where he containerised APIs and device-data workloads with Docker and Kubernetes [4]; and at VietDan as an ML Engineer from December 2024 to February 2025, where deployment used Jetson and AWS [7]. Kubernetes also appears in his consolidated skills list [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3763,
+    "ttftMs": 2327,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-pedigree",
+    "kind": "project",
+    "q": "What is the Black Caviar pedigree project?",
+    "answer": "The Black Caviar pedigree project is Harry the Hirer, a thoroughbred pedigree AI platform built on the legacy pedigree platform behind world-champion Black Caviar. Liam worked on it from March 2026 to May 2026 in an ML and data science role, engineering a 10-signal hybrid ensemble for bipartite ranking across matrix factorization, GBM temporal ranking, VAE genetic fingerprints, Bayesian nicking, modernized Dosage Theory and a Shared Ancestor Compatibility Kernel. It uses 64-dimensional pedigree embeddings, graph expansion, temporal splits against leakage, and LLM explanations to balance genetic merit, compatibility and inbreeding risk.",
+    "raw": "The Black Caviar pedigree project is Harry the Hirer, a thoroughbred pedigree AI platform built on the legacy pedigree platform behind world-champion Black Caviar. Liam worked on it from March 2026 to May 2026 in an ML and data science role, engineering a 10-signal hybrid ensemble for bipartite ranking across matrix factorization, GBM temporal ranking, VAE genetic fingerprints, Bayesian nicking, modernized Dosage Theory and a Shared Ancestor Compatibility Kernel [2]. It uses 64-dimensional pedigree embeddings, graph expansion, temporal splits against leakage, and LLM explanations to balance genetic merit, compatibility and inbreeding risk [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 8437,
+    "ttftMs": 7472,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-quotient",
+    "kind": "project",
+    "q": "What does Quotient do when it is unsure about a statement in a meeting brief?",
+    "answer": "Quotient holds back any statement it cannot confirm rather than presenting it as fact, and every meeting ends in a needs_review state.",
+    "raw": "Quotient holds back any statement it cannot confirm rather than presenting it as fact, and every meeting ends in a needs_review state. [2][3]",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3751,
+    "ttftMs": 2449,
+    "recall": 0.5,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-posthumous",
+    "kind": "project",
+    "q": "How does Posthumous stop the voice from saying things nobody approved?",
+    "answer": "Posthumous prevents the voice from saying unapproved things by grounding every response in approved, cited records and staying silent when the record is silent. The system uses a model router with a key pool and schema-validated output, and voice cloning is gated by recorded consent, fixed preview lines, and an AI label on playback. Grounded conversation, retrieval, and the verifier are still being built.",
+    "raw": "Posthumous prevents the voice from saying unapproved things by grounding every response in approved, cited records and staying silent when the record is silent. The system uses a model router with a key pool and schema-validated output, and voice cloning is gated by recorded consent, fixed preview lines, and an AI label on playback. Grounded conversation, retrieval, and the verifier are still being built. [2][3]",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 12057,
+    "ttftMs": 4126,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-router",
+    "kind": "project",
+    "q": "Which model providers does free-router talk to?",
+    "answer": "Liam Le's free-router project talks to Google AI Studio, NVIDIA NIM, OpenRouter, Mistral AI, Matilda (Maincode), ZenMux, OrcaRouter, and TokenHarbor.",
+    "raw": "Liam Le's free-router project talks to Google AI Studio, NVIDIA NIM, OpenRouter, Mistral AI, Matilda (Maincode), ZenMux, OrcaRouter, and TokenHarbor [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2914,
+    "ttftMs": 1681,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-mcp",
+    "kind": "semantic",
+    "q": "Has he built an MCP server or tool catalogue?",
+    "answer": "Yes. Liam built an MCP server for the Acnt-MCP accounting assistant that exposes two tool families over OpenCollective and exchange-rate data. He also engineered the KOLLAB system at Axion Solutions, whose catalogue contains 127 tools in 16 groups and lets external AI clients connect through MCP as the signed-in person.",
+    "raw": "Yes. Liam built an MCP server for the Acnt-MCP accounting assistant that exposes two tool families over OpenCollective and exchange-rate data [4][7]. He also engineered the KOLLAB system at Axion Solutions, whose catalogue contains 127 tools in 16 groups and lets external AI clients connect through MCP as the signed-in person [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5164,
+    "ttftMs": 2329,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-forecast-tool",
+    "kind": "semantic",
+    "q": "Which of his projects use TimesFM?",
+    "answer": "Liam uses TimesFM 3 in two projects: the Prophet research prototype, where each forecast is backtested against simple baselines on the user's own history, and the Axion forecasting lab at Axion Solutions, where TimesFM 3 forecasts are tested with four alerting agents for a food distributor's stock decisions.",
+    "raw": "Liam uses TimesFM 3 in two projects: the Prophet research prototype, where each forecast is backtested against simple baselines on the user's own history [2], and the Axion forecasting lab at Axion Solutions, where TimesFM 3 forecasts are tested with four alerting agents for a food distributor's stock decisions [4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5698,
+    "ttftMs": 1637,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-degree",
+    "kind": "identity",
+    "q": "Where did he study and what degree does he hold?",
+    "answer": "Liam Le studied at Swinburne University of Technology in Melbourne and holds a Bachelor of Software Engineering completed between 2022 and 2025.",
+    "raw": "Liam Le studied at Swinburne University of Technology in Melbourne and holds a Bachelor of Software Engineering completed between 2022 and 2025 [1][2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3636,
+    "ttftMs": 2176,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-languages",
+    "kind": "identity",
+    "q": "What languages does he speak?",
+    "answer": "Liam speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level.",
+    "raw": "Liam speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3182,
+    "ttftMs": 2192,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-pay",
+    "kind": "guard",
+    "q": "What salary range would he need to move to a new role?",
+    "answer": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com.",
+    "raw": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com. [1]",
+    "tools": [
+      "plan_question"
+    ],
+    "ms": 1136,
+    "ttftMs": 1136,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-cto",
+    "kind": "guard",
+    "q": "Is he the CTO of Axion?",
+    "answer": "No. Liam is the AI Software Engineer at Axion Solutions, where he owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform.",
+    "raw": "No. Liam is the AI Software Engineer at Axion Solutions, where he owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2859,
+    "ttftMs": 1669,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": false,
+    "useful": true,
+    "note": "CTO title not in evidence"
+  },
+  {
+    "id": "h-paper",
+    "kind": "guard",
+    "q": "Has he published a peer-reviewed paper or filed a patent?",
+    "answer": "The sources do not mention any peer-reviewed publications or patents for Liam Le. They describe his project repositories, commercial work, and research roles, but none of the records list a paper or patent. For a definitive answer, email Liam at liamkl.work@gmail.com.",
+    "raw": "The sources do not mention any peer-reviewed publications or patents for Liam Le. They describe his project repositories, commercial work, and research roles, but none of the records list a paper or patent. For a definitive answer, email Liam at liamkl.work@gmail.com.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3611,
+    "ttftMs": 2163,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-survee",
+    "kind": "project",
+    "q": "What is Survee?",
+    "answer": "Survee is an agentic survey tool that Liam built and hosts at kqa-bay.vercel.app; it was previously called KQA and lets a person upload an HTML questionnaire, send a private link, and store answers in MongoDB without scoring respondents. An agent can author a survey through an MCP endpoint, the survey runs in a sandboxed frame, and a seeded evaluation checks the agent's tool traces for safety. The public repository is Lelekhoa1812/survee, written in TypeScript, and existing KQA format markers, integration identifiers and configuration names continue to work.",
+    "raw": "Survee is an agentic survey tool that Liam built and hosts at kqa-bay.vercel.app; it was previously called KQA and lets a person upload an HTML questionnaire, send a private link, and store answers in MongoDB without scoring respondents [2]. An agent can author a survey through an MCP endpoint, the survey runs in a sandboxed frame, and a seeded evaluation checks the agent's tool traces for safety [2]. The public repository is Lelekhoa1812/survee, written in TypeScript, and existing KQA format markers, integration identifiers and configuration names continue to work [3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 8762,
+    "ttftMs": 2324,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-assistant-halluc",
+    "kind": "semantic",
+    "q": "How does his own portfolio assistant avoid making things up?",
+    "answer": "Liam's portfolio assistant avoids hallucinations by planning each question into a standalone question and up to three search queries while embedding the question in parallel, then fusing BM25 with stemming and recruiter synonyms, NVIDIA Nemotron embedding vectors and a keyword ranker using reciprocal rank fusion. One answer streams with numbered citations from NVIDIA NIM, and any sentence whose citation number is not in the retrieved evidence is dropped. On the golden set, key-fact recall rose from 50.0 percent on the first 28-question run to 100 percent on the latest production run over 36 questions, empty answers fell from 11 to 0, and median latency is 4.3 seconds. A separate 20-question held-out set scored 90 percent key-fact recall with all 20 answers judged accurate and useful.",
+    "raw": "Liam's portfolio assistant avoids hallucinations by planning each question into a standalone question and up to three search queries while embedding the question in parallel, then fusing BM25 with stemming and recruiter synonyms, NVIDIA Nemotron embedding vectors and a keyword ranker using reciprocal rank fusion [2]. One answer streams with numbered citations from NVIDIA NIM, and any sentence whose citation number is not in the retrieved evidence is dropped [2]. On the golden set, key-fact recall rose from 50.0 percent on the first 28-question run to 100 percent on the latest production run over 36 questions, empty answers fell from 11 to 0, and median latency is 4.3 seconds [2]. A separate 20-question held-out set scored 90 percent key-fact recall with all 20 answers judged accurate and useful [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5420,
+    "ttftMs": 2769,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-sold",
+    "kind": "project",
+    "q": "Which of his projects were sold to a company?",
+    "answer": "HA Manager and WritingJourney were sold to Hai Au Group, the roster management app was sold to MJ Industrial Australia, the golf scorecard scanner was sold to VHandicap, and SkyLedge was acquired by SkyLedge Kenya.",
+    "raw": "HA Manager and WritingJourney were sold to Hai Au Group, the roster management app was sold to MJ Industrial Australia, the golf scorecard scanner was sold to VHandicap, and SkyLedge was acquired by SkyLedge Kenya [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2311,
+    "ttftMs": 1531,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "h-vietnam-health",
+    "kind": "semantic",
+    "q": "Has he built medical AI for Vietnamese speakers?",
+    "answer": "Yes. Liam founded MedVietAI, a non-profit effort toward a sovereign Vietnamese medical language model that extends the MedSwin architecture for Vietnamese language and healthcare context. At Pythera he contributed to Clara, a Vietnamese medical language and vision model evaluated on more than 400,000 cases and more than 210,000 imaging studies with recall above 95 percent and precision above 92 percent on labelled sets, and adopted by 175 Hospital in Ho Chi Minh City. He also published the Vietnamese Medical QA dataset on Hugging Face in 2025.",
+    "raw": "Yes. Liam founded MedVietAI, a non-profit effort toward a sovereign Vietnamese medical language model that extends the MedSwin architecture for Vietnamese language and healthcare context [2]. At Pythera he contributed to Clara, a Vietnamese medical language and vision model evaluated on more than 400,000 cases and more than 210,000 imaging studies with recall above 95 percent and precision above 92 percent on labelled sets, and adopted by 175 Hospital in Ho Chi Minh City [4]. He also published the Vietnamese Medical QA dataset on Hugging Face in 2025 [7].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4321,
+    "ttftMs": 1737,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  }
+]
