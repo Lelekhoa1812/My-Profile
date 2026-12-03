@@ -13,7 +13,7 @@ import { STILLS } from "@/components/site/stills";
 import { Timeline } from "@/components/site/timeline";
 import archive from "@/content/archive.json";
 import profile from "@/content/profile.json";
-import { cases, casesIntro, lanes, person, projects, research, roles, skills, starterQuestions } from "@/content/site";
+import { casesIntro, lanes, person, projects, research, roles, skills, starterQuestions, visibleCases } from "@/content/site";
 
 const items = archive.items as ArchiveItem[];
 const counts = {
@@ -63,7 +63,7 @@ export default function Home() {
         </section>
 
         <Section id="work" title="Highlighted Works" intro={casesIntro}>
-          <Cases items={cases} />
+          <Cases items={visibleCases} />
         </Section>
 
         <Section id="timeline" title="Timeline">

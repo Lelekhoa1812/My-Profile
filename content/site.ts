@@ -24,6 +24,8 @@ export type Decision = { chose: string; over: string; because: string };
 
 export type Case = {
   id: string;
+  /** Set to true to keep a case study in the source but off the page. Remove the line to show it again. */
+  hidden?: boolean;
   sectionId: string;
   headline: string;
   short: string;
@@ -83,9 +85,6 @@ export const starterQuestions = [
   "What is MedSwin, which problem they solved and how it works?",
   "How did Liam lead the AI team at Mizco, and what was the outcome?",
 ];
-
-export const casesIntro =
-  "Six systems, each with what I owned, the decisions behind it, how it was measured, and what the numbers do not show.";
 
 export const cases: Case[] = [
   {
@@ -354,8 +353,9 @@ export const cases: Case[] = [
   },
   {
     id: "assistant",
+    hidden: true,
     sectionId: "project-portfolio-agent",
-    headline: "Took this page's assistant from 50% to 99% key-fact recall on a golden question set",
+    headline: "Took this page's assistant from 50% to 94% key-fact recall on a golden question set",
     short: "The record assistant on this page",
     role: "Sole engineer",
     org: "This site",
@@ -412,6 +412,11 @@ export const cases: Case[] = [
     ],
   },
 ];
+
+export const visibleCases: Case[] = cases.filter((item) => !item.hidden);
+
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+export const casesIntro = `${COUNT_WORDS[visibleCases.length] ?? visibleCases.length} systems, each with what I owned, the decisions behind it, how it was measured, and what the numbers do not show.`;
 
 export const lanes: { id: Lane; label: string }[] = [
   { id: "full-time", label: "Full-time" },

@@ -1,4 +1,4 @@
-import { cases, projects, roles } from "../../content/site";
+import { projects, roles, visibleCases } from "../../content/site";
 import { citedRefs, citedSegments, groundAnswer, stripCitations, type Segment } from "./citations";
 
 export type { Segment };
@@ -41,7 +41,7 @@ function sourceTerms(label: string, heading: string, roleTitle?: string): string
 }
 function describe(sectionId: string, heading: string, sourceType: string): Source {
   const role = roles.find((item) => item.sectionId === sectionId);
-  const study = cases.find((item) => item.sectionId === sectionId);
+  const study = visibleCases.find((item) => item.sectionId === sectionId);
   const project = projects.find((item) => item.sectionId === sectionId);
   const label = role ? role.employer : project ? project.title : heading;
   const meta = role

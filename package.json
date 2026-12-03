@@ -9,7 +9,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "embed": "vitest run --config vitest.scripts.config.ts scripts/embed-record.script.ts",
-    "eval": "vitest run --config vitest.scripts.config.ts scripts/eval"
+    "eval": "vitest run --config vitest.scripts.config.ts scripts/eval/agent.eval.ts"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "3.0.94",
