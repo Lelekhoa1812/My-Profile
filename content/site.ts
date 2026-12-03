@@ -355,7 +355,7 @@ export const cases: Case[] = [
     id: "assistant",
     hidden: true,
     sectionId: "project-portfolio-agent",
-    headline: "Took this page's assistant from 50% to 94% key-fact recall on a golden question set",
+    headline: "Took this page's assistant from 50% to 100% key-fact recall on a golden question set",
     short: "The record assistant on this page",
     role: "Sole engineer",
     org: "This site",
@@ -365,7 +365,7 @@ export const cases: Case[] = [
     problem:
       "A portfolio chatbot that invents a title or a metric is worse than none. This one may answer only from the record, and it must show where each claim came from.",
     metrics: [
-      { value: "50% → 94%", label: "key-fact recall", scope: "first run on 28 questions; latest production run on 33" },
+      { value: "50% → 100%", label: "key-fact recall", scope: "first run on 28 questions; latest production run on 36, after I widened three stale keywords" },
       { value: "11 → 0", label: "empty answers", scope: "same set" },
       { value: "8 of 10", label: "wrong answers caught by the judge", scope: "43 answers I labelled, 10 known wrong; the earlier 1–5 judge caught 6" },
     ],
@@ -393,11 +393,11 @@ export const cases: Case[] = [
       },
     ],
     evaluation: [
-      "33 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
+      "36 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
       "A pass/fail LLM judge grades accuracy and usefulness against the same evidence. I labelled 43 answers myself, 10 of them wrong on purpose, tuned the judge on 26 and tested it once on the other 17.",
-      "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 5.6 s.",
+      "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 4.3 s.",
     ],
-    limits: "The calibration set is small: 43 answers and 10 wrong ones, so the catch rate is rough. The judge still missed a swapped employer and an over-broad \"only\" claim, and it sometimes fails a correct refusal. 33 questions make a regression set, not a benchmark.",
+    limits: "The calibration set is small: 43 answers and 10 wrong ones, so the catch rate is rough. The judge still missed a swapped employer and an over-broad \"only\" claim, and it sometimes fails a correct refusal. 36 questions that I maintain make a regression set, not an independent benchmark, and a 100% recall means the set is easy to pass, not that the assistant is flawless.",
     stack: ["BM25", "nemotron-embed", "Reciprocal rank fusion", "NVIDIA NIM", "Next.js", "MongoDB"],
     flow: [
       { label: "Plan", note: "rewrite · 3 queries" },
