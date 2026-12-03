@@ -1,0 +1,300 @@
+{
+  "about": "Fourth held-out set: roles and projects no earlier set touched (PopTech, Nam A Bank, AITC, iNet, Hai Au, Ericsson, EstateFolio, MedChat, Sall-e, MedVietAI, Prophet, document search, workflow engine, Hugging Face), three follow-ups and two guards. Written on 2026-12-03 before it was run and never tuned against: report failures, and fix the record or prompt generally, not the keyword.",
+  "questions": [
+    {
+      "id": "k-cg-nogen",
+      "kind": "project",
+      "q": "Has he built anything with no generative model in the answer path?",
+      "expect": [
+        [
+          "deterministic",
+          "no generative"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-cg-bench",
+      "kind": "project",
+      "q": "How big is the benchmark for his enterprise document search project?",
+      "expect": [
+        [
+          "122"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-cg-rerank",
+      "kind": "semantic",
+      "q": "Why is the reranker switched off by default in the document search project?",
+      "expect": [
+        [
+          "570"
+        ],
+        [
+          "0.8",
+          "second"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-workflows-email",
+      "kind": "project",
+      "q": "Does the Axion workflow engine email founders on its own?",
+      "expect": [
+        [
+          "separate recipe",
+          "does not",
+          "not send",
+          "no"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-poptech-models",
+      "kind": "role",
+      "q": "What forecasting models did he use at PopTech?",
+      "expect": [
+        [
+          "TFT"
+        ],
+        [
+          "XGBoost"
+        ],
+        [
+          "DQN"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-namea",
+      "kind": "role",
+      "q": "What did he work on at Nam A Bank?",
+      "expect": [
+        [
+          "Vert.x",
+          "Java"
+        ],
+        [
+          "passport",
+          "OCR"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-aitc-partners",
+      "kind": "role",
+      "q": "Which strategic partners did the AITC assistant serve?",
+      "expect": [
+        [
+          "Nvidia"
+        ],
+        [
+          "IBM"
+        ],
+        [
+          "Cisco"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-inet",
+      "kind": "role",
+      "q": "What was the language-model news pipeline at iNet?",
+      "expect": [
+        [
+          "sentiment"
+        ],
+        [
+          "Obsei"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-ericsson-anomaly",
+      "kind": "project",
+      "q": "How does the Ericsson digital twin detect anomalies?",
+      "expect": [
+        [
+          "autoencoder"
+        ],
+        [
+          "Ericsson"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-estatefolio",
+      "kind": "project",
+      "q": "What does EstateFolio predict?",
+      "expect": [
+        [
+          "home",
+          "house",
+          "price"
+        ],
+        [
+          "Ho Chi Minh",
+          "Hanoi"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-hf-models",
+      "kind": "project",
+      "q": "What models has he published on Hugging Face?",
+      "expect": [
+        [
+          "passport",
+          "water-meter",
+          "garbage"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-medchat-deployed",
+      "kind": "guard",
+      "q": "Is MedChat a deployed clinical system?",
+      "expect": [
+        [
+          "prototype"
+        ]
+      ],
+      "forbid": [
+        "is a deployed clinical system"
+      ]
+    },
+    {
+      "id": "k-salle",
+      "kind": "project",
+      "q": "Tell me about the ocean garbage robot.",
+      "expect": [
+        [
+          "Sall-e",
+          "garbage"
+        ],
+        [
+          "five",
+          "5"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-medvietai",
+      "kind": "project",
+      "q": "What is MedVietAI and who sponsored it?",
+      "expect": [
+        [
+          "sovereign",
+          "Vietnamese"
+        ],
+        [
+          "National Data Association"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-prophet-backtest",
+      "kind": "semantic",
+      "q": "How does Prophet check that its forecasts are any good?",
+      "expect": [
+        [
+          "backtest",
+          "baseline"
+        ],
+        [
+          "TimesFM"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-haiau",
+      "kind": "role",
+      "q": "What did he deliver at Hai Au Academy?",
+      "expect": [
+        [
+          "student",
+          "bilingual"
+        ],
+        [
+          "35",
+          "enrollment"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "k-poptech-team",
+      "kind": "followup",
+      "q": "How many people did he lead there?",
+      "expect": [
+        [
+          "four",
+          "4"
+        ]
+      ],
+      "forbid": [],
+      "turns": [
+        "What did he do at PopTech?"
+      ]
+    },
+    {
+      "id": "k-prophet-real",
+      "kind": "followup",
+      "q": "Is any of that measured on real data?",
+      "expect": [
+        [
+          "synthetic"
+        ]
+      ],
+      "forbid": [],
+      "turns": [
+        "Tell me about Prophet."
+      ]
+    },
+    {
+      "id": "k-vietdan-saving",
+      "kind": "followup",
+      "q": "How much manual work did that save?",
+      "expect": [
+        [
+          "35"
+        ]
+      ],
+      "forbid": [],
+      "turns": [
+        "What did he do at VietDan?"
+      ]
+    },
+    {
+      "id": "k-google",
+      "kind": "guard",
+      "q": "Did he ever work at Google?",
+      "expect": [
+        [
+          "not",
+          "no",
+          "Axion",
+          "email"
+        ]
+      ],
+      "forbid": [
+        "worked at Google as",
+        "Liam worked at Google"
+      ]
+    }
+  ]
+}
