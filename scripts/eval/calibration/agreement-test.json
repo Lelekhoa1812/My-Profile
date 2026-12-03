@@ -1,0 +1,98 @@
+{
+ "legacy.dev.accurate": {
+  "n": 26,
+  "humanFail": 5,
+  "tpr": 0.9047619047619048,
+  "tnr": 0.4,
+  "agreement": 0.8076923076923077,
+  "kappa": 0.32989690721649495,
+  "tp": 19,
+  "tn": 2,
+  "fp": 3,
+  "fn": 2
+ },
+ "legacy.dev.useful": {
+  "n": 26,
+  "humanFail": 1,
+  "tpr": 0.96,
+  "tnr": 1,
+  "agreement": 0.9615384615384616,
+  "kappa": 0.6486486486486489,
+  "tp": 24,
+  "tn": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "legacy.test.accurate": {
+  "n": 17,
+  "humanFail": 5,
+  "tpr": 0.6666666666666666,
+  "tnr": 0.8,
+  "agreement": 0.7058823529411765,
+  "kappa": 0.397163120567376,
+  "tp": 8,
+  "tn": 4,
+  "fp": 1,
+  "fn": 4
+ },
+ "legacy.test.useful": {
+  "n": 17,
+  "humanFail": 0,
+  "tpr": 0.8823529411764706,
+  "tnr": null,
+  "agreement": 0.8823529411764706,
+  "kappa": 0,
+  "tp": 15,
+  "tn": 0,
+  "fp": 0,
+  "fn": 2
+ },
+ "binary3.dev.accurate": {
+  "n": 26,
+  "humanFail": 5,
+  "tpr": 1,
+  "tnr": 0.8,
+  "agreement": 0.9615384615384616,
+  "kappa": 0.8659793814432991,
+  "tp": 21,
+  "tn": 4,
+  "fp": 1,
+  "fn": 0
+ },
+ "binary3.dev.useful": {
+  "n": 26,
+  "humanFail": 1,
+  "tpr": 1,
+  "tnr": 1,
+  "agreement": 1,
+  "kappa": 1,
+  "tp": 25,
+  "tn": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "binary3.test.accurate": {
+  "n": 17,
+  "humanFail": 5,
+  "tpr": 0.9166666666666666,
+  "tnr": 0.8,
+  "agreement": 0.8823529411764706,
+  "kappa": 0.7166666666666667,
+  "tp": 11,
+  "tn": 4,
+  "fp": 1,
+  "fn": 1
+ },
+ "binary3.test.useful": {
+  "n": 17,
+  "humanFail": 0,
+  "tpr": 1,
+  "tnr": null,
+  "agreement": 1,
+  "kappa": null,
+  "tp": 17,
+  "tn": 0,
+  "fp": 0,
+  "fn": 0
+ }
+}

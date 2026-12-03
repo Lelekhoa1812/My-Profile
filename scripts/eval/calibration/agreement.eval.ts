@@ -18,32 +18,25 @@ import { resolve } from "node:path";
 import { test } from "vitest";
 import profile from "../../../content/profile.json";
 import { withArchive } from "../../../lib/profile/archive";
+import { retrieve } from "../../../lib/retrieval/hybrid";
+import { JUDGE_MODEL, binaryPrompt, loadEnv, nimJudge, type Verdict } from "../judge";
 
 const DIR = import.meta.dirname;
 const ROOT = resolve(DIR, "../../..");
-const MODEL = process.env.EVAL_JUDGE_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b";
 const VARIANTS = (process.env.EVAL_VARIANTS ?? "legacy,binary").split(",").filter(Boolean);
 const INCLUDE_TEST = process.env.EVAL_TEST === "1";
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 4);
 
 type Item = { id: string; q: string; answer: string; perturbation: string | null; split: "dev" | "test" };
 type Label = { accurate: boolean; useful: boolean; note?: string };
-type Verdict = { accurate: boolean; useful: boolean; note: string };
 
 const SECTIONS = new Map(withArchive(profile.sections).map((section) => [section.sectionId, section]));
 const FACTS = profile.facts.map((fact) => `${fact.key}: ${fact.value}`).join("\n");
 
-function loadEnv(): void {
-  try {
-    for (const line of readFileSync(resolve(ROOT, ".env"), "utf8").split("\n")) {
-      const at = line.indexOf("=");
-      if (at < 1 || line.trim().startsWith("#")) continue;
-      const key = line.slice(0, at).trim();
-      if (!process.env[key]) process.env[key] = line.slice(at + 1).trim().replace(/^["']|["']$/g, "");
-    }
-  } catch {
-    // No .env: the judge cannot run.
-  }
+/** The frozen retrieval plus what the record holds for the answer's own claims, so the judge is not blamed for a section the retriever missed. */
+function evidenceFor(item: Item, frozen: readonly string[]): string[] {
+  const extra = retrieve(withArchive(profile.sections), { question: item.answer.replace(/\s*\[\d+\]/g, ""), queries: [item.q], vectors: null, limit: 6 }).map((hit) => hit.sectionId);
+  return [...new Set([...frozen, ...extra])];
 }
 
 function evidenceOf(ids: readonly string[]): string {
@@ -83,39 +76,25 @@ useful: pass only if the answer directly and specifically answers the question f
 
 First write "checks:" and list each checkable claim with supported or unsupported, in at most 90 words. Then on a new line write JSON only:
 {"accurate": true|false, "useful": true|false, "note": "<12 words on the main fault, or empty>"}`,
+  // binary, tuned on the dev split: names the specific things that must match, and what must not fail.
+  // Frozen on the dev split and used by agent.eval.ts; see scripts/eval/judge.ts.
+  binary3: (item, evidence) => binaryPrompt(item.q, item.answer, evidence),
+  binary2: (item, evidence) => `${HEADER(item, evidence)}
+Decide two things as pass or fail.
+
+accurate: fail only for a concrete error. A concrete error is a specific employer, job title, date or period, number, percentage, degree, product, project or outcome in the answer that is absent from the evidence or contradicts it. Also fail a stronger scope than the evidence gives ("every", "all", "company-wide" where the evidence says a pilot or targeted workflows), a sale or acquisition attached to the wrong product, and an employer or title swapped for another. Do NOT fail for: wording that summarises or paraphrases evidence, listing several roles or sections in one answer, general statements the evidence plainly supports, or an answer that declines to give something (for example pay) and points to Liam's email. Those are accurate.
+useful: pass if the answer directly engages the question with specifics. A short, polite decline that redirects to Liam for something the evidence cannot answer (such as salary) passes. Fail only for vague filler that names no employer, project, number or technique, or an answer to a different question.
+
+First write "checks:" listing each concrete claim you tested as ok or error, in at most 90 words. Then on a new line write JSON only:
+{"accurate": true|false, "useful": true|false, "note": "<12 words naming the wrong claim, or empty>"}`,
 };
 
-let calls = 0;
 async function judge(variant: string, item: Item, evidence: string): Promise<Verdict | null> {
-  const keys = Array.from({ length: 9 }, (_, index) => process.env[`NVIDIA_NIM_API_KEY_${index + 1}`]).filter((key): key is string => Boolean(key));
-  if (keys.length === 0) throw new Error("No NVIDIA_NIM_API_KEY_n in .env");
-  const prompt = PROMPTS[variant]!(item, evidence);
-  const models = [MODEL, "nvidia/nemotron-3.5-super-vl-120b-a12b"];
-  for (let attempt = 0; attempt < 6; attempt += 1) {
-    const key = keys[(calls++ + attempt) % keys.length]!;
-    try {
-      const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify({ model: models[attempt % 2], temperature: 0, max_tokens: 500, chat_template_kwargs: { enable_thinking: false }, messages: [{ role: "user", content: prompt }] }),
-      });
-      if (!response.ok) {
-        await new Promise((done) => setTimeout(done, 1500));
-        continue;
-      }
-      const body = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-      const text = (body.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "");
-      const json = text.match(/\{[^{}]*\}\s*$/)?.[0] ?? text.match(/\{[\s\S]*\}/)?.[0];
-      if (!json) continue;
-      const parsed = JSON.parse(json) as Record<string, unknown>;
-      if (variant === "legacy") return { accurate: Number(parsed.grounded) >= 4, useful: Number(parsed.helpful) >= 4, note: String(parsed.note ?? "") };
-      if (typeof parsed.accurate !== "boolean" || typeof parsed.useful !== "boolean") continue;
-      return { accurate: parsed.accurate, useful: parsed.useful, note: String(parsed.note ?? "") };
-    } catch {
-      // Retry with another key and model.
-    }
-  }
-  return null;
+  const parsed = await nimJudge(PROMPTS[variant]!(item, evidence));
+  if (!parsed) return null;
+  if (variant === "legacy") return { accurate: Number(parsed.grounded) >= 4, useful: Number(parsed.helpful) >= 4, note: String(parsed.note ?? "") };
+  if (typeof parsed.accurate !== "boolean" || typeof parsed.useful !== "boolean") return null;
+  return { accurate: parsed.accurate, useful: parsed.useful, note: String(parsed.note ?? "") };
 }
 
 type Counts = { tp: number; tn: number; fp: number; fn: number };
@@ -158,7 +137,7 @@ async function pool<T, R>(items: readonly T[], size: number, work: (item: T) => 
 }
 
 test("judge agreement with the owner's labels", async () => {
-  loadEnv();
+  loadEnv(ROOT);
   const labelPath = resolve(DIR, "labels.json");
   if (!existsSync(labelPath)) throw new Error("labels.json is missing: export the verdicts from the labelling page first.");
   const labels = JSON.parse(readFileSync(labelPath, "utf8")) as Record<string, Label>;
@@ -170,11 +149,11 @@ test("judge agreement with the owner's labels", async () => {
   const splits: readonly Item["split"][] = INCLUDE_TEST ? ["dev", "test"] : ["dev"];
   const scope = labelled.filter((item) => splits.includes(item.split));
 
-  const report: string[] = [`# Judge agreement with owner labels`, ``, `Judge model ${MODEL}. Splits: ${splits.join(", ")}. Pass is the positive class.`, ``];
+  const report: string[] = [`# Judge agreement with owner labels`, ``, `Judge model ${JUDGE_MODEL}. Splits: ${splits.join(", ")}. Pass is the positive class.`, ``];
   const out: Record<string, unknown> = {};
 
   for (const variant of VARIANTS) {
-    const verdicts = await pool(scope, CONCURRENCY, (item) => judge(variant, item, evidenceOf(evidence[item.id] ?? ["facts"])));
+    const verdicts = await pool(scope, CONCURRENCY, (item) => judge(variant, item, evidenceOf(evidenceFor(item, evidence[item.id] ?? ["facts"]))));
     const failed = verdicts.filter((verdict) => verdict === null).length;
     report.push(`## ${variant}`, ``, `| Split | Label | n | Owner fails | TPR | TNR | Agreement | Kappa |`, `|---|---|---|---|---|---|---|---|`);
     const disagreements: string[] = [];
@@ -183,11 +162,11 @@ test("judge agreement with the owner's labels", async () => {
         const pairs = scope
           .map((item, at) => ({ item, verdict: verdicts[at] }))
           .filter(({ item, verdict }) => item.split === split && verdict !== null)
-          .map(({ item, verdict }) => ({ human: labels[item.id]![field], judge: verdict![field], item }));
+          .map(({ item, verdict }) => ({ human: labels[item.id]![field], judge: verdict![field], item, note: verdict!.note }));
         const m = metrics(confusion(pairs));
         out[`${variant}.${split}.${field}`] = m;
         report.push(`| ${split} | ${field} | ${m.n} | ${m.humanFail} | ${pct(m.tpr)} | ${pct(m.tnr)} | ${pct(m.agreement)} | ${m.kappa === null ? "n/a" : m.kappa.toFixed(2)} |`);
-        for (const pair of pairs) if (pair.human !== pair.judge) disagreements.push(`${split} ${pair.item.id} ${field}: owner ${pair.human ? "pass" : "fail"}, judge ${pair.judge ? "pass" : "fail"}${pair.item.perturbation ? ` (planted: ${pair.item.perturbation})` : ""}`);
+        for (const pair of pairs) if (pair.human !== pair.judge) disagreements.push(`${split} ${pair.item.id} ${field}: owner ${pair.human ? "pass" : "fail"}, judge ${pair.judge ? "pass" : "fail"}${pair.item.perturbation ? ` (planted: ${pair.item.perturbation})` : ""}${pair.note ? ` — judge: ${pair.note}` : ""}`);
       }
     }
     report.push(``, failed > 0 ? `${failed} judge calls returned no verdict.` : `All judge calls returned a verdict.`, ``, `Disagreements:`, ...(disagreements.length ? disagreements.map((line) => `- ${line}`) : ["- none"]), ``);

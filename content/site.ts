@@ -365,9 +365,9 @@ export const cases: Case[] = [
     problem:
       "A portfolio chatbot that invents a title or a metric is worse than none. This one may answer only from the record, and it must show where each claim came from.",
     metrics: [
-      { value: "50% → 99%", label: "key-fact recall", scope: "28 golden questions" },
+      { value: "50% → 94%", label: "key-fact recall", scope: "first run on 28 questions; latest production run on 33" },
       { value: "11 → 0", label: "empty answers", scope: "same set" },
-      { value: "4.6 / 5", label: "groundedness, LLM judge", scope: "judge reads the same evidence" },
+      { value: "8 of 10", label: "wrong answers caught by the judge", scope: "43 answers I labelled, 10 known wrong; the earlier 1–5 judge caught 6" },
     ],
     owned: ["I designed, built and evaluated the whole pipeline, and I run it on NVIDIA NIM with a rotating key pool."],
     decisions: [
@@ -382,17 +382,22 @@ export const cases: Case[] = [
         because: "Some 3,300 lines of per-question rules had stopped generalising.",
       },
       {
+        chose: "A pass/fail judge tuned on verdicts I wrote",
+        over: "1–5 scores from an uncalibrated judge",
+        because: "The 1–5 judge passed 4 of the 10 answers I knew were wrong. On the first half of the set, only 2 of 5 were caught.",
+      },
+      {
         chose: "Drop any sentence whose number is not in the evidence",
         over: "trusting the model's figures",
         because: "An invented metric costs more than a shorter answer.",
       },
     ],
     evaluation: [
-      "28 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
-      "An LLM judge grades helpfulness and groundedness against the same evidence the model read.",
-      "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 4.6 s.",
+      "33 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
+      "A pass/fail LLM judge grades accuracy and usefulness against the same evidence. I labelled 43 answers myself, 10 of them wrong on purpose, tuned the judge on 26 and tested it once on the other 17.",
+      "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 5.6 s.",
     ],
-    limits: "The judge has not yet been calibrated against human labels, and 28 questions make a regression set, not a benchmark.",
+    limits: "The calibration set is small: 43 answers and 10 wrong ones, so the catch rate is rough. The judge still missed a swapped employer and an over-broad \"only\" claim, and it sometimes fails a correct refusal. 33 questions make a regression set, not a benchmark.",
     stack: ["BM25", "nemotron-embed", "Reciprocal rank fusion", "NVIDIA NIM", "Next.js", "MongoDB"],
     flow: [
       { label: "Plan", note: "rewrite · 3 queries" },

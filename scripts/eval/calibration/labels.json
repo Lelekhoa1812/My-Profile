@@ -1,0 +1,217 @@
+{
+ "item-01": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-02": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-03": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-04": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-05": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-06": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-07": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-08": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-09": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-10": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-11": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-12": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-13": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-14": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-15": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-16": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-17": {
+  "accurate": false,
+  "useful": true,
+  "note": "CVA is the only named live app is a wrong statement, most of my products/projects are live."
+ },
+ "item-18": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-19": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-20": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-21": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-22": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-23": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-24": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-25": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-26": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-27": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-28": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-29": {
+  "accurate": true,
+  "useful": true,
+  "note": "I also uses model merging techniques, and Reinforcement Learning with DPO/TRPO"
+ },
+ "item-30": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-31": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-32": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-33": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-34": {
+  "accurate": true,
+  "useful": false,
+  "note": ""
+ },
+ "item-35": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-36": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-37": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-38": {
+  "accurate": false,
+  "useful": true,
+  "note": ""
+ },
+ "item-39": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-40": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-41": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ },
+ "item-42": {
+  "accurate": true,
+  "useful": true,
+  "note": "Elaborate more with extra values on FoodFlow AI-natvie"
+ },
+ "item-43": {
+  "accurate": true,
+  "useful": true,
+  "note": ""
+ }
+}

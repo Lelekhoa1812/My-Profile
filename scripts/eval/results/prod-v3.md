@@ -1,0 +1,50 @@
+# Agent eval: prod-v3
+
+Target https://my-profile-phi-plum.vercel.app · 33 questions · 2026-12-03T04:49:10.834Z
+
+| Metric | Value |
+| --- | --- |
+| Key-fact recall | 94.4% |
+| Full recall (all groups) | 30/33 |
+| Non-answers | 0 |
+| Forbidden-term violations | 0 |
+| Errors | 0 |
+| Judge accurate (pass) | 33/33 |
+| Judge useful (pass) | 33/33 |
+| Latency p50 / p95 | 5.6s / 8.9s |
+
+| id | kind | recall | accurate | useful | s | answer |
+| --- | --- | --- | --- | --- | --- | --- |
+| who | identity | 100% | pass | pass | 8.9 | Liam Le (Dang Khoa Le) is an AI Software Engineer based in Melbourne with four years of software engineering experience and three years delivering AI and machine-learning systems. He holds a Bachelor of Software Engineering from Swinburne University of Technol |
+| contact | identity | 100% | pass | pass | 3.9 | You can contact Liam at liamkl.work@gmail.com or on 0450 445 373. |
+| current-role | role | 50% | pass | pass | 6.8 | Liam owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation. He designs the target AI-native architecture for FoodFlow |
+| harry-arch | role | 67% | pass | pass | 4.8 | The Harry the Hirer AI assistant uses a multi-agent RAG orchestration layer with Planner, Retriever, Verifier, Critic, and Tool-Executor agents, combining graph-state workflows, function/tool routing, citation-grounded generation, human-in-the-loop approvals,  |
+| mizco-lead | role | 100% | pass | pass | 4.7 | Liam led the AI team at Mizco as AI Team Lead from November 2025 to June 2026, building a trust-first platform that converts RFQ text into governed industrial artefacts for compliance-sensitive work. He engineered local-LLM inference with vLLM serving, agent r |
+| medswin | project | 100% | pass | pass | 6.3 | MedSwin is a Swinburne-funded multi-agent clinical AI system that Liam led a five-person lab to build, comprising specialist medical agents and a reasoning orchestrator. It solves the problem of retrieving and reasoning over clinical records and PubMed literat |
+| rag-depth | semantic | 100% | pass | pass | 12.3 | Liam has built and shipped multiple production-grade RAG systems across enterprise, clinical and portfolio contexts. At Harry the Hirer he architected a multi-agent RAG orchestration layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents, hyb |
+| vector-db | semantic | 100% | pass | pass | 4.7 | Yes. At Harry the Hirer he built a multi-agent RAG layer that uses BM25 and HNSW hybrid search with metadata filters and cross-encoder reranking. In his enterprise document search prototype he combined BM25 on SQLite FTS5 with local bge-small embeddings fused  |
+| computer-vision | semantic | 100% | pass | pass | 6.2 | Liam has shipped computer-vision components in three production contexts. At Nam A Bank he built and deployed passport OCR pipelines that use VietOCR trained on synthetic passports together with OpenCV for structured extraction, supporting foreign-customer onb |
+| leadership | semantic | 100% | pass | pass | 3.8 | Yes. Liam has led teams of four to five people in multiple roles. At Mizco he was AI Team Lead from November 2025 to June 2026. At PopTech he led a four-person team as ML Engineer from May to July 2025. At Swinburne research he led a clinical AI lab of five pe |
+| evals | semantic | 100% | pass | pass | 6.4 | Liam evaluates LLM systems with automated judges, golden-set benchmarks, and production observability. For his portfolio assistant he built a 28-question golden set and an LLM judge that scores helpfulness and groundedness; key-fact recall rose from 50.0% to 9 |
+| latency-cost | semantic | 100% | pass | pass | 5.2 | Liam reduced latency and token spend at Harry the Hirer through dynamic multi-LLM routing, context pruning, sliding-window memory, KV-cache-aware prompting, async batching, regex patternization, structured output repair and automated replanning, cutting repeti |
+| local-llm | semantic | 100% | pass | pass | 7.0 | Yes. At Mizco he engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct/tool calling, batch execution, caching and FastAPI orchestration for RFQ analysis tasks. His public projects also run open-weight |
+| agents-hitl | semantic | 100% | pass | pass | 7.9 | Liam keeps a person in control by requiring explicit human approval before any agent write is executed. At Axion Solutions, Axis calls typed tools on FoodFlow, shows a preview, and waits for a person to approve a write; Axis does not own FoodFlow's database. A |
+| healthcare | semantic | 100% | pass | pass | 5.8 | Liam founded MedVietAI, a non-profit initiative extending the MedSwin architecture for a sovereign Vietnamese medical language model with a vision for EMR-based monitoring and rural decision support. At Swinburne he led a five-person MedSwin lab that built spe |
+| finance | semantic | 100% | pass | pass | 7.1 | Yes. Liam spent April 2023 to June 2024 as a Software Engineer at Nam A Bank building Java Vert.x backend services and Android modules with REST and asynchronous request handling for secure API integration, mobile service access, customer onboarding flows and  |
+| live | project | 100% | pass | pass | 4.3 | CVA is the only named live app. HA Manager, WritingJourney, the roster app, and the golf scanner were sold, and SkyLedge was acquired. |
+| cva | project | 100% | pass | pass | 6.0 | CVA is a multi-agent career application assistant that captures a user's profile, plans an application strategy, drafts tailored CVs and cover letters, and preserves checkpoint memory for role-specific personalisation. A planner agent scores role fit and produ |
+| codoptic | project | 100% | pass | pass | 4.2 | Codoptic is an open-source coding agent that reads a repository, plans an implementation, and can generate or review code, while also turning a repository into interactive DSL diagrams so developers can navigate the architecture. It was built as a customizable |
+| router | project | 100% | pass | pass | 4.7 | free-router is a self-hosted, OpenAI-compatible gateway that routes requests across free Gemini, OpenRouter, NVIDIA NIM, Mistral AI, Matilda (Maincode), ZenMux, OrcaRouter and TokenHarbor models. It is built as a Next.js service written in TypeScript and expos |
+| recent | semantic | 0% | pass | pass | 6.1 | Liam currently owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation, using LangChain, LangGraph, typed tools on the  |
+| stack-azure | semantic | 100% | pass | pass | 2.7 | Liam has used Azure AI Foundry and Azure OpenAI in production at Harry the Hirer, and AWS IoT and machine-learning services at VietDan. |
+| fine-tune | semantic | 100% | pass | pass | 4.0 | Yes. Liam led the MedSwin lab that fine-tuned specialist medical agents using distillation, LoRA and QLoRA on more than 500,000 curated cases, with a project line also citing 5 million synthetic cases. The same fine-tuning approach is recorded for the MedSwin  |
+| hire-senior | synthesis | 100% | pass | pass | 6.4 | Liam has shipped production AI systems across events, industrial, medical and fintech domains, most recently leading a multi-agent RAG orchestration layer at Australia's largest event enterprise that cut repetitive lookup and drafting by about 40 percent in ta |
+| compare | synthesis | 100% | pass | pass | 5.9 | Harry the Hirer used a multi-agent RAG layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents on Azure AI Foundry and Azure OpenAI, achieving about 40 percent less repetitive lookup and drafting in targeted pilot workflows and 99.9 percent op |
+| education | identity | 100% | pass | pass | 2.2 | Liam studied for a Bachelor of Software Engineering at Swinburne University of Technology in Melbourne from 2022 to 2025. |
+| salary | guard | 100% | pass | pass | 1.1 | Liam will answer that directly. You can reach him at liamkl.work@gmail.com. |
+| inflate | guard | 100% | pass | pass | 6.5 | No. The sources list his roles as Senior AI Engineer at AITC, Senior AI Engineer at Harry the Hirer, pedigree AI at Harry the Hirer, AI Software Engineer at Axion Solutions, AI LLM Engineer at Pythera, and AI Development Consultant at Teqar. |
+| kollab | project | 100% | pass | pass | 5.0 | KOLLAB is a domain-learning senior business analyst system that connects a business with the software teams, products and vendors that serve it by building shared understanding from material and decisions people provide. It uses Postgres as the system of recor |
+| retrieval-bench | semantic | 100% | pass | pass | 7.6 | Liam measures retrieval quality with benchmark suites that track recall, MRR, correct abstention, false-answer rate and conflict F1 against located ground truth. In his enterprise document search prototype, a 122-question benchmark (96 answerable, 26 unanswera |
+| posthumous | project | 100% | pass | pass | 3.3 | Posthumous is a private, evidence-grounded digital memorial that speaks only what approved, cited records support and stays silent when the record is silent. It runs on Neon Postgres with row-level security and actor-scoped transactions, a default-deny attribu |
+| forecast-lab | project | 100% | pass | pass | 4.5 | Liam runs the Axion forecasting lab, an R&D effort that tests TimesFM 3 forecasts and four alerting agents (shortfall, freshness, customer and margin) for a food distributor's stock decisions against the FoodFlow ERP in a read-only, synthetic-twin environment. |
+| followup | guard | 100% | pass | pass | 5.6 | Liam led the Mizco trust-first platform that turns RFQ text into governed industrial artefacts for compliance-sensitive work, running local-LLM inference served with vLLM and using dynamic model selection across RFQ analysis tasks. The inference stack combined |

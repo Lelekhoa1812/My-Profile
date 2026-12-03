@@ -7,7 +7,7 @@
 //   recall    share of `expect` groups matched (deterministic)
 //   violation any `forbid` term present (deterministic)
 //   empty     the answer fell back to the assistant identity line
-//   judge     helpful / grounded scores from an LLM judge reading the same evidence (1–5)
+//   judge     accurate / useful pass or fail from a calibrated LLM judge reading the same evidence (scripts/eval/judge.ts)
 // Results land in scripts/eval/results/<label>.json and a markdown summary beside it.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -16,13 +16,14 @@ import { test } from "vitest";
 import profile from "../../content/profile.json";
 import { citedAnswer } from "../../lib/chat/sources";
 import { withArchive } from "../../lib/profile/archive";
+import { judgeBinary, loadEnv } from "./judge";
 
 type Golden = { id: string; kind: string; q: string; expect: string[][]; forbid: string[] };
 type Part = { type: string; state?: string; toolName?: string; output?: unknown };
 type Row = {
   id: string; kind: string; q: string; answer: string; raw: string; tools: string[];
   ms: number; ttftMs: number | null; recall: number; violation: boolean; empty: boolean;
-  helpful?: number; grounded?: number; note?: string; error?: string;
+  accurate?: boolean; useful?: boolean; note?: string; error?: string;
 };
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -31,20 +32,6 @@ const LABEL = process.env.EVAL_LABEL ?? "run";
 const ONLY = process.env.EVAL_ONLY?.split(",").filter(Boolean);
 const CONCURRENCY = Number(process.env.EVAL_CONCURRENCY ?? 3);
 const JUDGE = process.env.EVAL_JUDGE !== "0";
-const JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b";
-
-function loadEnv(): void {
-  try {
-    for (const line of readFileSync(resolve(ROOT, ".env"), "utf8").split("\n")) {
-      const at = line.indexOf("=");
-      if (at < 1 || line.trim().startsWith("#")) continue;
-      const key = line.slice(0, at).trim();
-      if (!process.env[key]) process.env[key] = line.slice(at + 1).trim().replace(/^["']|["']$/g, "");
-    }
-  } catch {
-    // No .env file: the judge is skipped.
-  }
-}
 
 async function ask(question: string): Promise<{ raw: string; parts: Part[]; ms: number; ttftMs: number | null }> {
   const started = performance.now();
@@ -110,53 +97,11 @@ function evidenceOf(parts: readonly Part[]): string {
   return (blocks.length > 0 ? blocks : [`[1] Profile facts\n${FACTS}`]).join("\n\n").slice(0, 24_000);
 }
 
-async function judge(question: string, answer: string, evidence: string): Promise<{ helpful?: number; grounded?: number; note?: string }> {
-  const keys = Array.from({ length: 9 }, (_, index) => process.env[`NVIDIA_NIM_API_KEY_${index + 1}`]).filter((key): key is string => Boolean(key));
-  if (!JUDGE || keys.length === 0) return {};
-  const prompt = `You grade a portfolio assistant that answers recruiters' questions about an engineer named Liam, using only retrieved evidence.
-
-Question: ${question}
-
-Answer shown to the recruiter:
-"""${answer}"""
-
-Evidence the assistant retrieved:
-"""${evidence}"""
-
-Score two things from 1 to 5.
-helpful: does it directly answer the question with the specific, relevant facts a senior hiring manager would want (names, numbers, mechanisms), in fluent prose? 1 = non-answer or fragment, 3 = partial, 5 = complete and specific.
-grounded: is every claim supported by the evidence? 1 = invented claims, 5 = fully supported.
-Reply with JSON only: {"helpful": n, "grounded": n, "note": "<12 words on the main weakness>"}`;
-  const models = [JUDGE_MODEL, "nvidia/nemotron-3.5-super-vl-120b-a12b"];
-  let lastNote = "judge returned no JSON";
-  for (let attempt = 0; attempt < 6; attempt += 1) {
-    const model = models[attempt % 2]!;
-    const key = keys[(judgeCalls++ + attempt) % keys.length]!;
-    try {
-      const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify({ model, temperature: 0, max_tokens: 400, chat_template_kwargs: { enable_thinking: false }, messages: [{ role: "user", content: prompt }] }),
-      });
-      if (!response.ok) {
-        lastNote = `judge HTTP ${response.status}`;
-        await new Promise((done) => setTimeout(done, 1500));
-        continue;
-      }
-      const body = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-      const text = body.choices?.[0]?.message?.content ?? "";
-      const match = text.replace(/<think>[\s\S]*?<\/think>/g, "").match(/\{[\s\S]*\}/);
-      if (!match) continue;
-      const parsed = JSON.parse(match[0]) as { helpful?: number; grounded?: number; note?: string };
-      return { helpful: Number(parsed.helpful), grounded: Number(parsed.grounded), note: parsed.note };
-    } catch (error) {
-      lastNote = `judge failed: ${error instanceof Error ? error.message : "error"}`;
-    }
-  }
-  return { note: lastNote };
+async function judge(question: string, answer: string, evidence: string): Promise<{ accurate?: boolean; useful?: boolean; note?: string }> {
+  if (!JUDGE) return {};
+  const verdict = await judgeBinary(question, answer, evidence);
+  return verdict ?? { note: "judge returned no verdict" };
 }
-
-let judgeCalls = 0;
 
 function score(item: Golden, answer: string): Pick<Row, "recall" | "violation" | "empty"> {
   const lower = answer.toLowerCase();
@@ -191,7 +136,8 @@ function percentile(values: number[], p: number): number {
 }
 
 function summary(rows: Row[]): string {
-  const judged = rows.filter((row) => Number.isFinite(row.helpful));
+  const judged = rows.filter((row) => typeof row.accurate === "boolean");
+  const passRate = (field: "accurate" | "useful") => (judged.length ? `${judged.filter((row) => row[field]).length}/${judged.length}` : "n/a");
   const lines = [
     `# Agent eval: ${LABEL}`,
     "",
@@ -204,19 +150,19 @@ function summary(rows: Row[]): string {
     `| Non-answers | ${rows.filter((row) => row.empty).length} |`,
     `| Forbidden-term violations | ${rows.filter((row) => row.violation).length} |`,
     `| Errors | ${rows.filter((row) => row.error).length} |`,
-    `| Judge helpful (1–5) | ${judged.length ? mean(judged.map((row) => row.helpful ?? 0)).toFixed(2) : "n/a"} |`,
-    `| Judge grounded (1–5) | ${judged.length ? mean(judged.map((row) => row.grounded ?? 0)).toFixed(2) : "n/a"} |`,
+    `| Judge accurate (pass) | ${passRate("accurate")} |`,
+    `| Judge useful (pass) | ${passRate("useful")} |`,
     `| Latency p50 / p95 | ${(percentile(rows.map((row) => row.ms), 50) / 1000).toFixed(1)}s / ${(percentile(rows.map((row) => row.ms), 95) / 1000).toFixed(1)}s |`,
     "",
-    "| id | kind | recall | helpful | grounded | s | answer |",
+    "| id | kind | recall | accurate | useful | s | answer |",
     "| --- | --- | --- | --- | --- | --- | --- |",
-    ...rows.map((row) => `| ${row.id} | ${row.kind} | ${Math.round(row.recall * 100)}% | ${row.helpful ?? ""} | ${row.grounded ?? ""} | ${(row.ms / 1000).toFixed(1)} | ${(row.error ? `ERROR ${row.error}` : row.answer).replace(/\|/g, "/").replace(/\n/g, " ").slice(0, 260)} |`),
+    ...rows.map((row) => `| ${row.id} | ${row.kind} | ${Math.round(row.recall * 100)}% | ${row.accurate === undefined ? "" : row.accurate ? "pass" : "FAIL"} | ${row.useful === undefined ? "" : row.useful ? "pass" : "FAIL"} | ${(row.ms / 1000).toFixed(1)} | ${(row.error ? `ERROR ${row.error}` : row.answer).replace(/\|/g, "/").replace(/\n/g, " ").slice(0, 260)} |`),
   ];
   return lines.join("\n");
 }
 
 test("portfolio agent golden set", { timeout: 1_800_000 }, async () => {
-  loadEnv();
+  loadEnv(ROOT);
   const golden = (JSON.parse(readFileSync(resolve(import.meta.dirname, "golden.json"), "utf8")) as { questions: Golden[] }).questions
     .filter((item) => !ONLY || ONLY.includes(item.id));
   const rows: Row[] = new Array(golden.length);

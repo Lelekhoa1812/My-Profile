@@ -1,0 +1,26 @@
+{
+ "binary3.dev.accurate": {
+  "n": 26,
+  "humanFail": 5,
+  "tpr": 1,
+  "tnr": 1,
+  "agreement": 1,
+  "kappa": 1,
+  "tp": 21,
+  "tn": 5,
+  "fp": 0,
+  "fn": 0
+ },
+ "binary3.dev.useful": {
+  "n": 26,
+  "humanFail": 1,
+  "tpr": 1,
+  "tnr": 1,
+  "agreement": 1,
+  "kappa": 1,
+  "tp": 25,
+  "tn": 1,
+  "fp": 0,
+  "fn": 0
+ }
+}
