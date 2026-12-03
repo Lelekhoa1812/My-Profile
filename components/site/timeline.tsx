@@ -231,6 +231,13 @@ export function Timeline({ roles, lanes, now }: { roles: Role[]; lanes: { id: La
 
 function RoleList({ roles, lanes, lane, onLane, focus }: { roles: Role[]; lanes: { id: Lane; label: string }[]; lane: string; onLane: (value: string) => void; focus: string | null }) {
   const { ask, busy } = useRecordChat();
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (id: string) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const sorted = [...roles].sort((a, b) => (b.end ?? "9999").localeCompare(a.end ?? "9999") || b.start.localeCompare(a.start));
   const shown = lane === "all" ? sorted : sorted.filter((role) => role.lane === lane);
   const chips = [{ value: "all", label: "All", count: roles.length }, ...lanes.map((item) => ({ value: item.id, label: item.label, count: roles.filter((role) => role.lane === item.id).length }))];
@@ -259,7 +266,28 @@ function RoleList({ roles, lanes, lane, onLane, focus }: { roles: Role[]; lanes:
               <div>
                 <p className="pretty leading-relaxed text-white/88">{role.outcome}</p>
                 {role.proof ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-white/72">{role.proof}</p> : null}
-                <p className="data mt-2 text-[10px] text-white/50">{lanes.find((item) => item.id === role.lane)?.label}</p>
+                {role.detail.length > 0 ? (
+                  <>
+                    <ul id={`detail-${role.id}`} hidden={!open.has(role.id)} className="mt-4 space-y-3 border-l border-white/20 pl-4">
+                      {role.detail.map((line) => (
+                        <li key={line} className="pretty text-[0.9375rem] leading-relaxed text-white/78">
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => toggle(role.id)}
+                      aria-expanded={open.has(role.id)}
+                      aria-controls={`detail-${role.id}`}
+                      className="mt-3 inline-flex min-h-8 items-center border-b border-white/35 pb-0.5 text-[0.875rem] text-ink transition-colors hover:border-white"
+                    >
+                      {open.has(role.id) ? "See less" : "See more..."}
+                      <span className="sr-only"> about {role.employer}, {role.title}</span>
+                    </button>
+                  </>
+                ) : null}
+                <p className="data mt-3 text-[10px] text-white/50">{lanes.find((item) => item.id === role.lane)?.label}</p>
               </div>
               <button
                 type="button"

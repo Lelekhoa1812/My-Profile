@@ -12,6 +12,8 @@ export type Role = {
   outcome: string;
   proof: string | null;
   overlap: string | null;
+  /** Shown under "See more": what was built and owned, in plain statements. */
+  detail: string[];
 };
 
 /** gate: a person approves here. check: an automated check that can stop the flow. */
@@ -127,13 +129,13 @@ export const cases: Case[] = [
     ],
     limits: "The 40% figure covers targeted pilot workflows, not a company-wide rollout.",
     also: "Also at Harry the Hirer (Mar – May 2026): a ten-signal mate-selection ensemble for thoroughbred breeding. It combines matrix factorisation, GBM temporal ranking, VAE genetic fingerprints and Bayesian nicking, with temporal splits against leakage.",
-    stack: ["Azure AI Foundry", "Azure OpenAI", "LangGraph", "FastAPI", "MCP", "Docker"],
+    stack: ["Azure Foundry", "Azure OpenAI", "LangGraph", "FastAPI", "MCP", "Docker"],
     flow: [
       { label: "Planner", note: "query decomposition" },
       { label: "Retriever", note: "BM25 + HNSW · rerank" },
       { label: "Tool executor", note: "typed stock tools" },
-      { label: "Verifier + critic", note: "evidence check" },
-      { label: "Event planner approves", gate: true },
+      { label: "Verifier & critic", note: "evidence check" },
+      { label: "Event planner", gate: true },
       { label: "Cited answer" },
     ],
     links: [],
@@ -185,7 +187,7 @@ export const cases: Case[] = [
     stack: ["vLLM", "FastAPI", "Next.js", "Constrained JSON", "ReAct", "OpenTelemetry"],
     flow: [
       { label: "RFQ intake", note: "PDF · DOCX · XLSX" },
-      { label: "IDP and ETL", note: "standardise" },
+      { label: "IDP & ETL", note: "standardise" },
       { label: "Local agents", note: "vLLM · constrained JSON" },
       { label: "Self-correction", note: "backfill · recovery" },
       { label: "Confidence gate", check: true },
@@ -295,10 +297,10 @@ export const cases: Case[] = [
       "The benchmark runs as a CI gate in about eight minutes.",
     ],
     limits: "The corpus is small and partly synthetic, so the gains are directional. Abstention is still only 50%.",
-    stack: ["BM25 (SQLite FTS5)", "bge-small embeddings", "Reciprocal rank fusion", "OCR", "Python"],
+    stack: ["SQLite FTS5", "bge embeddings", "Rank fusion", "OCR", "Python"],
     flow: [
       { label: "Ingest", note: "PDF · DOCX · PPTX · XLSX · OCR" },
-      { label: "BM25 + embeddings" },
+      { label: "BM25 & embeddings" },
       { label: "Rank fusion", note: "RRF" },
       { label: "Findings", note: "supported · conflict · insufficient" },
       { label: "Strictness", note: "lenient · balanced · strict", check: true },
@@ -335,12 +337,12 @@ export const cases: Case[] = [
     limits:
       "BERTScore compares an answer with reference text. It does not measure clinical correctness. The resume reports selected releases among Australia's most downloaded AI models in Nov–Dec 2025.",
     also: "I also founded MedVietAI, a non-profit Vietnamese medical language model that extends the MedSwin architecture. Vietnam's National Data Association sponsors it.",
-    stack: ["LoRA / QLoRA", "Distillation", "Agentic RAG", "PubMed", "EMR/EHR", "Hugging Face"],
+    stack: ["LoRA & QLoRA", "Distillation", "Agentic RAG", "PubMed", "EMR/EHR", "Hugging Face"],
     flow: [
       { label: "Orchestrator" },
       { label: "Specialists", note: "diagnostics · pharmacology · triage" },
       { label: "Retrieval", note: "EMR/EHR · PubMed · 8M reranker" },
-      { label: "Citation and safety", note: "guardrails", check: true },
+      { label: "Citation & safety", note: "guardrails", check: true },
       { label: "Evaluation", note: "MedMCQA · PubMedQA · MedQuAD" },
       { label: "Release", note: "models · datasets · Spaces" },
     ],
@@ -413,24 +415,204 @@ export const lanes: { id: Lane; label: string }[] = [
 ];
 
 export const roles: Role[] = [
-  { id: "axion", sectionId: "role-axion", employer: "Axion Solutions", title: "Senior AI Software Engineer", place: null, start: "2026-07", end: null, lane: "full-time", outcome: "Searches for startups and investors, then drafts the portfolio update.", proof: null, overlap: null },
-  { id: "teqar", sectionId: "role-teqar", employer: "Teqar", title: "AI Development Consultant", place: "Perth", start: "2025-05", end: null, lane: "consulting", outcome: "Shows each client where AI fits their work, then writes the plan to build it.", proof: null, overlap: null },
-  { id: "harry-senior", sectionId: "role-harry-senior", employer: "Harry the Hirer", title: "Senior AI Engineer", place: "Melbourne", start: "2025-12", end: "2026-07", lane: "full-time", outcome: "Gave event planners answers they could check on stock, logistics, and documents.", proof: "Lookup and drafting in the pilot fell about 40%.", overlap: null },
-  { id: "swinburne-research", sectionId: "role-swinburne-research", employer: "Swinburne University", title: "Researcher", place: "Melbourne", start: "2025-08", end: "2026-07", lane: "research", outcome: "Led a five-person lab that answered clinical questions.", proof: "The answers reached 86% BERTScore on MedMCQA, PubMedQA, and MedQuAD.", overlap: null },
-  { id: "mizco", sectionId: "role-mizco", employer: "Mizco", title: "AI Team Lead", place: "Perth", start: "2025-11", end: "2026-06", lane: "consulting", outcome: "Turned each quote request into an industrial document a reviewer could check.", proof: "Manual review and document preparation fell about 50% in the targeted work.", overlap: null },
-  { id: "harry-pedigree", sectionId: "role-harry-pedigree", employer: "Harry the Hirer", title: "ML and Data Science", place: "Melbourne", start: "2026-03", end: "2026-05", lane: "consulting", outcome: "Built a mate-selection aid for breeders on the Black Caviar line.", proof: "The model uses ten signals from the pedigree.", overlap: null },
-  { id: "aitc", sectionId: "role-aitc", employer: "AITC", title: "Senior AI Engineer", place: "Remote", start: "2025-06", end: "2025-11", lane: "full-time", outcome: "Turned partner PDFs into guidance staff could read.", proof: null, overlap: null },
-  { id: "hai-au", sectionId: "role-hai-au", employer: "Hai Au Academy", title: "AI Software Engineer", place: "Binh Duong", start: "2025-08", end: "2025-10", lane: "consulting", outcome: "Built the student system for enrolment, placement, timetables, and attendance.", proof: "Admin effort fell about 35%.", overlap: null },
-  { id: "pythera", sectionId: "role-pythera", employer: "Pythera", title: "AI LLM Engineer", place: "Remote", start: "2025-01", end: "2025-09", lane: "full-time", outcome: "Helped build Clara, a Vietnamese medical model used at 175 Hospital.", proof: "It passed 95% recall and 92% precision on labelled sets.", overlap: null },
-  { id: "poptech", sectionId: "role-poptech", employer: "PopTech", title: "ML Engineer", place: "Melbourne", start: "2025-05", end: "2025-07", lane: "consulting", outcome: "Led four people on electricity forecasts and control from site sensors.", proof: null, overlap: null },
-  { id: "nam-a-ai", sectionId: "role-nam-a-ai", employer: "Nam A Bank", title: "AI & Data Engineer", place: "Ho Chi Minh City", start: "2024-12", end: "2025-05", lane: "consulting", outcome: "Read passports and remittance papers for customer onboarding.", proof: null, overlap: null },
-  { id: "inet", sectionId: "role-inet", employer: "iNet Solution", title: "Software & Data Scientist", place: "Ho Chi Minh City", start: "2024-04", end: "2025-03", lane: "full-time", outcome: "Led the work that read news text and returned a sentiment score, a fact check, and a short summary.", proof: null, overlap: null },
-  { id: "vietdan-ml", sectionId: "role-vietdan-ml", employer: "VietDan JSC", title: "ML Engineer", place: "Remote", start: "2024-12", end: "2025-02", lane: "consulting", outcome: "Read water-meter photos so staff entered fewer readings.", proof: "Manual meter processing fell about 35%.", overlap: null },
-  { id: "nam-a-software", sectionId: "role-nam-a-software", employer: "Nam A Bank", title: "Software Engineer", place: "Remote", start: "2023-04", end: "2024-06", lane: "full-time", outcome: "Built features for the mobile banking app and the services behind it.", proof: null, overlap: null },
-  { id: "vietdan-cloud", sectionId: "role-vietdan-cloud", employer: "VietDan JSC", title: "Cloud Software Engineer", place: "Remote", start: "2022-06", end: "2023-03", lane: "full-time", outcome: "Built the cloud services that ran the device apps and their models.", proof: null, overlap: null },
-  { id: "alta", sectionId: "role-alta", employer: "Alta Media", title: "DevOps Cloud Engineer", place: "Remote", start: "2022-05", end: "2023-01", lane: "consulting", outcome: "Kept releases running on AWS and Azure.", proof: null, overlap: null },
-  { id: "tien-thanh", sectionId: "role-tien-thanh", employer: "Tien Thanh Co", title: "IoT and Software Engineer", place: "Ho Chi Minh City", start: "2020-01", end: "2020-08", lane: "full-time", outcome: "Put device APIs and device data on AWS and Azure.", proof: null, overlap: null },
-  { id: "degree", sectionId: "education-swinburne", employer: "Swinburne University", title: "Bachelor of Software Engineering", place: "Melbourne", start: "2022-02", end: "2025-11", lane: "research", outcome: "Finished the degree while working in industry roles.", proof: null, overlap: null },
+  {
+    id: "axion", sectionId: "role-axion", employer: "Axion Solutions", title: "Senior AI Software Engineer", place: null, start: "2026-07", end: null, lane: "full-time",
+    outcome: "Owns the AI vision, product strategy and operating model for Axis, and designs the AI-native architecture for FoodFlow, a multi-tenant food-distribution ERP.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Axis: a component-based LangChain and LangGraph workflow engine. Modular actions, connectors, scoring, review gates and outreach nodes assemble into version-controlled pipelines, and portfolio artefacts are immutable.",
+      "Axis scouts and scores startups for VCs, investors and incubators, runs evidence-backed risk analysis and automates engagement. The loop reverses for startups looking for the right investors, using Apollo, Seamless, Tavily, web crawling and ETL.",
+      "FoodFlow AI-native: the target design has people and agents share one set of governed actions. Each action carries typed inputs, preconditions, evidence and undo, and a policy layer sets agent identity, autonomy per action, value limits and approvals.",
+      "The same design adds an append-only event record behind audit and replay, lessons with a scope, owner, approval and undo, evaluation sets drawn from real work, and a separate database per business. Each capability is claimed only once it is built.",
+      "Governance for both: LangSmith and OpenTelemetry traces, human approval gates, audit trails and reusable connector controls. Also runs an R&D forecasting lab on TimesFM 3 against a synthetic twin; nothing has run on a live tenant.",
+    ],
+  },
+  {
+    id: "teqar", sectionId: "role-teqar", employer: "Teqar", title: "AI Development Consultant", place: "Perth", start: "2025-05", end: null, lane: "consulting",
+    outcome: "Audits each B2B client's operating model, maps the workflows, then turns the gap analysis into a roadmap for building AI where it pays.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Covers ETL and IDP, cognitive CRM, chatbots, virtual call centres and forecasting.",
+      "Scopes predictive analytics, computer-vision quality assurance, automation architectures and data-pipeline modernisation.",
+      "Ties each initiative to an operational metric so the productivity case can be checked.",
+    ],
+  },
+  {
+    id: "harry-senior", sectionId: "role-harry-senior", employer: "Harry the Hirer", title: "Senior AI Engineer", place: "Melbourne", start: "2025-12", end: "2026-07", lane: "full-time",
+    outcome: "Led AI transformation at Australia's largest event enterprise. A multi-agent RAG layer gave event planners cited answers on inventory, logistics and documents.",
+    proof: "Lookup and drafting in the pilot fell about 40%.",
+    overlap: null,
+    detail: [
+      "Multi-agent RAG on Azure AI Foundry, Azure OpenAI, LangGraph and FastAPI: Planner, Retriever, Verifier, Critic and Tool-Executor agents over graph-state workflows, tool routing, citation-grounded generation and human approvals.",
+      "Retrieval and validation: agentic chunking, query decomposition, multi-query expansion, BM25 plus HNSW hybrid search, metadata filtering, cross-encoder reranking, provenance scoring and hallucination regression tests.",
+      "Cost and latency: dynamic multi-LLM routing, context pruning, sliding-window memory, async batching, structured-output repair and automated replanning.",
+      "Document and ERP path: GPU-backed OCR and IDP with VLM-assisted extraction, Pydantic contracts, constrained JSON, MCP-to-ERP adapters, MSAL authentication and Dockerised services, with 99.9% operational uptime on the validation suite.",
+    ],
+  },
+  {
+    id: "swinburne-research", sectionId: "role-swinburne-research", employer: "Swinburne University", title: "Researcher", place: "Melbourne", start: "2025-08", end: "2026-07", lane: "research",
+    outcome: "Led a five-person clinical AI lab building specialist medical agents and a reasoning orchestrator.",
+    proof: "The answers reached 86% BERTScore on MedMCQA, PubMedQA, and MedQuAD.",
+    overlap: null,
+    detail: [
+      "Fine-tuned LLMs on 500K+ curated and synthetic cases using distillation, LoRA, QLoRA and augmentation.",
+      "Built agentic RAG over EMR/EHR and PubMed with safety guardrails.",
+      "Trained an 8M-document biomedical reranker and integrated it into the orchestrator.",
+      "Released open datasets and models through MedSwin on Hugging Face.",
+    ],
+  },
+  {
+    id: "mizco", sectionId: "role-mizco", employer: "Mizco", title: "AI Team Lead", place: "Perth", start: "2025-11", end: "2026-06", lane: "consulting",
+    outcome: "Led architecture and production delivery of a Trust-First AI platform that turns RFQ documents into industrial artefacts a reviewer can check.",
+    proof: "Manual review and document preparation fell about 50% in the targeted work.",
+    overlap: null,
+    detail: [
+      "Local LLM inference on vLLM with agent routing, dynamic model selection, constrained JSON, ReAct and tool calling, batching, caching and FastAPI orchestration, balancing latency, cost and reasoning depth.",
+      "A Next.js operations cockpit with OpenTelemetry-style traces, structured logs, confidence gates, validation suites and concurrency-aware tool execution, so agent behaviour is observable and reviewable.",
+      "IDP and ETL standardisation across PDF, DOCX and XLSX, long-context RAG memory, self-correction, backfill and recovery loops, and human escalation so the system never reports false completeness.",
+    ],
+  },
+  {
+    id: "harry-pedigree", sectionId: "role-harry-pedigree", employer: "Harry the Hirer", title: "ML and Data Science", place: "Melbourne", start: "2026-03", end: "2026-05", lane: "consulting",
+    outcome: "Rebuilt a legacy thoroughbred pedigree platform, the Black Caviar line, as an AI-first mate-selection engine that balances genetic merit, compatibility and inbreeding risk.",
+    proof: "The model uses ten signals from the pedigree.",
+    overlap: null,
+    detail: [
+      "A 10-signal hybrid ensemble for bipartite ranking: matrix factorisation, GBM temporal ranking, VAE genetic fingerprints, Bayesian nicking, a modernised Dosage Theory and a Shared Ancestor Compatibility Kernel.",
+      "GAT-inspired 64-dimension pedigree embeddings with BFS graph expansion.",
+      "Strict temporal splits to prevent leakage, and LLM-written explanations so each breeding recommendation can be read and challenged.",
+    ],
+  },
+  {
+    id: "aitc", sectionId: "role-aitc", employer: "AITC", title: "Senior AI Engineer", place: "Remote", start: "2025-06", end: "2025-11", lane: "full-time",
+    outcome: "Architected and led an industrial AI assistant that turns unstructured partner PDFs into operational guidance staff can use.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Combined LLMs, NLP and OCR/IDP into document-intelligence and knowledge workflows.",
+      "Owned ingestion, preprocessing, deployment and optimisation.",
+      "Mentored data engineers while scaling the assistant for strategic technology partners.",
+    ],
+  },
+  {
+    id: "hai-au", sectionId: "role-hai-au", employer: "Hai Au Academy", title: "AI Software Engineer", place: "Binh Duong", start: "2025-08", end: "2025-10", lane: "consulting",
+    outcome: "Delivered a bilingual student-management platform for multi-campus school operations.",
+    proof: "Admin effort fell about 35%.",
+    overlap: null,
+    detail: [
+      "Covers enrolment, class scheduling, placement testing, attendance, reporting dashboards and role-based access, built as API-driven modules.",
+      "MCP-enabled chatbot workflows with Vietnamese and English NLP helpers and translation support.",
+      "Human approvals keep staff in control of what the chatbot does while routine administration is automated.",
+    ],
+  },
+  {
+    id: "pythera", sectionId: "role-pythera", employer: "Pythera", title: "AI LLM Engineer", place: "Remote", start: "2025-01", end: "2025-09", lane: "full-time",
+    outcome: "Contributed to Clara, a Vietnamese medical language and vision assistant adopted by 175 Hospital in Ho Chi Minh City.",
+    proof: "It passed 95% recall and 92% precision on labelled sets.",
+    overlap: null,
+    detail: [
+      "Trained on 400K+ doctor-annotated cases and 210K+ X-ray and MRI samples, with clinical dialogue, imaging context and distilled, synthetic supervision.",
+      "Led the EMR-integrated agentic RAG, medication-safety grounding and retrieval validation.",
+      "Benchmark pipelines reached over 95% recall and over 92% precision on labelled medical datasets.",
+    ],
+  },
+  {
+    id: "poptech", sectionId: "role-poptech", employer: "PopTech", title: "ML Engineer", place: "Melbourne", start: "2025-05", end: "2025-07", lane: "consulting",
+    outcome: "Led a four-person team on an IoT electricity forecasting and control platform built on noisy site sensors.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Sensor-quality pipelines with KNN and linear-regression imputation, anomaly detection, drift monitoring and feature engineering.",
+      "TFT, XGBoost and DQN models with LLM advisory interfaces and speech input and output, behind predictive billing and energy recommendations.",
+      "Control-loop decision support for IoT devices.",
+    ],
+  },
+  {
+    id: "nam-a-ai", sectionId: "role-nam-a-ai", employer: "Nam A Bank", title: "AI & Data Engineer", place: "Ho Chi Minh City", start: "2024-12", end: "2025-05", lane: "consulting",
+    outcome: "Built OCR, computer-vision and LLM workflows for faster foreign-customer onboarding, including passport reading.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Passport OCR trained on a synthetic dataset I generated, plus document-intelligence pipelines for passports and remittance papers.",
+      "Preprocessing, validation and model-evaluation workflows using OpenCV, Python analytics, structured extraction and API integration.",
+      "Business research on remittance expansion and market signals, turned into digital-banking insights.",
+    ],
+  },
+  {
+    id: "inet", sectionId: "role-inet", employer: "iNet Solution", title: "Software & Data Scientist", place: "Ho Chi Minh City", start: "2024-04", end: "2025-03", lane: "full-time",
+    outcome: "Led an LLM-powered analytics pipeline that reads news text and returns a sentiment score, a fact check and a short summary.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Built on Obsei and Transformers on a cloud architecture.",
+      "Generated business insight from large collections of documents and articles.",
+    ],
+  },
+  {
+    id: "vietdan-ml", sectionId: "role-vietdan-ml", employer: "VietDan JSC", title: "ML Engineer", place: "Remote", start: "2024-12", end: "2025-02", lane: "consulting",
+    outcome: "Built and productionised a real-time water-meter OCR system so staff key in fewer readings.",
+    proof: "Manual meter processing fell about 35%.",
+    overlap: null,
+    detail: [
+      "Next.js, Node.js and Flask services with YOLOv5x and OCR, trained on 10,000+ annotated samples.",
+      "Tuned deployment across Jetson Nano and AWS EC2.",
+    ],
+  },
+  {
+    id: "nam-a-software", sectionId: "role-nam-a-software", employer: "Nam A Bank", title: "Software Engineer", place: "Remote", start: "2023-04", end: "2024-06", lane: "full-time",
+    outcome: "Built banking software components: Vert.x backend services and Java Android modules for the mobile banking app.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Secure API integration, mobile service access and customer onboarding flows.",
+      "RESTful service design, asynchronous request handling and authentication-aware data flows.",
+      "Mobile UI improvements, web-service performance tuning and cross-team debugging in a high-compliance setting.",
+    ],
+  },
+  {
+    id: "vietdan-cloud", sectionId: "role-vietdan-cloud", employer: "VietDan JSC", title: "Cloud Software Engineer", place: "Remote", start: "2022-06", end: "2023-03", lane: "full-time",
+    outcome: "Built AWS-hosted cloud services for IoT and ML applications used by production clients.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "API gateways, load-balanced backend services and telemetry ingestion.",
+      "MLOps integration points and drift-monitoring hooks.",
+      "Deployment automation.",
+    ],
+  },
+  {
+    id: "alta", sectionId: "role-alta", employer: "Alta Media", title: "DevOps Cloud Engineer", place: "Remote", start: "2022-05", end: "2023-01", lane: "consulting",
+    outcome: "Ran AWS and Azure deployment engineering: Dockerised services, Kubernetes workloads and CI/CD for cloud-hosted products.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "CI/CD automation and release workflows.",
+      "Environment hardening and monitoring.",
+      "Made releases more reliable and repeatable.",
+    ],
+  },
+  {
+    id: "tien-thanh", sectionId: "role-tien-thanh", employer: "Tien Thanh Co", title: "IoT and Software Engineer", place: "Ho Chi Minh City", start: "2020-01", end: "2020-08", lane: "full-time",
+    outcome: "Containerised IoT APIs and device-data workloads on AWS and Azure for production operations.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Docker and Kubernetes packaging of APIs and device data.",
+      "Deployment automation and monitoring for scalable service delivery.",
+    ],
+  },
+  {
+    id: "degree", sectionId: "education-swinburne", employer: "Swinburne University", title: "Bachelor of Software Engineering", place: "Melbourne", start: "2022-02", end: "2025-11", lane: "research",
+    outcome: "Finished the degree while working in industry roles.",
+    proof: null,
+    overlap: null,
+    detail: [
+      "Capstone: an OBD-II fleet predictive-maintenance platform, led as a four-person team and later acquired by SkyLedge Kenya.",
+      "Ericsson 5G digital twin, a project funded by Ericsson Vietnam and Swinburne.",
+    ],
+  },
 ];
 
 export const projects: Project[] = [
@@ -468,6 +650,6 @@ export const research = {
 export const skills: { group: string; items: string[] }[] = [
   { group: "Agents and LLMOps", items: ["LangGraph", "LangChain", "LangSmith", "LlamaIndex", "MCP", "Tool calling", "Human approval", "Evals"] },
   { group: "Retrieval and document AI", items: ["RAG", "BM25", "HNSW", "pgvector", "Reranking", "OCR/IDP", "VLMs", "Constrained JSON", "YOLO"] },
-  { group: "Cloud and serving", items: ["Azure AI Foundry", "Azure OpenAI", "AWS Bedrock", "SageMaker", "Salesforce Agentforce", "Nvidia NIM", "Docker", "Kubernetes", "Kafka", "MLflow"] },
+  { group: "Cloud and serving", items: ["Azure Foundry", "Azure OpenAI", "AWS Bedrock", "SageMaker", "Salesforce Agentforce", "Nvidia NIM", "Docker", "Kubernetes", "Kafka", "MLflow"] },
   { group: "Software and applied ML", items: ["Python", "TypeScript", "Java", "FastAPI", "Next.js", "React", "LoRA/QLoRA", "XGBoost"] },
 ];

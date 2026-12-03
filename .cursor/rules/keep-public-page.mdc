@@ -11,10 +11,10 @@ The visitor page stays as the user asked:
 
 - The public title is "AI Software Engineer". Do not put "Senior" back in `person.title` or in `app/layout.tsx`.
 - The Axion job line in the role list stays "Senior AI Software Engineer".
-- Do not lead the public page with Axis, FoodFlow, Copilot, Studio, Data Insight, or Message Writer.
+- Do not lead the public page with Axis, FoodFlow, Copilot, Studio, Data Insight, or Message Writer. Exception, decided by the user on 2026-12-03: the Axion entry in the Timeline names FoodFlow and describes its AI-native design. Nothing else on the page may.
 - Do not restore overlap notes, audit sentences, or the old product screenshots.
 - `components/site/stills.ts` stays on `public/img/illustrations/`.
-- Do not change `lib/site/facts.test.ts` so that it requires FoodFlow or the old stills.
+- Do not change `lib/site/facts.test.ts` so that it requires the old stills. It may require FoodFlow in the Axion Timeline entry only.
 
 `content/profile.json` may keep product facts for the chat record. Leave that record. Do not copy those names back onto the public page.
 
