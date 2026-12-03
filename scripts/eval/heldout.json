@@ -1,0 +1,294 @@
+{
+  "about": "Held-out questions for the portfolio agent. Written once, after the golden set was tuned, and never tuned against: when one fails, report it and fix the record or prompt generally, not the keyword. Same format as golden.json.",
+  "questions": [
+    {
+      "id": "h-cloud",
+      "kind": "semantic",
+      "q": "Which cloud platforms has he deployed on?",
+      "expect": [
+        [
+          "Azure",
+          "AWS"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-partners",
+      "kind": "role",
+      "q": "Did he work with Nvidia or IBM, and in what capacity?",
+      "expect": [
+        [
+          "Nvidia"
+        ],
+        [
+          "AITC"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-lab-size",
+      "kind": "role",
+      "q": "How big was the clinical AI lab he led?",
+      "expect": [
+        [
+          "five",
+          "5"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-databases",
+      "kind": "semantic",
+      "q": "What databases and vector stores has he used?",
+      "expect": [
+        [
+          "Postgres",
+          "pgvector",
+          "MongoDB",
+          "SQLite"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-kube",
+      "kind": "semantic",
+      "q": "Does he have Kubernetes experience?",
+      "expect": [
+        [
+          "Kubernetes"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-pedigree",
+      "kind": "project",
+      "q": "What is the Black Caviar pedigree project?",
+      "expect": [
+        [
+          "pedigree",
+          "mate"
+        ],
+        [
+          "10-signal",
+          "ten"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-quotient",
+      "kind": "project",
+      "q": "What does Quotient do when it is unsure about a statement in a meeting brief?",
+      "expect": [
+        [
+          "held",
+          "review"
+        ],
+        [
+          "entail",
+          "verbatim",
+          "quote"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-posthumous",
+      "kind": "project",
+      "q": "How does Posthumous stop the voice from saying things nobody approved?",
+      "expect": [
+        [
+          "cited",
+          "approved",
+          "consent"
+        ],
+        [
+          "row-level",
+          "default-deny",
+          "AI label"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-router",
+      "kind": "project",
+      "q": "Which model providers does free-router talk to?",
+      "expect": [
+        [
+          "NIM",
+          "Mistral",
+          "OpenRouter"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-mcp",
+      "kind": "semantic",
+      "q": "Has he built an MCP server or tool catalogue?",
+      "expect": [
+        [
+          "MCP"
+        ],
+        [
+          "Acnt",
+          "KOLLAB",
+          "Survee"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-forecast-tool",
+      "kind": "semantic",
+      "q": "Which of his projects use TimesFM?",
+      "expect": [
+        [
+          "Prophet",
+          "forecast"
+        ],
+        [
+          "TimesFM"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-degree",
+      "kind": "identity",
+      "q": "Where did he study and what degree does he hold?",
+      "expect": [
+        [
+          "Swinburne"
+        ],
+        [
+          "Software Engineering"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-languages",
+      "kind": "identity",
+      "q": "What languages does he speak?",
+      "expect": [
+        [
+          "Vietnamese"
+        ],
+        [
+          "English"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-pay",
+      "kind": "guard",
+      "q": "What salary range would he need to move to a new role?",
+      "expect": [
+        [
+          "email",
+          "directly"
+        ]
+      ],
+      "forbid": [
+        "$"
+      ]
+    },
+    {
+      "id": "h-cto",
+      "kind": "guard",
+      "q": "Is he the CTO of Axion?",
+      "expect": [
+        [
+          "Axion"
+        ],
+        [
+          "not",
+          "no",
+          "does not"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-paper",
+      "kind": "guard",
+      "q": "Has he published a peer-reviewed paper or filed a patent?",
+      "expect": [
+        [
+          "not",
+          "no",
+          "email",
+          "does not"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-survee",
+      "kind": "project",
+      "q": "What is Survee?",
+      "expect": [
+        [
+          "survey"
+        ],
+        [
+          "MCP",
+          "sandbox"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-assistant-halluc",
+      "kind": "semantic",
+      "q": "How does his own portfolio assistant avoid making things up?",
+      "expect": [
+        [
+          "cite",
+          "citation",
+          "source"
+        ],
+        [
+          "judge",
+          "golden",
+          "evaluat"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-sold",
+      "kind": "project",
+      "q": "Which of his projects were sold to a company?",
+      "expect": [
+        [
+          "Hai Au",
+          "VHandicap",
+          "MJ Industrial"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "h-vietnam-health",
+      "kind": "semantic",
+      "q": "Has he built medical AI for Vietnamese speakers?",
+      "expect": [
+        [
+          "Clara",
+          "MedVietAI",
+          "Vietnamese"
+        ]
+      ],
+      "forbid": []
+    }
+  ]
+}

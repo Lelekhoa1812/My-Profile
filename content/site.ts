@@ -393,6 +393,7 @@ export const cases: Case[] = [
     ],
     evaluation: [
       "36 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
+      "A separate 20-question held-out set, written afterwards and never tuned against, scored 90% recall with 20 of 20 judged accurate. Its three misses were thin answers that left out a mechanism or a buyer's name.",
       "A pass/fail LLM judge grades accuracy and usefulness against the same evidence. I labelled 43 answers myself, 10 of them wrong on purpose, tuned the judge on 26 and tested it once on the other 17.",
       "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 4.3 s.",
     ],

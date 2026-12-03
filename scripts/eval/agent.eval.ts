@@ -1,6 +1,7 @@
 // Offline evaluation of the portfolio agent against scripts/eval/golden.json.
 //
 //   EVAL_URL=http://localhost:3000 EVAL_LABEL=baseline npm run eval
+//   EVAL_SET=heldout selects scripts/eval/heldout.json, the questions that are never tuned against.
 //
 // It sends each golden question to /api/chat with a fresh thread, applies the same
 // client-side filter the page applies, and scores the shown answer:
@@ -163,7 +164,7 @@ function summary(rows: Row[]): string {
 
 test("portfolio agent golden set", { timeout: 1_800_000 }, async () => {
   loadEnv(ROOT);
-  const golden = (JSON.parse(readFileSync(resolve(import.meta.dirname, "golden.json"), "utf8")) as { questions: Golden[] }).questions
+  const golden = (JSON.parse(readFileSync(resolve(import.meta.dirname, `${process.env.EVAL_SET ?? "golden"}.json`), "utf8")) as { questions: Golden[] }).questions
     .filter((item) => !ONLY || ONLY.includes(item.id));
   const rows: Row[] = new Array(golden.length);
   let next = 0;
