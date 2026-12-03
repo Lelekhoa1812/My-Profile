@@ -162,7 +162,7 @@
         "live app",
         "deployed"
       ],
-      "text": "Shipped work. FoodFlow uses the word production for a business module, not for a release. The record does not say FoodFlow is in a customer production environment. Liam says most of his products and projects are live, so do not describe any one app as the only live app. Public app links: CVA (cva-mauve.vercel.app), Posthumous (posthumous-seven.vercel.app), WritingJourney (ielts-writing-boost.vercel.app), free-router (free-router-olive.vercel.app) and Survee (kqa-bay.vercel.app). His other projects have public repositories or public model pages. Named sold work: HA Manager was sold to Hai Au Group, WritingJourney was sold to Hai Au Group, the roster app was sold to MJ Industrial Australia, the golf scanner was sold to VHandicap, and SkyLedge was acquired by SkyLedge Kenya. A sale or an acquisition is not a production release. Quotient is pre-release, Prophet is a research prototype that runs on the user's own machine, and Posthumous is live while its grounded conversation, retrieval and verifier are still being built."
+      "text": "Shipped work. FoodFlow uses the word production for a business module, not for a release. The record does not say FoodFlow is in a customer production environment. Liam says most of his products and projects are live, so do not describe any one app as the only live app. Public app links: CVA (cva-mauve.vercel.app), Posthumous (posthumous-seven.vercel.app), WritingJourney (ielts-writing-boost.vercel.app), free-router (free-router-olive.vercel.app) and Survee (kqa-bay.vercel.app). His other projects have public repositories or public model pages. Named sold work: HA Manager was sold to Hai Au Group, WritingJourney was sold to Hai Au Group, the roster app was sold to MJ Industrial Australia, the golf scanner was sold to VHandicap, and SkyLedge was acquired by SkyLedge Kenya. A sale or an acquisition is not a production release. Liam says the roster app and SkyLedge are in use at their buyers. Quotient is pre-release, Prophet is a research prototype that runs on the user's own machine, and Posthumous is live while its grounded conversation, retrieval and verifier are still being built."
     },
     {
       "sectionId": "role-harry-senior",
@@ -389,7 +389,7 @@
         "capstone",
         "SkyLedge"
       ],
-      "text": "SkyLedge fleet maintenance. Liam led a four-person capstone team on an OBD-II platform. The resume says SkyLedge Kenya acquired it. Telemetry comes from a Raspberry Pi into FastAPI. Fault prediction uses K-means, XGBoost, Random Forest, and LSTM. The servicing-cost figure is an estimate of about 15 percent."
+      "text": "SkyLedge fleet maintenance. Liam led a four-person capstone team on an OBD-II platform. The resume says SkyLedge Kenya acquired it. Telemetry comes from a Raspberry Pi into FastAPI. Fault prediction uses K-means, XGBoost, Random Forest, and LSTM. Liam says it is in use at SkyLedge Kenya. The servicing-cost figure is an estimate of about 15 percent."
     },
     {
       "sectionId": "project-salle",
@@ -437,7 +437,7 @@
       "aliases": [
         "MJ Industrial"
       ],
-      "text": "Roster management. The resume says this product was sold to MJ Industrial Australia. It is a Kotlin Android app with a Node.js backend and a MariaDB database for rostering, payroll, shift tracking, and payment processing at a Melbourne warehouse. Repository: Lelekhoa1812/RosterManagement. The resume does not list a separate Android employment at MJ Industrial. Built role-based workflows, attendance capture, roster validation and payroll-ready reporting so warehouse managers could reduce scheduling errors, accelerate payment reconciliation and improve operational visibility."
+      "text": "Roster management. The resume says this product was sold to MJ Industrial Australia. It is a Kotlin Android app with a Node.js backend and a MariaDB database for rostering, payroll, shift tracking, and payment processing at a Melbourne warehouse. Liam says the app is in use at MJ Industrial Australia. Repository: Lelekhoa1812/RosterManagement. The resume does not list a separate Android employment at MJ Industrial. Built role-based workflows, attendance capture, roster validation and payroll-ready reporting so warehouse managers could reduce scheduling errors, accelerate payment reconciliation and improve operational visibility."
     },
     {
       "sectionId": "project-ericsson",
