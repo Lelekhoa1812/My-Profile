@@ -28,6 +28,7 @@ AREAS = {
 }
 
 REPO_AREA = {
+    "Posthumous": "agents", "drug-excel": "clinical",
     "prophet": "data", "survee": "agents", "stt-studio": "agents", "Quotient": "agents",
     "free-router": "agents", "CVA": "agents", "undercut": "agents", "prompt-me": "agents",
     "Medical-Chatbot-RAG": "clinical", "AgentDiagram": "agents", "path-game": "play",

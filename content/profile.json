@@ -1,340 +1,609 @@
 {
   "facts": [
-    {"key": "full_name", "kind": "identity", "value": "Dang Khoa Le", "visibility": "public"},
-    {"key": "also_known_as", "kind": "identity", "value": "Liam Le", "visibility": "public"},
-    {"key": "email", "kind": "identity", "value": "liamkl.work@gmail.com", "visibility": "public"},
-    {"key": "phone", "kind": "identity", "value": "0450 445 373", "visibility": "public"},
-    {"key": "location", "kind": "identity", "value": "Melbourne, Australia", "visibility": "public"},
-    {"key": "linkedin", "kind": "link", "value": "https://www.linkedin.com/in/dang-khoa-le-96a6332a8", "visibility": "public"},
-    {"key": "github", "kind": "link", "value": "https://github.com/Lelekhoa1812", "visibility": "public"},
-    {"key": "huggingface", "kind": "link", "value": "https://huggingface.co/khoaliamle", "visibility": "public"},
-    {"key": "public_title", "kind": "identity", "value": "AI Software Engineer", "visibility": "public"},
-    {"key": "page_title", "kind": "identity", "value": "AI Software Engineer", "visibility": "public"},
-    {"key": "degree", "kind": "education", "value": "Bachelor of Software Engineering, Swinburne University of Technology, 2022–2025", "visibility": "public"},
-    {"key": "languages", "kind": "skill", "value": "Vietnamese (native), English (fluent), Mandarin (intermediate)", "visibility": "public"},
-    {"key": "experience_span", "kind": "identity", "value": "The resume summary says 4 years of software engineering experience and 3 years of AI and machine-learning delivery.", "visibility": "public"}
+    {
+      "key": "full_name",
+      "kind": "identity",
+      "value": "Dang Khoa Le",
+      "visibility": "public"
+    },
+    {
+      "key": "also_known_as",
+      "kind": "identity",
+      "value": "Liam Le",
+      "visibility": "public"
+    },
+    {
+      "key": "email",
+      "kind": "identity",
+      "value": "liamkl.work@gmail.com",
+      "visibility": "public"
+    },
+    {
+      "key": "phone",
+      "kind": "identity",
+      "value": "0450 445 373",
+      "visibility": "public"
+    },
+    {
+      "key": "location",
+      "kind": "identity",
+      "value": "Melbourne, Australia",
+      "visibility": "public"
+    },
+    {
+      "key": "linkedin",
+      "kind": "link",
+      "value": "https://www.linkedin.com/in/dang-khoa-le-96a6332a8",
+      "visibility": "public"
+    },
+    {
+      "key": "github",
+      "kind": "link",
+      "value": "https://github.com/Lelekhoa1812",
+      "visibility": "public"
+    },
+    {
+      "key": "huggingface",
+      "kind": "link",
+      "value": "https://huggingface.co/khoaliamle",
+      "visibility": "public"
+    },
+    {
+      "key": "public_title",
+      "kind": "identity",
+      "value": "AI Software Engineer",
+      "visibility": "public"
+    },
+    {
+      "key": "page_title",
+      "kind": "identity",
+      "value": "AI Software Engineer",
+      "visibility": "public"
+    },
+    {
+      "key": "degree",
+      "kind": "education",
+      "value": "Bachelor of Software Engineering, Swinburne University of Technology, 2022–2025",
+      "visibility": "public"
+    },
+    {
+      "key": "languages",
+      "kind": "skill",
+      "value": "Vietnamese (native), English (fluent), Mandarin (intermediate)",
+      "visibility": "public"
+    },
+    {
+      "key": "experience_span",
+      "kind": "identity",
+      "value": "The resume summary says 4 years of software engineering experience and 3 years of AI and machine-learning delivery.",
+      "visibility": "public"
+    }
   ],
   "sections": [
     {
       "sectionId": "role-axion",
       "heading": "Axion Solutions",
       "sourceType": "role",
-      "aliases": ["Axion", "Workflow Engine", "Axis", "FoodFlow"],
+      "aliases": [
+        "Axion",
+        "Workflow Engine",
+        "Axis",
+        "FoodFlow"
+      ],
       "text": "Axion Solutions. AI Software Engineer, July 2026 to present. He owns the AI vision, the product strategy, and the operating model for Axis. FoodFlow is the multi-tenant food-distribution ERP and the system of record, covering sales, purchasing, inventory, production, finance, and delivery scheduling. Axis is a separate product for Studio copilot, data insight, and message drafting. It calls typed tools on FoodFlow, shows a preview, and waits for a person to approve a write. Axis does not own FoodFlow's database. The engine uses LangChain and LangGraph. Modular actions, connectors, scoring, review gates, and version-controlled pipelines assemble the work. LangSmith and OpenTelemetry cover the traces. Human approval gates and audit trails govern execution. The resume also uses the phrase capital-markets automation for investment and growth workflows. That phrase does not rename FoodFlow. The word production in that list is a business module, not a release. Own the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation."
+    },
+    {
+      "sectionId": "project-kollab",
+      "heading": "KOLLAB",
+      "sourceType": "project",
+      "aliases": [
+        "Kolly",
+        "business analyst system",
+        "Axion analyst"
+      ],
+      "visibility": "public",
+      "text": "KOLLAB. A domain-learning senior business analyst system that Liam engineers at Axion Solutions. It connects a business with the software teams, products and vendors that serve it: people provide material and decisions, and KOLLAB builds the shared understanding. Postgres is the system of record, and every write goes through a registered action with its own authority checks. A request creates a durable run and job in Postgres; a worker claims a fenced lease, performs model and tool hops, persists progress and evidence, and emits ordered events, so a worker failure can be recovered. Model calls go through AWS Bedrock Converse, with Bedrock embeddings and reranking. External AI clients connect through MCP and act as the signed-in person; the catalogue has 127 tools in 16 groups. Sending, finishing and other consequential actions stay under human control. A design rule is that behaviour belongs in prompts and schemas, not host-side keyword lists. More than 12,000 automated tests gate each build. The system runs in staging; the record does not claim a production release."
+    },
+    {
+      "sectionId": "project-axion-forecasting",
+      "heading": "Axion forecasting lab",
+      "sourceType": "project",
+      "aliases": [
+        "TimesFM",
+        "forecasting",
+        "stock alerts"
+      ],
+      "visibility": "public",
+      "text": "Axion forecasting lab. An R&D lab at Axion Solutions where Liam tests TimesFM 3 forecasts and four alerting agents (shortfall, freshness, customer and margin) for a food distributor's stock decisions. It is read-only against the ERP. Pass bars are written before each run. Forecasts are backtested against an 8-week average, Croston-SBA, TSB and a same-weekday rule. On head items, forecast error (WAPE) improved 17.6 percent with a 95 percent interval of 8.5 to 27.4 percent, against a 15 percent bar, so the low end does not clear the bar. Over 647 simulated mornings on a seeded synthetic twin, 87.2 percent of freshness alerts were judged useful at 61.7 percent recall, and 65.8 percent of shortfall alerts were useful at 61.4 percent recall. One alert type missed its precision bar by 3.8 points and was reported as a miss. These figures come from a synthetic twin and about five weeks of pseudonymised staging data; nothing has run on a live tenant, and they are not client results or savings."
+    },
+    {
+      "sectionId": "project-common-ground",
+      "heading": "Enterprise document search",
+      "sourceType": "project",
+      "aliases": [
+        "common-ground",
+        "document intelligence",
+        "retrieval benchmark"
+      ],
+      "visibility": "public",
+      "text": "Enterprise document search. A document-intelligence prototype Liam built for enterprise document sets (PDF, DOCX, PPTX and XLSX, with OCR). It answers with deterministic findings: supported, evidence, conflict or insufficient, and has no generative model in the answer path. Retrieval is hybrid: BM25 on SQLite FTS5 plus local bge-small embeddings, fused with reciprocal rank fusion. Search latency is milliseconds. A 122-question benchmark (96 answerable, 26 unanswerable) built from located ground truth runs as a CI gate in about eight minutes. Across the latest changes, recall at 5 rose from 0.812 to 0.875, MRR from 0.706 to 0.748, correct abstention from 0.308 to 0.500, the false-answer rate fell from 0.692 to 0.500, and conflict F1 rose from 0.182 to 0.429. A cross-encoder reranker (bge-reranker-v2-m3) is kept off by default because it costs 570 MB and about 0.8 seconds per query. Users choose an answer strictness (lenient, balanced or strict) because the trade-off between abstaining and answering wrongly stayed flat across rule changes. The corpus is small and partly synthetic, so the gains are directional."
+    },
+    {
+      "sectionId": "project-portfolio-agent",
+      "heading": "Portfolio assistant",
+      "sourceType": "project",
+      "aliases": [
+        "this assistant",
+        "this chatbot",
+        "record assistant",
+        "how does this chat work"
+      ],
+      "visibility": "public",
+      "text": "Portfolio assistant. The assistant on Liam's portfolio page, which Liam designed, built and evaluated. A fast model plans each question into a standalone question and up to three search queries while the question is embedded in parallel. Retrieval fuses BM25 with stemming and recruiter synonyms, NVIDIA nemotron embedding vectors and a keyword ranker using reciprocal rank fusion. One answer streams with numbered citations from NVIDIA NIM, and a first-token deadline falls back to a second model. Any sentence whose number is not in the evidence is dropped. On a 28-question golden set, key-fact recall rose from 50.0 percent to 98.8 percent, empty answers fell from 11 to 0, an LLM judge scored helpfulness 4.61 and groundedness 4.64 out of 5, and median latency fell from 6.0 to 4.6 seconds. The judge is not yet calibrated against human labels."
     },
     {
       "sectionId": "project-axion-workflows",
       "heading": "Axion workflow engine",
       "sourceType": "project",
-      "aliases": ["startup outreach", "investor scouting", "portfolio reporting"],
+      "aliases": [
+        "startup outreach",
+        "investor scouting",
+        "portfolio reporting"
+      ],
       "text": "Axion workflow engine. A governed graph platform in the Engine monorepo, separate from FoodFlow. The recipes are startup scouting, investor scouting, and portfolio reporting. Startup scouting searches a list and public profiles with Apollo, Seamless, Tavily, and web crawling, then scores and exports. That export does not send a message. Investor scouting builds a people list so a startup can look for investors. One recipe starts from a saved persona. Portfolio reporting writes company updates as versioned artifacts. The draft recipe does not send email. A separate recipe emails founders. Those recipes are not capital-markets products. Axis can draft on the same host. Axis does not own the Engine database or FoodFlow's data."
     },
     {
       "sectionId": "project-shipped",
       "heading": "Shipped work",
       "sourceType": "project",
-      "aliases": ["ship", "production", "live app", "deployed"],
+      "aliases": [
+        "ship",
+        "production",
+        "live app",
+        "deployed"
+      ],
       "text": "Shipped work. FoodFlow uses the word production for a business module, not for a release. The record does not say FoodFlow is in a customer production environment. Named live or sold work: CVA has a live app, HA Manager was sold, WritingJourney was sold, the roster app was sold, the golf scanner was sold, and SkyLedge was acquired. A sale or an acquisition is not a production release. CVA is the only named live app."
     },
     {
       "sectionId": "role-harry-senior",
       "heading": "Harry the Hirer, Senior AI Engineer",
       "sourceType": "role",
-      "aliases": ["Harry the Hirer"],
+      "aliases": [
+        "Harry the Hirer"
+      ],
       "text": "Harry the Hirer, Senior AI Engineer. Melbourne, December 2025 to July 2026. He led the AI work for event inventory, logistics, planning, and documents. The resume calls the company Australia's largest event enterprise. The stack includes Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, and FastAPI. A multi-agent layer uses Planner, Retriever, Verifier, Critic, and Tool-Executor agents. Answers are citation-grounded, and a person stays in the loop. Retrieval uses agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, and cross-encoder reranking. Validators check that an answer stays on the evidence. The resume records about 40 percent less repetitive lookup and drafting in targeted pilot workflows, and 99.9 percent operational uptime. OCR and document extraction use Pydantic contracts, constrained JSON, and MCP-style access to stock and planning data. Services run in Docker with MSAL authentication. Spearheaded AI transformation for Australia's largest event enterprise, converting inventory, logistics, planning and document-heavy workflows into production AI systems using Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, FastAPI and governed human-in-the-loop operations. Architected a multi-agent RAG orchestration layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents, combining graph-state workflows, function/tool routing, citation-grounded generation, HITL approvals, LangSmith-style traces/evals and OpenTelemetry-style observability for audit-ready planning decisions. Optimized latency, token spend and throughput through dynamic multi-LLM routing, context pruning, sliding-window memory, KV-cache-aware prompting, async batching, regex patternization, structured output repair and automated replanning, reducing repetitive lookup/drafting effort by ~40% in targeted pilot workflows."
     },
     {
       "sectionId": "role-harry-pedigree",
       "heading": "Harry the Hirer, pedigree AI",
       "sourceType": "role",
-      "aliases": ["Black Caviar"],
+      "aliases": [
+        "Black Caviar"
+      ],
       "text": "Harry the Hirer, pedigree AI. March 2026 to May 2026. Thoroughbred pedigree AI for the Black Caviar lineage platform, in an ML and data science role. It is a mate-selection engine for genetic merit, compatibility, and inbreeding risk. The resume describes a 10-signal ensemble: matrix factorization, GBM temporal ranking, VAE genetic fingerprints, Bayesian nicking, Dosage Theory, and a Shared Ancestor Compatibility Kernel. It uses 64-dimensional pedigree embeddings, graph expansion, temporal splits against leakage, and LLM explanations. Built on the legacy pedigree platform behind world-champion Black Caviar, reimagining thoroughbred pedigree intelligence as an AI-first mate-selection engine that balances genetic merit, compatibility and inbreeding risk. Engineered a 10-signal hybrid ensemble for bipartite ranking across matrix factorization, GBM temporal ranking, VAE genetic fingerprints, Bayesian nicking, modernized Dosage Theory and a Shared Ancestor Compatibility Kernel."
     },
     {
       "sectionId": "role-mizco",
       "heading": "Mizco",
       "sourceType": "role",
-      "aliases": ["Trust-First", "RFQ"],
+      "aliases": [
+        "Trust-First",
+        "RFQ"
+      ],
       "text": "Mizco, AI Team Lead. Perth, November 2025 to June 2026. He led a trust-first platform that turns RFQ text into governed industrial artefacts for compliance-sensitive work. The resume records about 50 percent less manual review and artefact preparation in the targeted workflows. Inference uses vLLM, agent routing, constrained JSON, and ReAct tool calling behind FastAPI. A Next.js cockpit shows traces, confidence gates, and validation. The pipelines read PDF, DOCX, and XLSX. A person reviews uncertain output. Engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct/tool calling, batch execution, caching and FastAPI orchestration, balancing latency, cost and reasoning depth across RFQ analysis tasks. Built a Next.js operations cockpit with OpenTelemetry-style traces, structured logs, confidence gates, semantic sanitization, validation suites and concurrency-aware tool execution to make agent behavior observable, testable and executive-reviewable. Implemented IDP/ETL standardization, long-context RAG memory, self-correction, backfill/recovery loops and HITL escalation to prevent false completeness, surface uncertainty and maintain deterministic output consistency across PDF/DOCX/XLSX corpora."
     },
     {
       "sectionId": "role-teqar",
       "heading": "Teqar",
       "sourceType": "role",
-      "aliases": ["consulting"],
+      "aliases": [
+        "consulting"
+      ],
       "text": "Teqar, AI Development Consultant. Perth, May 2025 to present. Advises B2B clients on AI transformation, from workflow maps to staged delivery plans. The scope includes analytics, vision quality checks, chat, and data pipelines. Scope predictive analytics, computer vision quality assurance, automation architectures and data-pipeline modernization initiatives that turn operational metrics into measurable productivity gains and defensible competitive advantages."
     },
     {
       "sectionId": "role-swinburne-research",
       "heading": "Swinburne research",
       "sourceType": "role",
-      "aliases": ["MedSwin", "Swinburne"],
+      "aliases": [
+        "MedSwin",
+        "Swinburne"
+      ],
       "text": "Swinburne research. Researcher at Swinburne University of Technology, Melbourne, August 2025 to July 2026. Liam led a clinical AI lab of five people. The lab is MedSwin. It built specialist medical agents and a reasoning orchestrator. Fine-tuning used distillation, LoRA, and QLoRA on more than 500,000 curated cases. A project line also cites 5 million synthetic cases. Both figures are resume wording, and they are not the same count. Agentic retrieval covers clinical records and PubMed, with safety guardrails. An 8-million-document biomedical reranker feeds the orchestrator. The resume records 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD. Built agentic RAG over EMR/EHR and PubMed with safety guardrails; trained an 8M-document biomedical reranker integrated into MAC, achieving 86% BERTScore across MedMCQA, PubMedQA and MedQuAD."
     },
     {
       "sectionId": "role-aitc",
       "heading": "AITC",
       "sourceType": "role",
-      "aliases": ["industrial assistant"],
+      "aliases": [
+        "industrial assistant"
+      ],
       "text": "AITC, Senior AI Engineer. June 2025 to November 2025. He led an industrial assistant that uses LLMs, NLP, and OCR to turn unstructured PDFs into operational guidance. He owned ingestion, preprocessing, deployment, and optimisation, and he mentored data engineers. The resume names partner work with Nvidia, HPA, IBM, Juniper, and Cisco Vietnam. Architected and led an industrial AI assistant combining LLMs, NLP and OCR/IDP to transform unstructured PDFs into actionable operational guidance, document intelligence and business-ready knowledge workflows. Owned ingestion, preprocessing, deployment and optimization while mentoring data engineers and scaling production AI capabilities for strategic partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam."
     },
     {
       "sectionId": "role-hai-au",
       "heading": "Hai Au Academy",
       "sourceType": "role",
-      "aliases": ["Hai Au", "HA Manager", "student management"],
+      "aliases": [
+        "Hai Au",
+        "HA Manager",
+        "student management"
+      ],
       "text": "Hai Au Academy. AI Software Engineer, August 2025 to October 2025, Binh Duong. HA Manager is the bilingual student-management platform, sold to Hai Au Group. It covers enrollment, placement testing, scheduling, and attendance. The resume records about 35 percent less admin effort. Delivered a bilingual student-management platform across enrollment, class scheduling, placement testing, attendance, reporting dashboards and RBAC using a modern web stack with API-driven modules for multi-campus school operations. Delivered a bilingual school-operations platform consolidating enrollment, placement testing, class scheduling, attendance, reporting and administration into a role-based system for students, staff and multi-campus operators. Integrated MCP-enabled chatbot workflows with human approval plus Vietnamese/English NLP helpers for translation, homework support and routine administration, reducing manual work while preserving operational control and data integrity."
     },
     {
       "sectionId": "role-pythera",
       "heading": "Pythera",
       "sourceType": "role",
-      "aliases": ["Clara"],
+      "aliases": [
+        "Clara"
+      ],
       "text": "Pythera, AI LLM Engineer. January 2025 to September 2025. Clara is a Vietnamese medical language and vision model. The resume records more than 400,000 cases, more than 210,000 imaging studies, recall above 95 percent, and precision above 92 percent on labelled sets. Clara was adopted by 175 Hospital in Ho Chi Minh City. Liam is a contributor, not the sole author."
     },
     {
       "sectionId": "role-poptech",
       "heading": "PopTech",
       "sourceType": "role",
-      "aliases": ["electricity forecasting"],
+      "aliases": [
+        "electricity forecasting"
+      ],
       "text": "PopTech, ML Engineer. Melbourne, May 2025 to July 2025. Liam led a four-person team on an IoT electricity forecasting and control platform. The pipelines check sensor quality, impute gaps, and watch for drift. The models include TFT, XGBoost, and DQN, with an LLM advisory path and speech input for billing and energy recommendations. Integrated TFT, XGBoost, DQN and LLM advisory interfaces with multimodal ASR/TTS support to power predictive billing, automated energy recommendations and control-loop decision support for IoT devices."
     },
     {
       "sectionId": "role-nam-a-ai",
       "heading": "Nam A Bank, AI and data",
       "sourceType": "role",
-      "aliases": ["Nam Á Bank", "passport OCR"],
+      "aliases": [
+        "Nam Á Bank",
+        "passport OCR"
+      ],
       "text": "Nam A Bank, AI and data. Nam Á Bank, AI and Data Engineer, Ho Chi Minh City, December 2024 to May 2025. OCR, computer vision, and language-model research for passport and remittance documents. The public work trains VietOCR on synthetic passports. The pipelines use OpenCV and structured extraction for foreign-customer onboarding. Built fintech AI/data capabilities across OCR, computer vision, LLM/chatbot workflows and product analytics, including passport OCR, synthetic data generation and document-intelligence pipelines for faster foreign-customer onboarding and remittance expansion analysis."
     },
     {
       "sectionId": "role-nam-a-software",
       "heading": "Nam A Bank, software",
       "sourceType": "role",
-      "aliases": ["Vert.x"],
+      "aliases": [
+        "Vert.x"
+      ],
       "text": "Nam A Bank, software. Nam Á Bank, Software Engineer, April 2023 to June 2024. Banking modules in Java, including Vert.x services and Android screens. The services use REST and asynchronous requests, with authentication on the customer data path. Engineered banking software components across Vert.x backend services and Java Android modules, improving secure API integration, mobile service access, customer onboarding flows and reliability of digital banking feature delivery. Supported production-grade software delivery through RESTful service design, asynchronous request handling, authentication-aware data flows, mobile UI improvements, web-service performance tuning and cross-team debugging across high-compliance fintech workflows."
     },
     {
       "sectionId": "role-inet",
       "heading": "iNet Solution",
       "sourceType": "role",
-      "aliases": ["Obsei", "sentiment"],
+      "aliases": [
+        "Obsei",
+        "sentiment"
+      ],
       "text": "iNet Solution, Software and Data Scientist. Ho Chi Minh City, April 2024 to March 2025. An LLM pipeline over news text for sentiment, fact-checking, and summarisation. The stack is Obsei and Transformers. Led an LLM-powered analytics pipeline for sentiment analysis, fact-checking and summarization using Obsei, Transformers and cloud architecture to generate business insights from large document/article collections."
     },
     {
       "sectionId": "role-vietdan-ml",
       "heading": "VietDan, water meters",
       "sourceType": "role",
-      "aliases": ["water meter", "VietDan"],
+      "aliases": [
+        "water meter",
+        "VietDan"
+      ],
       "text": "VietDan, water meters. ML Engineer at VietDan JSC, December 2024 to February 2025. Water-meter OCR on more than 10,000 samples. The resume records about 35 percent less manual work. Deployment used Jetson and AWS."
     },
     {
       "sectionId": "role-vietdan-cloud",
       "heading": "VietDan, cloud",
       "sourceType": "role",
-      "aliases": ["AWS IoT"],
+      "aliases": [
+        "AWS IoT"
+      ],
       "text": "VietDan, cloud. Cloud Software Engineer at VietDan JSC, June 2022 to March 2023. AWS IoT and machine-learning services."
     },
     {
       "sectionId": "role-alta",
       "heading": "Alta Media",
       "sourceType": "role",
-      "aliases": ["DevOps"],
+      "aliases": [
+        "DevOps"
+      ],
       "text": "Alta Media, DevOps Cloud Engineer. May 2022 to January 2023. AWS, Azure, Docker, Kubernetes, and CI/CD."
     },
     {
       "sectionId": "role-tien-thanh",
       "heading": "Tien Thanh Co",
       "sourceType": "role",
-      "aliases": ["IoT"],
+      "aliases": [
+        "IoT"
+      ],
       "text": "Tien Thanh Co, IoT and Software Engineer. Ho Chi Minh City, January 2020 to August 2020. Engineered cloud-ready IoT and software services across AWS and Azure, containerizing APIs and device-data workloads with Docker/Kubernetes while supporting deployment automation, monitoring and scalable service delivery for production operations."
     },
     {
       "sectionId": "education-swinburne",
       "heading": "Swinburne University of Technology",
       "sourceType": "education",
-      "aliases": ["Bachelor of Software Engineering"],
+      "aliases": [
+        "Bachelor of Software Engineering"
+      ],
       "text": "Swinburne University of Technology. Bachelor of Software Engineering, Melbourne, 2022 to 2025."
     },
     {
       "sectionId": "project-medswin",
       "heading": "MedSwin",
       "sourceType": "project",
-      "aliases": ["clinical AI"],
+      "aliases": [
+        "clinical AI"
+      ],
       "text": "MedSwin. Swinburne-funded multi-agent clinical AI. Liam led a five-person lab that built specialist medical agents and a reasoning orchestrator. Fine-tuning used distillation, LoRA, and QLoRA. Agentic retrieval covers clinical records and PubMed. An 8-million-document biomedical reranker feeds the orchestrator. The resume records 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD. Hugging Face org MedSwin hosts the models. The resume says the models were among Australia's most downloaded AI models in November and December 2025. That download rank is resume wording and was not re-counted here."
     },
     {
       "sectionId": "project-medvietai",
       "heading": "MedVietAI",
       "sourceType": "project",
-      "aliases": ["Vietnamese medical LLM"],
+      "aliases": [
+        "Vietnamese medical LLM"
+      ],
       "text": "MedVietAI. Liam is the founder of this non-profit effort toward a sovereign Vietnamese medical language model. It extends the MedSwin architecture for Vietnamese language and healthcare context. The resume says Vietnam's National Data Association sponsored the initiative. The resume also defines a vision for EMR-based monitoring. The Hugging Face org is MedVietAI. Defines the vision for secure national-scale medical data acquisition, EMR-driven proactive health monitoring, personalized clinical insights and rural/peak-hour decision support, positioning Vietnam to build sovereign AI capability for healthcare and public-good innovation."
     },
     {
       "sectionId": "project-codoptic",
       "heading": "Codoptic",
       "sourceType": "project",
-      "aliases": ["coding agent"],
+      "aliases": [
+        "coding agent"
+      ],
       "text": "Codoptic. Open-source coding agent. It reads a repository, plans an implementation, and can generate or review code. It also turns a repository into interactive DSL diagrams so a developer can navigate the architecture. Public repository: github.com/Codoptic/Codoptic. Built a customizable community coding agent for repository understanding, workflow automation, skill/tool orchestration, code generation, review and implementation planning across user-defined engineering workflows. Added repo-to-interactive-DSL diagram generation so complex codebases can be converted into navigable architecture maps, accelerating onboarding, documentation and system reasoning for developers."
     },
     {
       "sectionId": "project-triage",
       "heading": "Clinical triage response",
       "sourceType": "project",
-      "aliases": ["drone", "MIMIC"],
+      "aliases": [
+        "drone",
+        "MIMIC"
+      ],
       "text": "Clinical triage response. Speech uses Whisper. Clinical reasoning uses Gemini. Vision uses Qwen-VL. The triage data is MIMIC-IV. The portals use React Native and React, with FastAPI streaming and FAISS plus MongoDB retrieval. A Great Shark 330 PRO VTOL drone is the medication-delivery path. Repository: Lelekhoa1812/Triage-LLM-Based. Space: huggingface.co/spaces/khoaliamle/Triage_LLM."
     },
     {
       "sectionId": "project-skyledge",
       "heading": "SkyLedge fleet maintenance",
       "sourceType": "project",
-      "aliases": ["OBD", "capstone", "SkyLedge"],
+      "aliases": [
+        "OBD",
+        "capstone",
+        "SkyLedge"
+      ],
       "text": "SkyLedge fleet maintenance. Liam led a four-person capstone team on an OBD-II platform. The resume says SkyLedge Kenya acquired it. Telemetry comes from a Raspberry Pi into FastAPI. Fault prediction uses K-means, XGBoost, Random Forest, and LSTM. The servicing-cost figure is an estimate of about 15 percent."
     },
     {
       "sectionId": "project-salle",
       "heading": "Sall-e",
       "sourceType": "project",
-      "aliases": ["ocean garbage"],
+      "aliases": [
+        "ocean garbage"
+      ],
       "text": "Sall-e. Autonomous robot for oceanic garbage collection. The resume says Liam led a software team of five. The robot uses computer vision, sensor fusion, and navigation to detect and localise waste. Perception uses CNN and Transformer models, with object tracking and route planning. Repository: Lelekhoa1812/Sall-e. The record does not include a download count for the garbage-classification dataset. Directed data mining, self-training CNN/Transformer perception, object tracking, sensor-stream processing and AI-assisted route planning to improve detection reliability, adaptive movement and autonomous collection decisions in dynamic water environments."
     },
     {
       "sectionId": "project-golf",
       "heading": "Golf scorecard scanner",
       "sourceType": "project",
-      "aliases": ["VHandicap"],
+      "aliases": [
+        "VHandicap"
+      ],
       "text": "Golf scorecard scanner. Sold to VHandicap. The resume records about 15 percent efficiency gain. Field detection uses YOLOv8 and YOLOv11. Text extraction uses VietOCR and PaddleOCR. Handwriting uses MNIST and CTC. Qwen2.5-VL checks handwritten corrections."
     },
     {
       "sectionId": "project-cva",
       "heading": "CVA",
       "sourceType": "project",
-      "aliases": ["career agent"],
+      "aliases": [
+        "career agent"
+      ],
       "text": "CVA. A career application agent. A planner agent scores role fit and drafts a CV and a cover letter. A reviewer agent critiques the draft, and a person approves it. The run keeps profile memory and document versions. Repository: Lelekhoa1812/CVA. Live app: cva-mauve.vercel.app. Built a multi-agent job-application assistant that captures strengths, preferences and achievements, plans application strategy, generates tailored CVs/resumes/cover letters and preserves checkpoint memory for role-specific personalization. The app is built with Next.js 15, React 19, TypeScript, Tailwind CSS, MongoDB and NVIDIA NIM."
     },
     {
       "sectionId": "project-writing",
       "heading": "WritingJourney",
       "sourceType": "project",
-      "aliases": ["Hai Au Group", "IELTS", "PTE", "TOEIC"],
+      "aliases": [
+        "Hai Au Group",
+        "IELTS",
+        "PTE",
+        "TOEIC"
+      ],
       "text": "WritingJourney. The resume says version 1.5.0 was sold to Hai Au Group. It is an IELTS, PTE, and TOEIC writing coach. It scores a submission, explains the error, and plans the rewrite. A person stays in control of the result. Implemented rubric-aware evaluation, error clustering, revision planning and feedback generation to help learners understand why writing fails, how to improve coherence and how to practice toward measurable band-score gains."
     },
     {
       "sectionId": "project-roster",
       "heading": "Roster management",
       "sourceType": "project",
-      "aliases": ["MJ Industrial"],
+      "aliases": [
+        "MJ Industrial"
+      ],
       "text": "Roster management. The resume says this product was sold to MJ Industrial Australia. It is a Kotlin Android app with a Node.js backend and a MariaDB database for rostering, payroll, shift tracking, and payment processing at a Melbourne warehouse. Repository: Lelekhoa1812/RosterManagement. The resume does not list a separate Android employment at MJ Industrial. Built role-based workflows, attendance capture, roster validation and payroll-ready reporting so warehouse managers could reduce scheduling errors, accelerate payment reconciliation and improve operational visibility."
     },
     {
       "sectionId": "project-ericsson",
       "heading": "Ericsson 5G digital twin",
       "sourceType": "project",
-      "aliases": ["Ericsson", "5G", "Swinburne"],
+      "aliases": [
+        "Ericsson",
+        "5G",
+        "Swinburne"
+      ],
       "text": "Ericsson 5G digital twin. The resume says Ericsson Vietnam and Swinburne funded this predictive-maintenance platform. The resume calls the build production-grade, and it is not a named live customer app. It reads tower telemetry, forecasts bandwidth pressure, and detects degradation. The stack is C# .NET, MySQL, and ONNX Runtime. Forecasting uses a spatio-temporal graph model and a temporal fusion transformer. Anomaly detection uses an autoencoder. Drift monitoring uses the population stability index. The record does not include a deployment count. Built multithreaded ETL, indexed time-series schemas, ST-GCN/TFT forecasting, deep autoencoder anomaly detection, Weibull survival modeling and PSI-based drift monitoring to support proactive maintenance and low-latency model serving inside .NET services."
     },
     {
       "sectionId": "project-adhd",
       "heading": "ADHD Assistant",
       "sourceType": "project",
-      "aliases": ["Nvidia NIM", "daily planning"],
+      "aliases": [
+        "Nvidia NIM",
+        "daily planning"
+      ],
       "text": "ADHD Assistant. The resume describes a Nvidia NIM helper for daily routines and planning. It uses voice or text, breaks a task down, and checks progress. The record does not include a user count or a clinical outcome. Built voice/text helper agents for daily routines, activity planning and reflective check-ins, using Nvidia NIM-aligned architecture to adapt communication style, task breakdown and follow-up support. Designed context-aware reminders, conversational planning flows, adaptive task decomposition and progress checkpoints to help users translate intentions into manageable daily actions without overwhelming cognitive load."
     },
     {
       "sectionId": "project-medchat",
       "heading": "MedChat",
       "sourceType": "project",
-      "aliases": ["medical conversation", "multilingual"],
+      "aliases": [
+        "medical conversation",
+        "multilingual"
+      ],
       "text": "MedChat. The resume calls this a prototype. It is a multilingual medical conversation agent with a planner, specialist routing, source ranking, safety filters, and citation checks. The resume does not describe it as a deployed clinical system. Built a medical conversation prototype using multilingual web-crawled sources, a multi-agent planner, diagnostics-specialist routing, retrieval validation, clinical guardrails and citation-aware generation. Combined source ranking, safety filters, evidence checking and specialist answer synthesis to support multilingual health Q&A with clearer provenance, reduced hallucination risk and more transparent clinical-response boundaries."
     },
     {
       "sectionId": "project-sp500",
       "heading": "S&P 500 forecast",
       "sourceType": "project",
-      "aliases": ["FinBERT", "portfolio", "Kafka"],
+      "aliases": [
+        "FinBERT",
+        "portfolio",
+        "Kafka"
+      ],
       "text": "S&P 500 forecast. The resume describes a multi-horizon system. It uses temporal fusion transformers, graph networks, FinBERT on news and SEC filings, and a reinforcement-learning agent for portfolio execution. Training uses combinatorial purged cross-validation, and drift detection can trigger a retrain. The data path uses Apache Kafka. Public repository: Lelekhoa1812/S-P500_Prediction_Model. The record does not include a return figure. Developed a multi-horizon quantitative system using Temporal Fusion Transformers, Graph Neural Networks, FinBERT news/SEC-filing sentiment and Deep Reinforcement Learning agents for dynamic portfolio execution and alpha generation. Built leakage-resistant infrastructure with fractional differentiation, Combinatorial Purged and Embargoed CV, Apache Kafka streaming and concept-drift detection to preserve market memory and trigger retraining during regime shifts."
     },
     {
       "sectionId": "project-estatefolio",
       "heading": "EstateFolio",
       "sourceType": "project",
-      "aliases": ["Hanoi", "Ho Chi Minh City", "real estate"],
+      "aliases": [
+        "Hanoi",
+        "Ho Chi Minh City",
+        "real estate"
+      ],
       "text": "EstateFolio. The resume describes a price forecast for homes in Ho Chi Minh City and Hanoi. A spatio-temporal graph network, an ST-GNN, models links between districts. A transformer reads listing text, bond updates, and regulatory notes. Drift detection is part of the pipeline. The record does not include an error rate."
     },
     {
       "sectionId": "project-public-code",
       "heading": "Public repositories",
       "sourceType": "project",
-      "aliases": ["GitHub", "prophet", "free-router", "prompt-me", "undercut", "StudyBuddy", "Cooking-Tutor"],
-      "text": "Public repositories. Selected work on github.com/Lelekhoa1812. Prophet is a time-series agent. free-router is an OpenAI-compatible router for Gemini, OpenRouter, and NVIDIA. Survee is an agentic survey tool. stt-studio is local Whisper inference. Quotient takes meeting notes. AgentDiagram turns a diagram into code with more than one agent. Medical-Chatbot-RAG answers general medical questions from retrieved text. Acnt-MCP is an accounting assistant. Also public, with no production claim: prompt-me refines a prompt before a model call, undercut is a junior-developer assistant, StudyBuddy is an agentic study assistant, and Cooking-Tutor is a cooking tutor that uses web search. The record does not include star counts, users, or revenue for these repositories. The visitor page lists the full public archive. This section names a selection only."
+      "aliases": [
+        "GitHub",
+        "prophet",
+        "free-router",
+        "prompt-me",
+        "undercut",
+        "StudyBuddy",
+        "Cooking-Tutor"
+      ],
+      "text": "Public repositories. Selected work on github.com/Lelekhoa1812. Prophet is a time-series agent. free-router is an OpenAI-compatible router for Gemini, OpenRouter, and NVIDIA. Survee is an agentic survey tool. stt-studio is local Whisper inference. Quotient turns meetings into evidence-linked briefs. Posthumous is a consent-gated digital memorial. drug-excel is a tiny transformer that runs as spreadsheet formulas. AgentDiagram turns a diagram into code with more than one agent. Medical-Chatbot-RAG answers general medical questions from retrieved text. Acnt-MCP is an accounting assistant. Also public, with no production claim: prompt-me refines a prompt before a model call, undercut is a junior-developer assistant, StudyBuddy is an agentic study assistant, and Cooking-Tutor is a cooking tutor that uses web search. The record does not include star counts, users, or revenue for these repositories. The visitor page lists the full public archive. This section names a selection only."
     },
     {
       "sectionId": "project-hf-models",
       "heading": "Hugging Face models",
       "sourceType": "project",
-      "aliases": ["khoaliamle", "MNIST", "passport", "datasets"],
+      "aliases": [
+        "khoaliamle",
+        "MNIST",
+        "passport",
+        "datasets"
+      ],
       "text": "Hugging Face models. Public model cards on huggingface.co/khoaliamle. The names are MNIST numeric recognition, a CTC MNIST model, graffiti detection, Vietnamese passport field recognition, an S&P 500 series, water-meter segmentation, rust detection, garbage detection, garbage classification, driver behaviour from OBD, and fuel efficiency from OBD. Public datasets on the same account include a synthetic passport set, a garbage-classification set, a Vietnamese golf scorecard set, and medical question sets. A public Space is not a production release. The record does not include an accuracy, a dataset size, or a download count for these models or datasets."
     },
     {
       "sectionId": "project-meter",
       "heading": "Water-meter scanner",
       "sourceType": "project",
-      "aliases": ["water-meter scanner", "Jetson"],
+      "aliases": [
+        "water-meter scanner",
+        "Jetson"
+      ],
       "text": "Water-meter scanner. ML work for VietDan JSC, December 2024 to February 2025. It reads meter photos so staff enter fewer readings. The resume records about 35 percent less manual meter processing, on more than 10,000 samples. The resume says the scanner was productionized, and it is not a named public app. Deployment used Jetson and AWS. The record does not include a site count. Repository: Lelekhoa1812/Water-Meter-Scanner."
     },
     {
       "sectionId": "project-passport",
       "heading": "Passport OCR",
       "sourceType": "project",
-      "aliases": ["synthetic passport", "VietOCR"],
+      "aliases": [
+        "synthetic passport",
+        "VietOCR"
+      ],
       "text": "Passport OCR. Nam A Bank work, December 2024 to May 2025, for passport and remittance documents. The public repository trains VietOCR on synthetic passports. The record does not include a download count for the synthetic passport dataset. Repository: Lelekhoa1812/Vietnamese-Passport-OCR-Project-with-VietOCR. Built fintech AI/data capabilities across OCR, computer vision, LLM/chatbot workflows and product analytics, including passport OCR, synthetic data generation and document-intelligence pipelines for faster foreign-customer onboarding and remittance expansion analysis."
     },
     {
       "sectionId": "project-router",
       "heading": "free-router",
       "sourceType": "project",
-      "aliases": ["OpenAI-compatible router", "OpenRouter"],
+      "aliases": [
+        "OpenAI-compatible router",
+        "OpenRouter"
+      ],
       "text": "free-router. A self-hosted OpenAI-compatible gateway. The repository names Google AI Studio, Nvidia NIM, OpenRouter, and Mistral among the providers. It is a Next.js service. Repository: Lelekhoa1812/free-router. The record does not include a user count."
     },
     {
       "sectionId": "project-stt",
       "heading": "stt-studio",
       "sourceType": "project",
-      "aliases": ["Whisper", "speech to text"],
+      "aliases": [
+        "Whisper",
+        "speech to text"
+      ],
       "text": "stt-studio. A local speech-to-text workspace for a Mac. A FastAPI service runs faster-whisper, and a React page reviews the transcript. The repository calls it a development project, not a packaged production app. Repository: Lelekhoa1812/stt-studio. The record does not include a user count."
     },
     {
       "sectionId": "project-prophet",
       "heading": "Prophet",
       "sourceType": "project",
-      "aliases": ["time-series agent"],
-      "text": "Prophet. A research prototype that answers a spreadsheet question in plain language and keeps the steps behind each number. Forecasts use TimesFM. The store is SQLite. Repository: Lelekhoa1812/prophet. The record does not include an accuracy figure or a user count. Each forecast is backtested against simple baselines on your own history, so you can see whether the model beats a naive guess. The server listens on loopback only, and your uploaded files stay local."
+      "aliases": [
+        "time-series agent"
+      ],
+      "text": "Prophet. A research prototype that answers a spreadsheet question in plain language and keeps the steps behind each number. A durable goal loop stores each model decision and tool result in a SQLite write-ahead event log, so an interrupted run resumes without repeating finished tool calls. Analytics run in a restricted child process, and the NIM planner uses schema-bound output. Forecasts use TimesFM 3 and each forecast is backtested against simple baselines on your own history, so you can see whether the model beats a naive guess. The repository's demo figures come from synthetic files and are not observed results. The server listens on loopback only, and your uploaded files stay local. Repository: Lelekhoa1812/prophet. The record does not include a user count."
     },
     {
       "sectionId": "project-survee",
       "heading": "Survee",
       "sourceType": "project",
-      "aliases": ["survey"],
+      "aliases": [
+        "survey"
+      ],
       "text": "Survee. A host-run interview tool, previously called KQA. A person uploads an HTML questionnaire and sends a private link. Answers stay in MongoDB. It does not score people. Repository: Lelekhoa1812/survee. The record does not include a user count."
     },
     {
       "sectionId": "project-quotient",
       "heading": "Quotient",
       "sourceType": "project",
-      "aliases": ["meeting notes"],
-      "text": "Quotient. It turns a recorded meeting into a brief. Each published statement points to the moment in the recording. A statement it cannot confirm is held for review. The repository calls it a local pre-release, not a deployed product. Repository: Lelekhoa1812/Quotient. The record does not include a user count."
+      "aliases": [
+        "meeting notes"
+      ],
+      "text": "Quotient. It turns a recorded meeting into a brief. Each published statement points to the moment in the recording. Statements are extracted, counter-searched, pass two entailment votes and a verbatim quote check, and are read through ten evidence lenses; a statement it cannot confirm is held for review. Transcription uses Amazon Bedrock Nova Sonic with local pyannote diarisation, and an OAuth 2.1 MCP server exposes nine tools. Its own quality ledger reports that roughly half of statements are still not confirmed and every meeting ends in needs_review. The repository calls it a local pre-release, not a deployed product. Repository: Lelekhoa1812/Quotient. The record does not include a user count."
+    },
+    {
+      "sectionId": "project-posthumous",
+      "heading": "Posthumous",
+      "sourceType": "project",
+      "aliases": [
+        "memorial",
+        "digital memorial"
+      ],
+      "visibility": "public",
+      "text": "Posthumous. A private digital memorial whose voice may say only what approved, cited records support; if the record is silent, the memorial stays silent. Live app: posthumous-seven.vercel.app. Repository: Lelekhoa1812/Posthumous. It uses Neon Postgres with row-level security and actor-scoped transactions, default-deny attribute-based access, a policy epoch that bumps on security changes, a model router with a key pool and schema-validated output, and voice cloning gated by recorded consent, fixed preview lines and an AI label on playback. Telemetry is metadata-only. Grounded conversation, retrieval and the verifier are still being built."
     },
     {
       "sectionId": "project-acnt",
       "heading": "Acnt-MCP",
       "sourceType": "project",
-      "aliases": ["accounting assistant", "OpenCollective"],
+      "aliases": [
+        "accounting assistant",
+        "OpenCollective"
+      ],
       "text": "Acnt-MCP. An accounting assistant over OpenCollective and exchange-rate data. Repository: Lelekhoa1812/Acnt-MCP. The record does not include a user count."
     },
     {
       "sectionId": "skills",
       "heading": "Skills",
       "sourceType": "skills",
-      "aliases": ["Python", "Kubernetes", "LangGraph", "NIM", "Kafka", "Agentforce", "MLflow", "pgvector", "measure", "live model"],
+      "aliases": [
+        "Python",
+        "Kubernetes",
+        "LangGraph",
+        "NIM",
+        "Kafka",
+        "Agentforce",
+        "MLflow",
+        "pgvector",
+        "measure",
+        "live model"
+      ],
       "text": "Skills. Languages: Vietnamese native, English fluent, Mandarin intermediate. The resume groups the stack as agents, retrieval, cloud platforms, software, machine learning, and document AI. Named tools include Python, Java, TypeScript, C#, SQL, React, Next.js, Vue, Node.js, FastAPI, LangChain, LangGraph, LangSmith, LlamaIndex, MCP, Azure AI Foundry, Azure OpenAI, AWS Bedrock, SageMaker, Nvidia NIM, vLLM, Docker, Kubernetes, LoRA, OCR, Salesforce Agentforce, Kafka, MLflow, and pgvector. The record does not name one metric that Liam measures after a model is live."
     }
   ]

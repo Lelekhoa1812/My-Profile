@@ -14,19 +14,29 @@ export type Role = {
   overlap: string | null;
 };
 
-export type FlowStep = { label: string; note?: string; gate?: boolean };
+/** gate: a person approves here. check: an automated check that can stop the flow. */
+export type FlowStep = { label: string; note?: string; gate?: boolean; check?: boolean };
+
+export type Metric = { value: string; label: string; scope: string };
+export type Decision = { chose: string; over: string; because: string };
 
 export type Case = {
   id: string;
   sectionId: string;
-  title: string;
+  headline: string;
+  short: string;
   role: string;
+  org: string;
   dates: string;
   place: string | null;
+  stage: string;
   problem: string;
-  built: string[];
-  result: { text: string; source: string } | null;
-  also?: { text: string; source: string };
+  metrics: Metric[];
+  owned: string[];
+  decisions: Decision[];
+  evaluation: string[];
+  limits: string;
+  also?: string;
   stack: string[];
   flow: FlowStep[];
   image?: { src: string; alt: string };
@@ -72,109 +82,327 @@ export const starterQuestions = [
   "How did Liam lead the AI team at Mizco, and what was the outcome?",
 ];
 
+export const casesIntro =
+  "Six systems, each with what I owned, the decisions behind it, how it was measured, and what the numbers do not show.";
+
 export const cases: Case[] = [
-  {
-    id: "axis",
-    sectionId: "role-axion",
-    title: "A person approves every write",
-    role: "AI Software Engineer, Axion Solutions",
-    dates: "Jul 2026 – now",
-    place: null,
-    problem: "I build the assistant that drafts the next operational change. The write waits until a person approves it.",
-    built: [
-      "The business system keeps sales, purchasing, inventory, production, finance, and delivery. The assistant does not own that database.",
-      "It calls typed tools and shows a preview before any write.",
-      "A separate graph runs startup scouting, investor scouting, and portfolio reporting. Those drafts do not own the data.",
-    ],
-    result: null,
-    stack: ["LangGraph", "LangChain", "LangSmith", "MCP", "OpenTelemetry"],
-    flow: [
-      { label: "AI-Native Software" },
-      { label: "Workflow Automation" },
-      { label: "Data Plane" },
-      { label: "Task Planning" },
-      { label: "Human Review" },
-      { label: "Approval & Learning", gate: true },
-      { label: "Actions & Controls"},
-    ],
-    links: [],
-  },
   {
     id: "harry",
     sectionId: "role-harry-senior",
-    title: "Answers a planner can check",
-    role: "Senior AI Engineer, Harry the Hirer",
+    headline: "Cut planners' lookup and drafting by about 40% with governed multi-agent RAG",
+    short: "Governed multi-agent RAG for event operations",
+    role: "Senior AI Engineer",
+    org: "Harry the Hirer",
     dates: "Dec 2025 – Jul 2026",
     place: "Melbourne",
-    problem: "Planners needed answers on stock, logistics, and documents that they could check.",
-    built: [
-      "I built retrieval over event inventory, logistics, planning, and documents.",
-      "OCR reads the documents. Tools read the stock and the plan. A planner checks the answer.",
+    stage: "Pilot",
+    problem:
+      "Event planners answered stock, logistics and planning questions by hand across inventory data and document-heavy files. An answer had to trace back to the stock record or the document before a planner acted on it.",
+    metrics: [
+      { value: "~40%", label: "less repetitive lookup and drafting", scope: "targeted pilot workflows" },
+      { value: "99.9%", label: "operational uptime", scope: "OCR and validation suite" },
+      { value: "5", label: "cooperating agents", scope: "planner, retriever, verifier, critic, tool executor" },
     ],
-    result: { text: "~40% less repetitive lookup and drafting in the targeted pilot", source: "Resume, Senior AI Engineer bullet" },
-    also: { text: "99.9% operational uptime on the OCR and validation suite", source: "Resume, OCR/IDP bullet" },
-    stack: ["Azure AI Foundry", "LangGraph", "FastAPI", "BM25 + HNSW", "OCR/IDP", "MCP"],
+    owned: [
+      "I led the AI work across event inventory, logistics, planning and documents.",
+      "I architected the multi-agent orchestration layer and its hybrid retrieval.",
+      "I built the OCR and document-extraction path on Pydantic contracts and constrained JSON.",
+    ],
+    decisions: [
+      {
+        chose: "A typed tool layer reads live stock and plans",
+        over: "letting a model query the database",
+        because: "Retrieve first, validate second, answer last. The service never writes its own SQL.",
+      },
+      {
+        chose: "Dynamic multi-LLM routing, context pruning and KV-cache-aware prompts",
+        over: "one large model on every step",
+        because: "It cut latency and token spend while each answer kept its citations.",
+      },
+    ],
+    evaluation: [
+      "Verifier and critic agents check each answer against the retrieved evidence before a planner sees it.",
+      "Validators and structured-output repair run on every extraction.",
+      "LangSmith-style traces and evals, with OpenTelemetry-style observability, for audit-ready planning decisions.",
+    ],
+    limits: "The 40% figure covers targeted pilot workflows, not a company-wide rollout.",
+    also: "Also at Harry the Hirer (Mar – May 2026): a ten-signal mate-selection ensemble for thoroughbred breeding. It combines matrix factorisation, GBM temporal ranking, VAE genetic fingerprints and Bayesian nicking, with temporal splits against leakage.",
+    stack: ["Azure AI Foundry", "Azure OpenAI", "LangGraph", "FastAPI", "MCP", "Docker"],
     flow: [
-      { label: "Planner" },
-      { label: "Retrieve", note: "stock · documents" },
-      { label: "Verifier" },
-      { label: "Actions", gate: true },
-      { label: "Learning" },
+      { label: "Planner", note: "query decomposition" },
+      { label: "Retriever", note: "BM25 + HNSW · rerank" },
+      { label: "Tool executor", note: "typed stock tools" },
+      { label: "Verifier + critic", note: "evidence check" },
+      { label: "Event planner approves", gate: true },
+      { label: "Cited answer" },
     ],
     links: [],
   },
   {
     id: "mizco",
     sectionId: "role-mizco",
-    title: "A reviewer checks each quote document",
-    role: "AI Team Lead, Mizco",
+    headline: "Cut manual review of industrial quote documents by about 50% with local LLMs and confidence gates",
+    short: "Trust-first document AI on local models",
+    role: "AI Team Lead",
+    org: "Mizco",
     dates: "Nov 2025 – Jun 2026",
     place: "Perth",
-    problem: "Staff turned noisy quote requests into industrial documents by hand.",
-    built: [
-      "I led the pipeline from the quote text to the industrial document.",
-      "Local models return constrained JSON and call tools.",
-      "The review screen shows the confidence, the trace, and each failed check.",
+    stage: "Targeted workflows",
+    problem:
+      "Staff turned noisy RFQ text and PDF, DOCX and XLSX attachments into governed industrial artefacts by hand. In compliance-sensitive work, an output that looks complete but is not is worse than no output.",
+    metrics: [
+      { value: "~50%", label: "less manual review and artefact preparation", scope: "targeted workflows" },
+      { value: "3", label: "document formats in one IDP and ETL path", scope: "PDF, DOCX, XLSX" },
     ],
-    result: { text: "~50% less manual review and document preparation in the targeted work", source: "Resume, Mizco AI Team Lead" },
-    stack: ["vLLM", "FastAPI", "Next.js", "Constrained JSON", "OpenTelemetry", "RAG"],
+    owned: [
+      "I led the AI team and the platform from RFQ text to finished artefact.",
+      "I designed local inference on vLLM with agent routing and dynamic model selection.",
+      "I built the operations cockpit: traces, confidence gates and validation suites.",
+    ],
+    decisions: [
+      {
+        chose: "Local vLLM serving with dynamic model selection",
+        over: "one model for every task",
+        because: "Latency, cost and reasoning depth differ by RFQ task.",
+      },
+      {
+        chose: "Constrained JSON, ReAct tool calls and validation suites",
+        over: "free-text extraction",
+        because: "Output stays deterministic and consistent across PDF, DOCX and XLSX corpora.",
+      },
+      {
+        chose: "Escalate low-confidence output to a reviewer",
+        over: "auto-completing every field",
+        because: "It stops false completeness and shows the reviewer where the uncertainty is.",
+      },
+    ],
+    evaluation: [
+      "Validation suites and confidence gates on every artefact.",
+      "Traces and structured logs make each agent step reviewable by an executive.",
+      "Self-correction, backfill and recovery loops run before anything escalates.",
+    ],
+    limits: "Measured in the targeted workflows. Uncertain output still goes to a person by design.",
+    stack: ["vLLM", "FastAPI", "Next.js", "Constrained JSON", "ReAct", "OpenTelemetry"],
     flow: [
-      { label: "RFQ", note: "noisy documents" },
-      { label: "Extract", note: "OCR · IDP · ETL" },
-      { label: "Planning" },
-      { label: "Confidence" },
+      { label: "RFQ intake", note: "PDF · DOCX · XLSX" },
+      { label: "IDP and ETL", note: "standardise" },
+      { label: "Local agents", note: "vLLM · constrained JSON" },
+      { label: "Self-correction", note: "backfill · recovery" },
+      { label: "Confidence gate", check: true },
       { label: "Reviewer", gate: true },
-      { label: "Generation", note: "spreadsheet · proposal · pricing" },
+      { label: "Artefact", note: "spreadsheet · proposal · pricing" },
+    ],
+    links: [],
+  },
+  {
+    id: "axion",
+    sectionId: "role-axion",
+    headline: "Building governed agent platforms where an assistant drafts and a person approves every write",
+    short: "Governed workflow, analyst and forecasting platforms",
+    role: "Senior AI Software Engineer",
+    org: "Axion Solutions",
+    dates: "Jul 2026 – now",
+    place: null,
+    stage: "Staging and R&D",
+    problem:
+      "Axion automates startup scouting, investor scouting, portfolio reporting and operations for a multi-tenant food-distribution ERP. An assistant that can change business systems must never own them. Every mutation needs an owner, an approval and an audit trail.",
+    metrics: [
+      { value: "17.6%", label: "lower forecast error (WAPE) on head items", scope: "95% CI 8.5–27.4%, synthetic twin; the bar was 15%" },
+      { value: "87.2%", label: "of freshness alerts judged useful", scope: "647 simulated mornings, 61.7% recall" },
+      { value: "127", label: "MCP tools behind one authority model", scope: "KOLLAB catalogue, 16 groups" },
+    ],
+    owned: [
+      "I own the AI vision, product strategy and operating model for Axis, the assistant product.",
+      "I engineer the governed workflow engine and KOLLAB, a domain-learning business-analyst system.",
+      "I run the TimesFM forecasting lab, where the pass bars are fixed before each run.",
+    ],
+    decisions: [
+      {
+        chose: "The assistant calls the engine only through typed, tokened interfaces",
+        over: "sharing the engine's database",
+        because: "The engine owns every mutation and its authorisation. A shared repository or hostname does not merge that boundary.",
+      },
+      {
+        chose: "Behaviour lives in prompts, schemas and evaluation gates",
+        over: "host-side keyword lists",
+        because: "Typed contracts and policy can be tested. Keyword lists drift with every new question.",
+      },
+      {
+        chose: "Fix the pass bar before each forecasting run",
+        over: "reporting the best run",
+        because: "A miss is reported as a miss. One alert type missed its precision bar by 3.8 points and stayed out.",
+      },
+    ],
+    evaluation: [
+      "An evaluation harness gates schema validity, evidence coverage, repair success and low-confidence rate.",
+      "Forecasts are backtested against 8-week average, Croston-SBA, TSB and same-weekday baselines.",
+      "More than 12,000 automated tests gate each KOLLAB build.",
+    ],
+    limits:
+      "Forecast figures come from a seeded synthetic twin and five weeks of pseudonymised staging data, which is too little history to judge. Nothing in the lab has run on a live tenant yet.",
+    stack: ["FastAPI", "Postgres", "Redis streams", "AWS Bedrock", "TimesFM 3", "MCP", "OpenTelemetry", "Terraform"],
+    flow: [
+      { label: "Assistant", note: "drafts the change" },
+      { label: "Typed interface", note: "tokened DTOs" },
+      { label: "Engine", note: "owns mutation · authority" },
+      { label: "Durable jobs", note: "leases · dead letters" },
+      { label: "Person approves", gate: true },
+      { label: "Audit trail", note: "redacted traces" },
+    ],
+    links: [],
+  },
+  {
+    id: "retrieval",
+    sectionId: "project-common-ground",
+    headline: "Raised enterprise search recall@5 from 0.81 to 0.88 and cut false answers from 69% to 50%",
+    short: "Measured hybrid retrieval with abstention",
+    role: "Document intelligence",
+    org: "Enterprise prototype",
+    dates: "Nov 2025 – Nov 2026",
+    place: null,
+    stage: "Prototype",
+    problem:
+      "Enterprise teams search mixed PDF, DOCX, PPTX and XLSX sets. They need an answer that says when the documents conflict or cannot answer, rather than a confident guess.",
+    metrics: [
+      { value: "0.81 → 0.88", label: "recall@5", scope: "MRR 0.71 → 0.75" },
+      { value: "31% → 50%", label: "correct abstention", scope: "false answers 69% → 50%" },
+      { value: "0.18 → 0.43", label: "conflict-detection F1", scope: "122-question benchmark" },
+    ],
+    owned: [
+      "I designed the hybrid retrieval and the deterministic findings model.",
+      "I built the 122-question benchmark and the CI gate that runs it.",
+    ],
+    decisions: [
+      {
+        chose: "No generative model in the answer path",
+        over: "an LLM-written answer",
+        because: "Findings stay deterministic (supported, evidence, conflict, insufficient), and search runs in milliseconds.",
+      },
+      {
+        chose: "Keep the cross-encoder reranker off by default",
+        over: "always reranking",
+        because: "It costs 570 MB and about 0.8 s per query for its gain.",
+      },
+      {
+        chose: "Give users a strictness setting: lenient, balanced or strict",
+        over: "tuning one hidden threshold",
+        because: "The trade-off between abstaining and answering wrongly stayed flat across rule changes.",
+      },
+    ],
+    evaluation: [
+      "122 questions (96 answerable, 26 unanswerable) built from located ground truth.",
+      "Recall@5, MRR, abstention, false-answer rate and conflict F1, before and after each change.",
+      "The benchmark runs as a CI gate in about eight minutes.",
+    ],
+    limits: "The corpus is small and partly synthetic, so the gains are directional. Abstention is still only 50%.",
+    stack: ["BM25 (SQLite FTS5)", "bge-small embeddings", "Reciprocal rank fusion", "OCR", "Python"],
+    flow: [
+      { label: "Ingest", note: "PDF · DOCX · PPTX · XLSX · OCR" },
+      { label: "BM25 + embeddings" },
+      { label: "Rank fusion", note: "RRF" },
+      { label: "Findings", note: "supported · conflict · insufficient" },
+      { label: "Strictness", note: "lenient · balanced · strict", check: true },
     ],
     links: [],
   },
   {
     id: "medswin",
     sectionId: "project-medswin",
-    title: "Clinical answers with a cited source",
-    role: "Researcher, Swinburne University of Technology",
+    headline: "Led a five-person clinical AI lab from fine-tuning to public model releases",
+    short: "Clinical multi-agent research and releases",
+    role: "Researcher",
+    org: "Swinburne University of Technology",
     dates: "Aug 2025 – Jul 2026",
     place: "Melbourne",
-    problem: "The lab needed a clinical answer with a specialist path, a cited source, and a score on public exams.",
-    built: [
-      "I led a five-person lab. The agents cover diagnostics, pharmacology, and triage.",
-      "One line is fine-tuned on more than 500,000 curated cases. A second line uses 5 million synthetic cases.",
-      "Retrieval uses clinical records and PubMed. The answer cites its source.",
+    stage: "Research, public release",
+    problem:
+      "Clinical questions need a specialist reasoning path, an answer that cites its source, and a score on public medical exams.",
+    metrics: [
+      { value: "86%", label: "BERTScore", scope: "MedMCQA, PubMedQA and MedQuAD" },
+      { value: "500k+", label: "curated cases for fine-tuning", scope: "LoRA, QLoRA and distillation" },
+      { value: "8M", label: "documents behind the biomedical reranker", scope: "feeds the orchestrator" },
     ],
-    result: { text: "86% BERTScore on MedMCQA, PubMedQA, and MedQuAD", source: "Resume, Swinburne Researcher and MedSwin project" },
-    also: { text: "Selected releases were among Australia's most downloaded AI models in Nov–Dec 2025", source: "Resume, MedSwin project" },
-    stack: ["LoRA/QLoRA", "Distillation", "Agentic RAG", "EMR/EHR", "PubMed", "Hugging Face"],
+    owned: [
+      "I led the lab of five people.",
+      "I built agentic RAG over EMR/EHR records and PubMed, with safety guardrails.",
+      "I trained the biomedical reranker that feeds the reasoning orchestrator.",
+    ],
+    decisions: [],
+    evaluation: [
+      "Scored on three public benchmarks: MedMCQA, PubMedQA and MedQuAD.",
+      "The models, datasets and Spaces are public on Hugging Face so others can reproduce the results.",
+    ],
+    limits:
+      "BERTScore compares an answer with reference text. It does not measure clinical correctness. The resume reports selected releases among Australia's most downloaded AI models in Nov–Dec 2025.",
+    also: "I also founded MedVietAI, a non-profit Vietnamese medical language model that extends the MedSwin architecture. Vietnam's National Data Association sponsors it.",
+    stack: ["LoRA / QLoRA", "Distillation", "Agentic RAG", "PubMed", "EMR/EHR", "Hugging Face"],
     flow: [
-      { label: "Retrieval" },
-      { label: "Multi-agent" },
+      { label: "Orchestrator" },
       { label: "Specialists", note: "diagnostics · pharmacology · triage" },
-      { label: "Citation", gate: true },
-      { label: "Distillation" },
-      { label: "Evaluation", note: "benchmark · performance" },
-      { label: "Release" , note: "model · dataset · reproducibility" },
+      { label: "Retrieval", note: "EMR/EHR · PubMed · 8M reranker" },
+      { label: "Citation and safety", note: "guardrails", check: true },
+      { label: "Evaluation", note: "MedMCQA · PubMedQA · MedQuAD" },
+      { label: "Release", note: "models · datasets · Spaces" },
     ],
     image: { src: "medswin.png", alt: "A bright laboratory" },
-    links: [{ label: "MedSwin on Hugging Face", href: "https://huggingface.co/MedSwin" }],
+    links: [
+      { label: "MedSwin on Hugging Face", href: "https://huggingface.co/MedSwin" },
+      { label: "MedVietAI", href: "https://huggingface.co/MedVietAI" },
+    ],
+  },
+  {
+    id: "assistant",
+    sectionId: "project-portfolio-agent",
+    headline: "Took this page's assistant from 50% to 99% key-fact recall on a golden question set",
+    short: "The record assistant on this page",
+    role: "Sole engineer",
+    org: "This site",
+    dates: "Dec 2026",
+    place: null,
+    stage: "Live",
+    problem:
+      "A portfolio chatbot that invents a title or a metric is worse than none. This one may answer only from the record, and it must show where each claim came from.",
+    metrics: [
+      { value: "50% → 99%", label: "key-fact recall", scope: "28 golden questions" },
+      { value: "11 → 0", label: "empty answers", scope: "same set" },
+      { value: "4.6 / 5", label: "groundedness, LLM judge", scope: "judge reads the same evidence" },
+    ],
+    owned: ["I designed, built and evaluated the whole pipeline, and I run it on NVIDIA NIM with a rotating key pool."],
+    decisions: [
+      {
+        chose: "Retrieve once, then write one cited answer",
+        over: "a forced five-step tool loop",
+        because: "The loop often ended on a step with no tools and returned nothing: 11 empty answers out of 28.",
+      },
+      {
+        chose: "A golden set with an LLM judge",
+        over: "patching a regular expression for each failing question",
+        because: "Some 3,300 lines of per-question rules had stopped generalising.",
+      },
+      {
+        chose: "Drop any sentence whose number is not in the evidence",
+        over: "trusting the model's figures",
+        because: "An invented metric costs more than a shorter answer.",
+      },
+    ],
+    evaluation: [
+      "28 questions across identity, roles, paraphrased skills, synthesis and guardrails, scored on key facts.",
+      "An LLM judge grades helpfulness and groundedness against the same evidence the model read.",
+      "Every run logs the plan, the retrieval channels and the stage timings. The median answer takes 4.6 s.",
+    ],
+    limits: "The judge has not yet been calibrated against human labels, and 28 questions make a regression set, not a benchmark.",
+    stack: ["BM25", "nemotron-embed", "Reciprocal rank fusion", "NVIDIA NIM", "Next.js", "MongoDB"],
+    flow: [
+      { label: "Plan", note: "rewrite · 3 queries" },
+      { label: "Hybrid retrieval", note: "BM25 + vectors · RRF" },
+      { label: "One cited answer", note: "fallback model" },
+      { label: "Number check", note: "evidence only", check: true },
+      { label: "Sources", note: "cards · leader lines" },
+    ],
+    links: [
+      { label: "Ask it", href: "#ask-record" },
+      { label: "Eval harness", href: "https://github.com/Lelekhoa1812/My-Profile/tree/main/scripts/eval" },
+    ],
   },
 ];
 
@@ -206,25 +434,26 @@ export const roles: Role[] = [
 ];
 
 export const projects: Project[] = [
-  { id: "clara", sectionId: "role-pythera", title: "Clara", label: "Pythera", line: "Contributed to a Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City.", result: "More than 400,000 cases and more than 210,000 imaging studies", image: "clara.jpeg", alt: "A hand radiograph", links: [] },
-  { id: "meter", sectionId: "project-meter", title: "Water-meter scanner", label: "VietDan", line: "Reads meter photos so staff enter fewer readings.", result: "Manual meter processing fell about 35%.", image: "meter.jpg", alt: "Industrial pipes and a pump", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Water-Meter-Scanner" }] },
-  { id: "skyledge", sectionId: "project-skyledge", title: "SkyLedge fleet maintenance", label: "Acquired by SkyLedge Kenya", line: "OBD-II capstone for fleet maintenance. SkyLedge Kenya acquired it.", result: "about 15% lower servicing cost", image: "skyledge.jpg", alt: "An engine bay", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Capstone-Project" }] },
-  { id: "writing", sectionId: "project-writing", title: "WritingJourney", label: "Sold to Hai Au Group", line: "IELTS, PTE, and TOEIC writing coach, version 1.5.0.", image: "ielts.png", alt: "A notebook and a pen", links: [{ label: "Live", href: "https://ielts-writing-boost.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/Writing-Journey" }] },
-  { id: "golf", sectionId: "project-golf", title: "Golf scorecard scanner", label: "Sold to VHandicap", line: "Reads handwritten Vietnamese scorecards.", result: "~15% processing efficiency", image: "golf.png", alt: "A golfer on a fairway", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Golf-Scorecard-Scanner" }] },
-  { id: "passport", sectionId: "project-passport", title: "Passport OCR", label: "Nam A Bank", line: "Reads Vietnamese passports for onboarding and remittance.", result: "1,373 downloads of the synthetic passport dataset", image: "passport.jpg", alt: "A desktop globe", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Vietnamese-Passport-OCR-Project-with-VietOCR" }, { label: "Dataset", href: "https://huggingface.co/datasets/khoaliamle/Synthetic-Passport-Dataset" }] },
-  { id: "salle", sectionId: "project-salle", title: "Sall-e", label: "Robotics", line: "Ocean-cleanup robot. Led the software team of five.", result: "1,434 downloads of the garbage-classification dataset", image: "salle.png", alt: "The ocean from above", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Sall-e" }, { label: "Dataset", href: "https://huggingface.co/datasets/khoaliamle/Garbage_Classification_YOLO" }, { label: "Space", href: "https://huggingface.co/spaces/khoaliamle/Sall-eGarbageDetection" }] },
-  { id: "ericsson", sectionId: "project-ericsson", title: "Ericsson 5G digital twin", label: "Ericsson Vietnam and Swinburne", line: "Predictive maintenance for 5G towers.", image: "5g.jpg", alt: "A network patch panel", links: [] },
-  { id: "codoptic", sectionId: "project-codoptic", title: "Codoptic", label: "Open source", line: "Coding agent that turns a repository into interactive diagrams.", image: "codoptic.jpeg", alt: "Server racks in a dark hall", links: [{ label: "GitHub", href: "https://github.com/Codoptic/Codoptic" }] },
-  { id: "cva", sectionId: "project-cva", title: "CVA", label: "Agent", line: "Career application agent that drafts, critiques, and waits for approval.", image: "cva.png", alt: "A desk and a notebook", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/CVA" }, { label: "Live", href: "https://cva-mauve.vercel.app" }] },
+  { id: "clara", sectionId: "role-pythera", title: "Clara", label: "Pythera · adopted by 175 Hospital", line: "Vietnamese medical language and vision model, adopted by 175 Hospital in Ho Chi Minh City. I contributed to the model work.", result: "95% recall and 92% precision on labelled sets", image: "clara.jpeg", alt: "A hand radiograph", links: [] },
+  { id: "cva", sectionId: "project-cva", title: "CVA", label: "Live product", line: "Career agent: a planner scores role fit and drafts the CV and cover letter, a reviewer agent critiques the draft, and the person approves. Every generated claim is checked against the user's own profile.", image: "cva.png", alt: "A desk and a notebook", links: [{ label: "Live", href: "https://cva-mauve.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/CVA" }] },
+  { id: "quotient", sectionId: "project-quotient", title: "Quotient", label: "Pre-release · provenance", line: "Turns a recorded meeting into a brief where every statement links to the moment it was said. Each statement must pass two entailment votes and a verbatim-quote check, or it is held for review.", result: "Publishes its own quality ledger, including what is still unconfirmed", image: "notes.jpg", alt: "A meeting and an open notebook", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Quotient" }] },
+  { id: "prophet", sectionId: "project-prophet", title: "Prophet", label: "Research prototype · durable agent", line: "Answers spreadsheet questions in plain language with checked numbers and TimesFM forecasts. A durable goal loop logs each model decision, so an interrupted run resumes without repeating finished tool calls.", result: "Every forecast is backtested against naive baselines", image: "clock.jpg", alt: "An hourglass", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/prophet" }] },
+  { id: "posthumous", sectionId: "project-posthumous", title: "Posthumous", label: "Live · safety-first", line: "A private memorial whose voice may say only what approved, cited records support. Postgres row-level security sits behind default-deny access rules. Voice cloning needs recorded consent, and every playback carries an AI label.", links: [{ label: "Live", href: "https://posthumous-seven.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/Posthumous" }] },
+  { id: "writing", sectionId: "project-writing", title: "WritingJourney", label: "Sold to Hai Au Group", line: "IELTS, PTE and TOEIC writing coach. Marks band scores with criterion evidence over a NIM key pool with per-key pacing and model fallback.", image: "ielts.png", alt: "A notebook and a pen", links: [{ label: "Live", href: "https://ielts-writing-boost.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/Writing-Journey" }] },
+  { id: "golf", sectionId: "project-golf", title: "Golf scorecard scanner", label: "Sold to VHandicap", line: "Reads handwritten Vietnamese golf scorecards into structured scores.", result: "~15% processing efficiency", image: "golf.png", alt: "A golfer on a fairway", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Golf-Scorecard-Scanner" }] },
+  { id: "passport", sectionId: "project-passport", title: "Passport OCR", label: "Nam A Bank", line: "Reads Vietnamese passports for onboarding and remittance, trained on a synthetic passport set I generated and published.", result: "1,373 downloads of the synthetic passport dataset", image: "passport.jpg", alt: "A desktop globe", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Vietnamese-Passport-OCR-Project-with-VietOCR" }, { label: "Dataset", href: "https://huggingface.co/datasets/khoaliamle/Synthetic-Passport-Dataset" }] },
+  { id: "codoptic", sectionId: "project-codoptic", title: "Codoptic", label: "Open source · coding agent", line: "Coding agent with Ask, Plan and Code modes. It has a clarification gate and a diff gate before changes land, and an offline import graph steers context selection. Patches are validated against the project's own tests.", image: "codoptic.jpeg", alt: "Server racks in a dark hall", links: [{ label: "GitHub", href: "https://github.com/Codoptic/Codoptic" }] },
+  { id: "router", sectionId: "project-router", title: "free-router", label: "Open source · LLM gateway", line: "OpenAI-compatible gateway over eight providers. It has alias routing (fast, code, quality, vision, auto), encrypted Responses-API state and a Redis quota ledger. The model catalogue is backed by dated probe evidence.", image: "router.jpg", alt: "A circuit board", links: [{ label: "Live", href: "https://free-router-olive.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/free-router" }] },
+  { id: "meter", sectionId: "project-meter", title: "Water-meter scanner", label: "VietDan", line: "Reads meter photos so staff enter fewer readings by hand.", result: "Manual meter processing fell about 35%", image: "meter.jpg", alt: "Industrial pipes and a pump", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Water-Meter-Scanner" }] },
+  { id: "triage", sectionId: "project-triage", title: "Triage Response", label: "Clinical AI", line: "Voice and vision emergency triage over MIMIC-IV, with a drone medication-delivery path.", image: "triage.jpeg", alt: "An operating room", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Triage-LLM-Based" }, { label: "Space", href: "https://huggingface.co/spaces/khoaliamle/Triage_LLM" }] },
+  { id: "skyledge", sectionId: "project-skyledge", title: "SkyLedge fleet maintenance", label: "Acquired by SkyLedge Kenya", line: "OBD-II capstone for fleet maintenance, with driver-behaviour and fuel-efficiency models.", result: "About 15% lower servicing cost", image: "skyledge.jpg", alt: "An engine bay", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Capstone-Project" }] },
   { id: "roster", sectionId: "project-roster", title: "Roster management", label: "Sold to MJ Industrial Australia", line: "Android roster and payroll app.", image: "roster.jpg", alt: "A person writing in a notebook", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/RosterManagement" }] },
-  { id: "triage", sectionId: "project-triage", title: "Triage Response", label: "Clinical AI", line: "Voice and vision triage over MIMIC-IV, with a drone medication path.", image: "triage.jpeg", alt: "An operating room", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Triage-LLM-Based" }, { label: "Space", href: "https://huggingface.co/spaces/khoaliamle/Triage_LLM" }] },
-  { id: "sp500", sectionId: "project-sp500", title: "S&P 500 forecast", label: "Forecasting", line: "Forecasts the index from prices, news, and filings.", image: "market.jpg", alt: "A candlestick chart", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/S-P500_Prediction_Model" }] },
-  { id: "router", sectionId: "project-router", title: "free-router", label: "Open source", line: "OpenAI-compatible router for Gemini, OpenRouter, and Nvidia NIM.", image: "router.jpg", alt: "A circuit board", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/free-router" }] },
-  { id: "stt", sectionId: "project-stt", title: "stt-studio", label: "Open source", line: "Local inference studio for Whisper speech to text.", image: "mic.jpg", alt: "A studio microphone", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/stt-studio" }] },
-  { id: "prophet", sectionId: "project-prophet", title: "Prophet", label: "Open source", line: "Time-series agent that forecasts from a series.", image: "clock.jpg", alt: "An hourglass", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/prophet" }] },
-  { id: "survee", sectionId: "project-survee", title: "Survee", label: "Open source", line: "Agentic tool that runs a survey.", image: "survey.jpg", alt: "People marking up a plan", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/survee" }] },
-  { id: "quotient", sectionId: "project-quotient", title: "Quotient", label: "Open source", line: "Takes meeting notes and augments them.", image: "notes.jpg", alt: "A meeting and an open notebook", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Quotient" }] },
-  { id: "acnt", sectionId: "project-acnt", title: "Acnt-MCP", label: "Open source", line: "Accounting assistant over OpenCollective and exchange rates.", image: "ledger.jpg", alt: "Tax papers and a calculator", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Acnt-MCP" }] },
+  { id: "salle", sectionId: "project-salle", title: "Sall-e", label: "Robotics · led software team of five", line: "Ocean-cleanup robot with YOLO detection of marine debris.", result: "1,434 downloads of the garbage-classification dataset", image: "salle.png", alt: "The ocean from above", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Sall-e" }, { label: "Dataset", href: "https://huggingface.co/datasets/khoaliamle/Garbage_Classification_YOLO" }, { label: "Space", href: "https://huggingface.co/spaces/khoaliamle/Sall-eGarbageDetection" }] },
+  { id: "ericsson", sectionId: "project-ericsson", title: "Ericsson 5G digital twin", label: "Ericsson Vietnam and Swinburne", line: "Predictive maintenance for 5G towers from tower telemetry.", image: "5g.jpg", alt: "A network patch panel", links: [] },
+  { id: "stt", sectionId: "project-stt", title: "stt-studio", label: "Open source", line: "Local speech-to-text studio on faster-whisper and MLX, with a job queue, diarisation and an offline WER evaluator.", image: "mic.jpg", alt: "A studio microphone", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/stt-studio" }] },
+  { id: "survee", sectionId: "project-survee", title: "Survee", label: "Open source", line: "Agent-authored surveys in a sandboxed frame, an MCP endpoint, and a seeded agent tool-trace safety evaluation.", image: "survey.jpg", alt: "People marking up a plan", links: [{ label: "Live", href: "https://kqa-bay.vercel.app" }, { label: "GitHub", href: "https://github.com/Lelekhoa1812/survee" }] },
+  { id: "sp500", sectionId: "project-sp500", title: "S&P 500 forecast", label: "Forecasting", line: "Forecasts the index from prices, news and filings.", image: "market.jpg", alt: "A candlestick chart", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/S-P500_Prediction_Model" }] },
+  { id: "acnt", sectionId: "project-acnt", title: "Acnt-MCP", label: "Open source", line: "MCP server for exchange rates and Open Collective accounting, over stdio and Streamable HTTP.", image: "ledger.jpg", alt: "Tax papers and a calculator", links: [{ label: "GitHub", href: "https://github.com/Lelekhoa1812/Acnt-MCP" }] },
 ];
 
 export const research = {

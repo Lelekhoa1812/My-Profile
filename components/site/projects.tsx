@@ -37,7 +37,12 @@ function ProjectEntry({ item }: { item: Project }) {
           <Image src={still} alt={item.alt ?? ""} fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 46vw, 100vw" className="object-cover object-top opacity-80 grayscale" />
           <Image src={still} alt="" aria-hidden fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 46vw, 100vw" className="lens-colour object-cover object-top" />
         </div>
-      ) : null}
+      ) : (
+        <div aria-hidden className="columns-hair relative flex aspect-[4/3] flex-col justify-between overflow-hidden border border-white/15 bg-white/[0.02] p-6">
+          <span className="data text-[10px] text-white/50">{item.label}</span>
+          <span className="text-[clamp(2.5rem,5vw,3.75rem)] font-light leading-none tracking-[-0.03em] text-white/80">{item.title}</span>
+        </div>
+      )}
       <h3 className="mt-6 text-[1.625rem] font-light leading-tight tracking-[-0.01em] text-ink">{item.title}</h3>
       <p className="data mt-2 text-[10px] text-white/55">{item.label}</p>
       <p className="pretty mt-4 leading-relaxed text-white/72">{item.line}</p>

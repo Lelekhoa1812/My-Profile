@@ -10,6 +10,58 @@
  },
  "items": [
   {
+   "id": "gh:Posthumous",
+   "title": "Posthumous",
+   "kind": "repo",
+   "area": "agents",
+   "summary": "Evidence-Grounded Posthumous Digital Memorial",
+   "detail": "TypeScript",
+   "year": 2026,
+   "committed": "2026-12-03T03:59:06Z",
+   "stat": 1,
+   "url": "https://github.com/Lelekhoa1812/Posthumous",
+   "readme": "A private memorial for one person. The family keeps that person’s voice, stories and way of speaking. A listener hears only what an approved record supports. If the record is silent, the memorial stays silent."
+  },
+  {
+   "id": "gh:prophet",
+   "title": "prophet",
+   "kind": "repo",
+   "area": "data",
+   "summary": "Agent that forecasts time series.",
+   "detail": "Python",
+   "year": 2026,
+   "committed": "2026-12-03T03:51:08Z",
+   "stat": 1,
+   "url": "https://github.com/Lelekhoa1812/prophet",
+   "readme": "Answers show their working. Every answer keeps the steps, the code that ran and what it printed. Nothing is a bare number. Forecasts earn their place. Each forecast is backtested against simple baselines on your own history, so you can see whether the model beats a naive guess. Runs on your machine. The server listens on loopback only, and your uploaded files stay local. Outbound calls go to the model provider you configure (NVIDIA NIM by default), to the web when the agent runs a search or"
+  },
+  {
+   "id": "gh:drug-excel",
+   "title": "drug excel",
+   "kind": "repo",
+   "area": "clinical",
+   "summary": "Transformer on your Excel spreadsheet",
+   "detail": "Python",
+   "year": 2026,
+   "committed": "2026-12-01T04:21:21Z",
+   "stat": 1,
+   "url": "https://github.com/Lelekhoa1812/drug-excel",
+   "readme": "A tiny GPT that runs entirely on spreadsheet formulas."
+  },
+  {
+   "id": "gh:Writing-Journey",
+   "title": "Writing Journey",
+   "kind": "repo",
+   "area": "agents",
+   "summary": "IELTS writing coach on Azure multimodal services.",
+   "detail": "JavaScript",
+   "year": 2025,
+   "committed": "2026-11-25T03:17:37Z",
+   "stat": 1,
+   "url": "https://github.com/Lelekhoa1812/Writing-Journey",
+   "readme": "Writing Journey marks an IELTS or PTE writing draft. You get a practice score, the evidence behind each criterion, a corrected script, a model answer, and the next drill."
+  },
+  {
    "id": "gh:survee",
    "title": "survee",
    "kind": "repo",
@@ -21,19 +73,6 @@
    "stat": 1,
    "url": "https://github.com/Lelekhoa1812/survee",
    "readme": "survee was previously known as KQA. Existing KQA format markers, integration identifiers and configuration names continue to work."
-  },
-  {
-   "id": "gh:prophet",
-   "title": "prophet",
-   "kind": "repo",
-   "area": "data",
-   "summary": "Agent that forecasts time series.",
-   "detail": "Python",
-   "year": 2026,
-   "committed": "2026-11-24T07:28:36Z",
-   "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/prophet",
-   "readme": "Answers show their working. Every answer keeps the steps, the code that ran and what it printed. Nothing is a bare number. Forecasts earn their place. Each forecast is backtested against simple baselines on your own history, so you can see whether the model beats a naive guess. Runs on your machine. The server listens on loopback only, and your uploaded files stay local. Outbound calls go to the model provider you configure (NVIDIA NIM by default), to the web when the agent runs a search or"
   },
   {
    "id": "gh:stt-studio",
@@ -179,19 +218,6 @@
    "readme": "Minimal MCP server exposing two tool families for a personal-accountant workflow:"
   },
   {
-   "id": "gh:Writing-Journey",
-   "title": "Writing Journey",
-   "kind": "repo",
-   "area": "agents",
-   "summary": "IELTS writing coach on Azure multimodal services.",
-   "detail": "JavaScript",
-   "year": 2025,
-   "committed": "2026-05-14T08:07:20Z",
-   "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/Writing-Journey",
-   "readme": "Unlock your full potential in IELTS Writing!"
-  },
-  {
    "id": "hf:space:MedSwin/Introduction",
    "title": "Introduction",
    "kind": "space",
@@ -226,7 +252,7 @@
    "detail": "MedSwin",
    "year": 2026,
    "committed": "2026-03-22T06:12:46Z",
-   "stat": 80,
+   "stat": 148,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/HealthBench-Curated"
   },
@@ -252,7 +278,7 @@
    "detail": "MedSwin",
    "year": 2026,
    "committed": "2026-01-20T22:36:42Z",
-   "stat": 33,
+   "stat": 69,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/MedSwin-Passage-Similarity"
   },
@@ -265,7 +291,7 @@
    "detail": "MedSwin",
    "year": 2026,
    "committed": "2026-01-20T04:47:41Z",
-   "stat": 28,
+   "stat": 21,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-Reranker-bge-gemma"
   },
@@ -278,7 +304,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T04:44:00Z",
-   "stat": 48,
+   "stat": 58,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/MedQuAD_Benchmark"
   },
@@ -291,7 +317,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T02:01:37Z",
-   "stat": 36,
+   "stat": 42,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/HealthcareMagic-RAG"
   },
@@ -304,7 +330,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T02:01:22Z",
-   "stat": 25,
+   "stat": 29,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/PubMedQA-l-RAG"
   },
@@ -317,7 +343,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T02:01:02Z",
-   "stat": 26,
+   "stat": 38,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/PubMedQA-u-RAG"
   },
@@ -330,7 +356,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T01:58:15Z",
-   "stat": 39,
+   "stat": 74,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/iCliniq"
   },
@@ -343,7 +369,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T01:58:04Z",
-   "stat": 68,
+   "stat": 75,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/HealthCareMagic"
   },
@@ -369,7 +395,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T01:57:47Z",
-   "stat": 27,
+   "stat": 36,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/PubMedQA-map"
   },
@@ -382,7 +408,7 @@
    "detail": "MedSwin",
    "year": 2026,
    "committed": "2026-01-20T01:57:34Z",
-   "stat": 10,
+   "stat": 9,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-KD-SFT-PubMed-map"
   },
@@ -395,7 +421,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T01:57:16Z",
-   "stat": 26,
+   "stat": 43,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/PubMedQA-l"
   },
@@ -408,7 +434,7 @@
    "detail": "MedSwin",
    "year": 2026,
    "committed": "2026-01-20T01:56:19Z",
-   "stat": 70,
+   "stat": 99,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/HealthCareMagic-Distilled"
   },
@@ -421,7 +447,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2026-01-20T00:46:57Z",
-   "stat": 11,
+   "stat": 12,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-Dare_Ties-KD-0.75-0.7"
   },
@@ -447,7 +473,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-12-03T04:52:30Z",
-   "stat": 16,
+   "stat": 17,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-DaRE-TIES-KD-0.7"
   },
@@ -525,7 +551,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-11-24T12:36:48Z",
-   "stat": 7,
+   "stat": 5,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-TIES-KD-0.7"
   },
@@ -538,7 +564,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-11-22T01:14:59Z",
-   "stat": 9,
+   "stat": 7,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-NuSL-KD-0.7"
   },
@@ -551,7 +577,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-11-21T05:38:27Z",
-   "stat": 8,
+   "stat": 6,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-7B-SFT"
   },
@@ -564,7 +590,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-11-21T05:37:48Z",
-   "stat": 28,
+   "stat": 20,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-7B-KD"
   },
@@ -577,7 +603,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-11-21T05:36:13Z",
-   "stat": 14,
+   "stat": 9,
    "owner": "MedSwin",
    "url": "https://huggingface.co/MedSwin/MedSwin-TA-SFT-0.7"
   },
@@ -784,7 +810,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-10-08T06:13:48Z",
-   "stat": 30,
+   "stat": 33,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/MedDiagnosis"
   },
@@ -901,7 +927,7 @@
    "detail": "MedSwin",
    "year": 2025,
    "committed": "2025-09-06T07:08:14Z",
-   "stat": 26,
+   "stat": 28,
    "owner": "MedSwin",
    "url": "https://huggingface.co/datasets/MedSwin/PubmedQA-u"
   },
@@ -940,7 +966,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-08-24T02:40:55Z",
-   "stat": 5,
+   "stat": 11,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/PubMedQA-Map"
   },
@@ -953,7 +979,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-08-24T02:14:14Z",
-   "stat": 9,
+   "stat": 11,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/PubMedQA-U"
   },
@@ -979,7 +1005,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-08-24T02:10:34Z",
-   "stat": 392,
+   "stat": 484,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/MedDialog-EN-100k"
   },
@@ -992,7 +1018,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-08-24T02:10:24Z",
-   "stat": 65,
+   "stat": 57,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/MedDialog-EN-10k"
   },
@@ -1083,7 +1109,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-08-04T14:54:30Z",
-   "stat": 51,
+   "stat": 34,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/vietnamese-medical-qa"
   },
@@ -1213,7 +1239,7 @@
    "detail": "Jupyter Notebook",
    "year": 2025,
    "committed": "2025-06-22T10:29:47Z",
-   "stat": 1,
+   "stat": 0,
    "url": "https://github.com/Lelekhoa1812/COS30082-Applied-Machine-Learning",
    "readme": "Semester 2, 2025, by Khoa Le"
   },
@@ -1330,7 +1356,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-14T02:40:20Z",
-   "stat": 25,
+   "stat": 32,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/Boning-Slicing"
   },
@@ -1356,7 +1382,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-08T05:41:58Z",
-   "stat": 1373,
+   "stat": 1433,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/Synthetic-Passport-Dataset"
   },
@@ -1369,7 +1395,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-08T05:41:18Z",
-   "stat": 258,
+   "stat": 363,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/Corrosion_Rust"
   },
@@ -1382,7 +1408,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-08T05:40:45Z",
-   "stat": 1434,
+   "stat": 1492,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/Garbage_Classification_YOLO"
   },
@@ -1395,7 +1421,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-08T05:40:22Z",
-   "stat": 24,
+   "stat": 19,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/Vietnamese_Golf_Scorecard"
   },
@@ -1408,7 +1434,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-08T05:39:27Z",
-   "stat": 42,
+   "stat": 10,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/datasets/khoaliamle/MNIST_Number"
   },
@@ -1447,7 +1473,7 @@
    "detail": "khoaliamle",
    "year": 2025,
    "committed": "2025-03-06T01:25:36Z",
-   "stat": 12,
+   "stat": 6,
    "owner": "khoaliamle",
    "url": "https://huggingface.co/khoaliamle/RCNN-Trained-CTC-Loss-MNIST-Numeric"
   },
@@ -1617,8 +1643,7 @@
    "year": 2024,
    "committed": "2024-11-06T03:20:30Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Whac_A_Khang",
-   "readme": "J4F"
+   "url": "https://github.com/Lelekhoa1812/Whac_A_Khang"
   },
   {
    "id": "gh:COS30017-Software-Development-for-Mobile-Devices",
@@ -1630,8 +1655,7 @@
    "year": 2024,
    "committed": "2024-11-03T03:44:01Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/COS30017-Software-Development-for-Mobile-Devices",
-   "readme": "Semester 2, 2024 by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/COS30017-Software-Development-for-Mobile-Devices"
   },
   {
    "id": "gh:Shop-Application",
@@ -1643,8 +1667,7 @@
    "year": 2024,
    "committed": "2024-10-21T23:48:17Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/Shop-Application",
-   "readme": "Sale Application using Java Springboot/API and Angular"
+   "url": "https://github.com/Lelekhoa1812/Shop-Application"
   },
   {
    "id": "gh:SWE30009-Software-Testing-and-Reliability",
@@ -1656,8 +1679,7 @@
    "year": 2024,
    "committed": "2024-10-10T03:35:51Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/SWE30009-Software-Testing-and-Reliability",
-   "readme": "Semester 2, 2024, by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/SWE30009-Software-Testing-and-Reliability"
   },
   {
    "id": "gh:TLS-Communication-Website",
@@ -1669,8 +1691,7 @@
    "year": 2024,
    "committed": "2024-10-09T01:07:30Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/TLS-Communication-Website",
-   "readme": "Intro This web-server framework simulate how certificate chaining can be deployed when communicating handshakes across 2 web-browsers."
+   "url": "https://github.com/Lelekhoa1812/TLS-Communication-Website"
   },
   {
    "id": "gh:COS20019-Cloud-Computing",
@@ -1682,8 +1703,7 @@
    "year": 2024,
    "committed": "2024-09-01T06:32:33Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/COS20019-Cloud-Computing",
-   "readme": "Swinburne Semester 2, 2023, by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/COS20019-Cloud-Computing"
   },
   {
    "id": "gh:COS10009-Introduction-to-Programming",
@@ -1695,8 +1715,7 @@
    "year": 2024,
    "committed": "2024-09-01T06:23:19Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/COS10009-Introduction-to-Programming",
-   "readme": "Semester 2, 2022, by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/COS10009-Introduction-to-Programming"
   },
   {
    "id": "gh:ENG20010-Engineering-Technology-Design",
@@ -1708,8 +1727,7 @@
    "year": 2024,
    "committed": "2024-09-01T06:07:05Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/ENG20010-Engineering-Technology-Design",
-   "readme": "Swinburne Semester 2, 2023, by Khoa Le."
+   "url": "https://github.com/Lelekhoa1812/ENG20010-Engineering-Technology-Design"
   },
   {
    "id": "gh:COS30019-Introduction-to-Artificial-Intelligence",
@@ -1721,8 +1739,7 @@
    "year": 2024,
    "committed": "2024-09-01T06:05:40Z",
    "stat": 2,
-   "url": "https://github.com/Lelekhoa1812/COS30019-Introduction-to-Artificial-Intelligence",
-   "readme": "Semester 1, 2024, by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/COS30019-Introduction-to-Artificial-Intelligence"
   },
   {
    "id": "gh:COS30008-Data-Structures-and-Patterns",
@@ -1734,8 +1751,7 @@
    "year": 2024,
    "committed": "2024-09-01T06:04:28Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/COS30008-Data-Structures-and-Patterns",
-   "readme": "Semester 1, 2024, by Khoa Le Include weekly laboratories and Assignment."
+   "url": "https://github.com/Lelekhoa1812/COS30008-Data-Structures-and-Patterns"
   },
   {
    "id": "gh:Chess-Game",
@@ -1747,8 +1763,7 @@
    "year": 2024,
    "committed": "2024-09-01T05:53:34Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Chess-Game",
-   "readme": "A Python Chess Game, modificated by Khoa Le."
+   "url": "https://github.com/Lelekhoa1812/Chess-Game"
   },
   {
    "id": "gh:Knowledge-Test",
@@ -1760,8 +1775,7 @@
    "year": 2024,
    "committed": "2024-09-01T04:54:19Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/Knowledge-Test",
-   "readme": "Educational Website"
+   "url": "https://github.com/Lelekhoa1812/Knowledge-Test"
   },
   {
    "id": "gh:My-Music-Player",
@@ -1773,8 +1787,7 @@
    "year": 2024,
    "committed": "2024-07-24T03:10:26Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/My-Music-Player",
-   "readme": "Instruction:"
+   "url": "https://github.com/Lelekhoa1812/My-Music-Player"
   },
   {
    "id": "gh:QR-Code-Generator",
@@ -1786,8 +1799,7 @@
    "year": 2024,
    "committed": "2024-07-19T09:03:33Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/QR-Code-Generator",
-   "readme": "Web Application for QR Code generator using JS and TS"
+   "url": "https://github.com/Lelekhoa1812/QR-Code-Generator"
   },
   {
    "id": "gh:Weather-Forecast-Website",
@@ -1799,8 +1811,7 @@
    "year": 2024,
    "committed": "2024-07-19T09:02:47Z",
    "stat": 2,
-   "url": "https://github.com/Lelekhoa1812/Weather-Forecast-Website",
-   "readme": "Using OpenWeatherMap API, creating simple UI for weather forecasting feature."
+   "url": "https://github.com/Lelekhoa1812/Weather-Forecast-Website"
   },
   {
    "id": "gh:Monopoly-Game",
@@ -1812,8 +1823,7 @@
    "year": 2024,
    "committed": "2024-06-06T03:11:29Z",
    "stat": 2,
-   "url": "https://github.com/Lelekhoa1812/Monopoly-Game",
-   "readme": "(Vietnamese version runs on English command lines) This is the Monopoly game. Made by Khoa Le, inspired by the famous 'Co Ty Phu' board game. The game is especially made for 3 to 4 players, suitable to play with friends and family."
+   "url": "https://github.com/Lelekhoa1812/Monopoly-Game"
   },
   {
    "id": "gh:Text-to-Speech-Website",
@@ -1825,8 +1835,7 @@
    "year": 2024,
    "committed": "2024-06-06T03:06:50Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/Text-to-Speech-Website",
-   "readme": "Text entry or file upload converted to voice"
+   "url": "https://github.com/Lelekhoa1812/Text-to-Speech-Website"
   },
   {
    "id": "gh:Face-Recognition-Website",
@@ -1838,8 +1847,7 @@
    "year": 2024,
    "committed": "2024-06-05T04:55:01Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/Face-Recognition-Website",
-   "readme": "Need improvement and method implementations."
+   "url": "https://github.com/Lelekhoa1812/Face-Recognition-Website"
   },
   {
    "id": "gh:Rock-Paper-Scissor-AI-Game",
@@ -1851,8 +1859,7 @@
    "year": 2024,
    "committed": "2024-06-02T10:39:14Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Rock-Paper-Scissor-AI-Game",
-   "readme": "AI Game predicting user's choice for Rock Paper Scissor game"
+   "url": "https://github.com/Lelekhoa1812/Rock-Paper-Scissor-AI-Game"
   },
   {
    "id": "gh:SWE30003-A3",
@@ -1864,8 +1871,7 @@
    "year": 2024,
    "committed": "2024-05-27T02:56:11Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/SWE30003-A3",
-   "readme": "Group Project, Assignment 3 SWE30003"
+   "url": "https://github.com/Lelekhoa1812/SWE30003-A3"
   },
   {
    "id": "gh:SWE30003-Software-Architectures-and-Design",
@@ -1877,8 +1883,7 @@
    "year": 2024,
    "committed": "2024-05-27T02:55:21Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/SWE30003-Software-Architectures-and-Design",
-   "readme": "Semester 1, 2024, by Khoa Le"
+   "url": "https://github.com/Lelekhoa1812/SWE30003-Software-Architectures-and-Design"
   },
   {
    "id": "gh:Truth-Table",
@@ -1890,8 +1895,7 @@
    "year": 2024,
    "committed": "2024-04-28T03:55:57Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Truth-Table",
-   "readme": "Truth Table Generator."
+   "url": "https://github.com/Lelekhoa1812/Truth-Table"
   },
   {
    "id": "gh:Multiplayer-Penalty-Shootout-Game",
@@ -1903,8 +1907,7 @@
    "year": 2024,
    "committed": "2024-04-21T12:42:46Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Multiplayer-Penalty-Shootout-Game",
-   "readme": "Penalty shootout game for 2 players online, need updates"
+   "url": "https://github.com/Lelekhoa1812/Multiplayer-Penalty-Shootout-Game"
   },
   {
    "id": "gh:Robot-Navigation-Agent",
@@ -1916,8 +1919,7 @@
    "year": 2024,
    "committed": "2024-04-19T00:36:31Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Robot-Navigation-Agent",
-   "readme": "Python algorithms for robot mapping navigation."
+   "url": "https://github.com/Lelekhoa1812/Robot-Navigation-Agent"
   },
   {
    "id": "gh:Archiver-Game",
@@ -1929,8 +1931,7 @@
    "year": 2024,
    "committed": "2024-04-16T08:04:28Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Archiver-Game",
-   "readme": "Third player - perspective game, using GDevelop 5 to construct the game, logics and design."
+   "url": "https://github.com/Lelekhoa1812/Archiver-Game"
   },
   {
    "id": "gh:TicTacToe-Game-by-C-Sharp",
@@ -1942,8 +1943,7 @@
    "year": 2024,
    "committed": "2024-03-11T03:32:48Z",
    "stat": 1,
-   "url": "https://github.com/Lelekhoa1812/TicTacToe-Game-by-C-Sharp",
-   "readme": "A product from COS20007 unit. Including intelligent Player vs Machine gaming."
+   "url": "https://github.com/Lelekhoa1812/TicTacToe-Game-by-C-Sharp"
   },
   {
    "id": "gh:TicTacToe-Game-by-Python-Intelligent-Agent",
@@ -1955,8 +1955,7 @@
    "year": 2024,
    "committed": "2024-03-11T03:18:11Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/TicTacToe-Game-by-Python-Intelligent-Agent",
-   "readme": "Require Aima-python referencee, run the codework within its main respiratory (folder)."
+   "url": "https://github.com/Lelekhoa1812/TicTacToe-Game-by-Python-Intelligent-Agent"
   },
   {
    "id": "gh:Python-Calculator",
@@ -1968,8 +1967,7 @@
    "year": 2024,
    "committed": "2024-01-19T07:44:53Z",
    "stat": 0,
-   "url": "https://github.com/Lelekhoa1812/Python-Calculator",
-   "readme": "Classic Calculator, using Python, assisted by BlackBox AI tool."
+   "url": "https://github.com/Lelekhoa1812/Python-Calculator"
   }
  ]
 }
