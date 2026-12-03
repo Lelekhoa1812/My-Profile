@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, UserCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CornerDownRight, UserCheck } from "lucide-react";
 import Image from "next/image";
 import type { Case, FlowStep } from "@/content/site";
 import { STILLS } from "./stills";
@@ -207,7 +207,8 @@ function Flow({ steps, title }: { steps: FlowStep[]; title: string }) {
               <span className={`mt-[0.7rem] block h-2.5 w-2.5 shrink-0 border ${step.gate ? "rounded-full border-white bg-white" : step.check ? "rotate-45 border-white bg-black" : "rounded-full border-white/70 bg-black"}`} />
               {index < steps.length - 1 ? <span className="w-px flex-1 bg-white/35" /> : null}
             </div>
-            <div className={`mb-3 flex flex-1 items-center justify-between gap-3 px-3.5 py-2.5 ${step.gate ? "border border-white/80 bg-white/[0.06] outline outline-1 outline-offset-[3px] outline-white/25" : step.check ? "border border-dashed border-white/60" : "border border-white/18"}`}>
+            <div className="min-w-0 flex-1">
+            <div className={`mb-3 flex items-center justify-between gap-3 px-3.5 py-2.5 ${step.gate ? "border border-white/80 bg-white/[0.06] outline outline-1 outline-offset-[3px] outline-white/25" : step.check ? "border border-dashed border-white/60" : "border border-white/18"}`}>
               <span className="leading-snug text-ink">{step.label}</span>
               {step.gate ? (
                 <span className="flex items-center gap-2">
@@ -216,6 +217,16 @@ function Flow({ steps, title }: { steps: FlowStep[]; title: string }) {
                 </span>
               ) : step.note ? (
                 <span className="data text-right text-[10px] normal-case tracking-[0.04em] text-white/50">{step.note}</span>
+              ) : null}
+            </div>
+              {step.branch ? (
+                <p className="mb-3 ml-3.5 flex items-start gap-2 border-l border-dashed border-white/40 pl-3 text-[12px] leading-snug text-white/65">
+                  <CornerDownRight aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/55" strokeWidth={1.5} />
+                  <span>
+                    <span className="sr-only">Off the main path: </span>
+                    {step.branch}
+                  </span>
+                </p>
               ) : null}
             </div>
           </li>

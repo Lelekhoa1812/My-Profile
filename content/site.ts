@@ -17,7 +17,8 @@ export type Role = {
 };
 
 /** gate: a person approves here. check: an automated check that can stop the flow. */
-export type FlowStep = { label: string; note?: string; gate?: boolean; check?: boolean };
+/** `branch` is the off-path route: what happens when this step fails or declines. */
+export type FlowStep = { label: string; note?: string; gate?: boolean; check?: boolean; branch?: string };
 
 export type Metric = { value: string; label: string; scope: string };
 export type Decision = { chose: string; over: string; because: string };
@@ -133,7 +134,7 @@ export const cases: Case[] = [
       { label: "Planner", note: "query decomposition" },
       { label: "Retriever", note: "BM25 + HNSW · rerank" },
       { label: "Tool executor", note: "typed stock tools" },
-      { label: "Verifier & critic", note: "evidence check" },
+      { label: "Verifier & critic", note: "evidence check", branch: "Failed output: structured repair, then automated replanning" },
       { label: "Event planner", gate: true },
       { label: "Cited answer" },
     ],
@@ -189,7 +190,7 @@ export const cases: Case[] = [
       { label: "IDP & ETL", note: "standardise" },
       { label: "Local agents", note: "vLLM · constrained JSON" },
       { label: "Self-correction", note: "backfill · recovery" },
-      { label: "Confidence gate", check: true },
+      { label: "Confidence gate", check: true, branch: "Low confidence goes to a reviewer, not into the artefact" },
       { label: "Reviewer", gate: true },
       { label: "Artefact", note: "spreadsheet · proposal · pricing" },
     ],
@@ -247,7 +248,7 @@ export const cases: Case[] = [
       { label: "Typed interface", note: "tokened DTOs" },
       { label: "Engine", note: "owns mutation · authority" },
       { label: "Durable jobs", note: "leases · dead letters" },
-      { label: "Person approves", gate: true },
+      { label: "Person approves", gate: true, branch: "No approval, no write: the engine owns every mutation" },
       { label: "Audit trail", note: "redacted traces" },
     ],
     links: [],
@@ -301,7 +302,7 @@ export const cases: Case[] = [
       { label: "Ingest", note: "PDF · DOCX · PPTX · XLSX · OCR" },
       { label: "BM25 & embeddings" },
       { label: "Rank fusion", note: "RRF" },
-      { label: "Findings", note: "supported · conflict · insufficient" },
+      { label: "Findings", note: "supported · conflict · insufficient", branch: "Insufficient evidence: abstain instead of guessing" },
       { label: "Strictness", note: "lenient · balanced · strict", check: true },
     ],
     links: [],
@@ -402,8 +403,8 @@ export const cases: Case[] = [
     flow: [
       { label: "Plan", note: "rewrite · 3 queries" },
       { label: "Hybrid retrieval", note: "BM25 + vectors · RRF" },
-      { label: "One cited answer", note: "fallback model" },
-      { label: "Number check", note: "evidence only", check: true },
+      { label: "One cited answer", note: "fallback model", branch: "First token late: falls back to a second model" },
+      { label: "Number check", note: "evidence only", check: true, branch: "A number not in the evidence: that sentence is dropped" },
       { label: "Sources", note: "cards · leader lines" },
     ],
     links: [
