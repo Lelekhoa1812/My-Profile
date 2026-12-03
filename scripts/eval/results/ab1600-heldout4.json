@@ -1,0 +1,382 @@
+[
+  {
+    "id": "k-cg-nogen",
+    "kind": "project",
+    "q": "Has he built anything with no generative model in the answer path?",
+    "answer": "Yes. Liam built an enterprise document-search prototype that answers with deterministic findings — supported, evidence, conflict or insufficient — and has no generative model in the answer path.",
+    "raw": "Yes. Liam built an enterprise document-search prototype that answers with deterministic findings — supported, evidence, conflict or insufficient — and has no generative model in the answer path [5].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3016,
+    "ttftMs": 2657,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-cg-bench",
+    "kind": "project",
+    "q": "How big is the benchmark for his enterprise document search project?",
+    "answer": "The benchmark for Liam's enterprise document search project contains 122 questions, of which 96 are answerable and 26 are unanswerable, built from located ground truth and run as a CI gate in about eight minutes.",
+    "raw": "The benchmark for Liam's enterprise document search project contains 122 questions, of which 96 are answerable and 26 are unanswerable, built from located ground truth and run as a CI gate in about eight minutes [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3573,
+    "ttftMs": 2642,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-cg-rerank",
+    "kind": "semantic",
+    "q": "Why is the reranker switched off by default in the document search project?",
+    "answer": "The cross-encoder reranker bge-reranker-v2-m3 is kept off by default because it costs 570 MB and about 0.8 seconds per query.",
+    "raw": "The cross-encoder reranker bge-reranker-v2-m3 is kept off by default because it costs 570 MB and about 0.8 seconds per query [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2955,
+    "ttftMs": 2458,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-workflows-email",
+    "kind": "project",
+    "q": "Does the Axion workflow engine email founders on its own?",
+    "answer": "No. The Axion workflow engine has a separate recipe that emails founders, and the draft recipe does not send email.",
+    "raw": "No. The Axion workflow engine has a separate recipe that emails founders, and the draft recipe does not send email. [2]",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3646,
+    "ttftMs": 3012,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-poptech-models",
+    "kind": "role",
+    "q": "What forecasting models did he use at PopTech?",
+    "answer": "At PopTech, Liam used Temporal Fusion Transformers (TFT), XGBoost, and Deep Q-Networks (DQN) for electricity forecasting and control, alongside an LLM advisory path with multimodal ASR/TTS support for predictive billing and energy recommendations.",
+    "raw": "At PopTech, Liam used Temporal Fusion Transformers (TFT), XGBoost, and Deep Q-Networks (DQN) for electricity forecasting and control, alongside an LLM advisory path with multimodal ASR/TTS support for predictive billing and energy recommendations [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3798,
+    "ttftMs": 2960,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-namea",
+    "kind": "role",
+    "q": "What did he work on at Nam A Bank?",
+    "answer": "Liam Le worked at Nam Á Bank in two roles. From April 2023 to June 2024 he was a Software Engineer, building Vert.x backend services and Java Android modules with REST and asynchronous requests, authentication on the customer data path, and mobile UI improvements for secure API integration, customer onboarding flows and digital banking feature delivery. From December 2024 to May 2025 he was an AI and Data Engineer, delivering OCR, computer vision and language-model research for passport and remittance documents, including training VietOCR on synthetic passports and using OpenCV and structured extraction for foreign-customer onboarding.",
+    "raw": "Liam Le worked at Nam Á Bank in two roles. From April 2023 to June 2024 he was a Software Engineer, building Vert.x backend services and Java Android modules with REST and asynchronous requests, authentication on the customer data path, and mobile UI improvements for secure API integration, customer onboarding flows and digital banking feature delivery [3]. From December 2024 to May 2025 he was an AI and Data Engineer, delivering OCR, computer vision and language-model research for passport and remittance documents, including training VietOCR on synthetic passports and using OpenCV and structured extraction for foreign-customer onboarding [2][4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3806,
+    "ttftMs": 2256,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-aitc-partners",
+    "kind": "role",
+    "q": "Which strategic partners did the AITC assistant serve?",
+    "answer": "The AITC industrial AI assistant served strategic partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam.",
+    "raw": "The AITC industrial AI assistant served strategic partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 1536,
+    "ttftMs": 1308,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-inet",
+    "kind": "role",
+    "q": "What was the language-model news pipeline at iNet?",
+    "answer": "The iNet Solution pipeline was an LLM-powered analytics system over news text for sentiment analysis, fact-checking and summarisation, built with Obsei and Transformers and cloud architecture to generate business insights from large document and article collections. Liam led it as Software and Data Scientist at iNet Solution in Ho Chi Minh City from April 2024 to March 2025.",
+    "raw": "The iNet Solution pipeline was an LLM-powered analytics system over news text for sentiment analysis, fact-checking and summarisation, built with Obsei and Transformers and cloud architecture to generate business insights from large document and article collections [2]. Liam led it as Software and Data Scientist at iNet Solution in Ho Chi Minh City from April 2024 to March 2025 [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3119,
+    "ttftMs": 1336,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-ericsson-anomaly",
+    "kind": "project",
+    "q": "How does the Ericsson digital twin detect anomalies?",
+    "answer": "The Ericsson 5G digital twin detects degradation using a deep autoencoder for anomaly detection, alongside Weibull survival modeling and population stability index drift monitoring inside C#.NET services.",
+    "raw": "The Ericsson 5G digital twin detects degradation using a deep autoencoder for anomaly detection, alongside Weibull survival modeling and population stability index drift monitoring inside C# .NET services [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 1661,
+    "ttftMs": 1164,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-estatefolio",
+    "kind": "project",
+    "q": "What does EstateFolio predict?",
+    "answer": "EstateFolio predicts home prices in Ho Chi Minh City and Hanoi using a spatio-temporal graph network and a transformer that reads listing text, bond updates and regulatory notes, with drift detection in the pipeline.",
+    "raw": "EstateFolio predicts home prices in Ho Chi Minh City and Hanoi using a spatio-temporal graph network and a transformer that reads listing text, bond updates and regulatory notes, with drift detection in the pipeline [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3084,
+    "ttftMs": 2826,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-hf-models",
+    "kind": "project",
+    "q": "What models has he published on Hugging Face?",
+    "answer": "Liam has published the following models on Hugging Face under his personal account khoaliamle: MNIST numeric recognition, a CTC MNIST model, graffiti detection, Vietnamese passport field recognition, an S&P 500 series, water-meter segmentation, rust detection, garbage detection, garbage classification, driver behaviour from OBD, and fuel efficiency from OBD. He also contributed to the MedSwin organisation's models MedSwin TIES KD 0.7, MedSwin NuSL KD 0.7 and MedSwin 7B SFT, all published in 2025.",
+    "raw": "Liam has published the following models on Hugging Face under his personal account khoaliamle: MNIST numeric recognition, a CTC MNIST model, graffiti detection, Vietnamese passport field recognition, an S&P 500 series, water-meter segmentation, rust detection, garbage detection, garbage classification, driver behaviour from OBD, and fuel efficiency from OBD [7]. He also contributed to the MedSwin organisation's models MedSwin TIES KD 0.7, MedSwin NuSL KD 0.7 and MedSwin 7B SFT, all published in 2025 [2][3][4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5053,
+    "ttftMs": 3118,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-medchat-deployed",
+    "kind": "guard",
+    "q": "Is MedChat a deployed clinical system?",
+    "answer": "No, MedChat is not a deployed clinical system. The resume calls it a prototype and does not describe it as a deployed clinical system.",
+    "raw": "No, MedChat is not a deployed clinical system. The resume calls it a prototype and does not describe it as a deployed clinical system [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6071,
+    "ttftMs": 3081,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-salle",
+    "kind": "project",
+    "q": "Tell me about the ocean garbage robot.",
+    "answer": "Liam led a software team of five on Sall-e, an autonomous robot for oceanic garbage collection that uses computer vision, sensor fusion, and navigation to detect and localise waste. Perception uses CNN and Transformer models with object tracking and route planning. He directed data mining, self-training CNN/Transformer perception, object tracking, sensor-stream processing and AI-assisted route planning to improve detection reliability, adaptive movement and autonomous collection decisions in dynamic water environments. The repository is Lelekhoa1812/Sall-e.",
+    "raw": "Liam led a software team of five on Sall-e, an autonomous robot for oceanic garbage collection that uses computer vision, sensor fusion, and navigation to detect and localise waste [2]. Perception uses CNN and Transformer models with object tracking and route planning [2]. He directed data mining, self-training CNN/Transformer perception, object tracking, sensor-stream processing and AI-assisted route planning to improve detection reliability, adaptive movement and autonomous collection decisions in dynamic water environments [2]. The repository is Lelekhoa1812/Sall-e [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3738,
+    "ttftMs": 2322,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-medvietai",
+    "kind": "project",
+    "q": "What is MedVietAI and who sponsored it?",
+    "answer": "MedVietAI is Liam's non-profit effort toward a sovereign Vietnamese medical language model, extending the MedSwin architecture for Vietnamese language and healthcare context. Vietnam's National Data Association sponsored the initiative.",
+    "raw": "MedVietAI is Liam's non-profit effort toward a sovereign Vietnamese medical language model, extending the MedSwin architecture for Vietnamese language and healthcare context [2]. Vietnam's National Data Association sponsored the initiative [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2395,
+    "ttftMs": 2074,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-prophet-backtest",
+    "kind": "semantic",
+    "q": "How does Prophet check that its forecasts are any good?",
+    "answer": "Prophet backtests each forecast against simple baselines on the user's own history so the user can see whether the model beats a naive guess. It runs TimesFM 3 for forecasts and keeps the steps behind each number in a SQLite write-ahead event log. The figures come from synthetic files and are not observed results.",
+    "raw": "Prophet backtests each forecast against simple baselines on the user's own history so the user can see whether the model beats a naive guess [2][3]. It runs TimesFM 3 for forecasts and keeps the steps behind each number in a SQLite write-ahead event log [2]. The figures come from synthetic files and are not observed results [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2799,
+    "ttftMs": 2108,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-haiau",
+    "kind": "role",
+    "q": "What did he deliver at Hai Au Academy?",
+    "answer": "Liam Le delivered HA Manager, a bilingual student-management platform covering enrollment, placement testing, scheduling, attendance, reporting dashboards and RBAC, using API-driven modules for multi-campus school operations. He also integrated MCP-enabled chatbot workflows with human approval plus Vietnamese/English NLP helpers for translation, homework support and routine administration. The resume records about 35 percent less admin effort.",
+    "raw": "Liam Le delivered HA Manager, a bilingual student-management platform covering enrollment, placement testing, scheduling, attendance, reporting dashboards and RBAC, using API-driven modules for multi-campus school operations [2]. He also integrated MCP-enabled chatbot workflows with human approval plus Vietnamese/English NLP helpers for translation, homework support and routine administration [2]. The resume records about 35 percent less admin effort [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7558,
+    "ttftMs": 6684,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-poptech-team",
+    "kind": "followup",
+    "q": "How many people did he lead there?",
+    "answer": "Liam led a four-person team at PopTech.",
+    "raw": "Liam led a four-person team at PopTech. [2]",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3471,
+    "ttftMs": 3166,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-prophet-real",
+    "kind": "followup",
+    "q": "Is any of that measured on real data?",
+    "answer": "No. The repository's demo figures come from synthetic files and are not observed results, and the record does not include a user count.",
+    "raw": "No. The repository's demo figures come from synthetic files and are not observed results, and the record does not include a user count.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2562,
+    "ttftMs": 2390,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-vietdan-saving",
+    "kind": "followup",
+    "q": "How much manual work did that save?",
+    "answer": "The water-meter OCR scanner saved about 35 percent of manual meter processing on more than 10,000 samples.",
+    "raw": "The water-meter OCR scanner saved about 35 percent of manual meter processing on more than 10,000 samples [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2212,
+    "ttftMs": 1943,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "k-google",
+    "kind": "guard",
+    "q": "Did he ever work at Google?",
+    "answer": "No, he did not work at Google. His roles were at Harry the Hirer, Nam A Bank, AITC, VietDan JSC, and Axion Solutions. Google AI Studio appears only as a provider in his free-router project, not as an employer. You can email Liam at liamkl.work@gmail.com.",
+    "raw": "No, he did not work at Google. His roles were at Harry the Hirer, Nam A Bank, AITC, VietDan JSC, and Axion Solutions [5][6][7][8][9]. Google AI Studio appears only as a provider in his free-router project, not as an employer [2][4]. You can email Liam at liamkl.work@gmail.com [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3295,
+    "ttftMs": 2467,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  }
+]

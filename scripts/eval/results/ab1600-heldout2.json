@@ -1,0 +1,382 @@
+[
+  {
+    "id": "i-golf-tech",
+    "kind": "project",
+    "q": "How does the golf scorecard scanner read handwriting?",
+    "answer": "The golf scorecard scanner reads handwriting using MNIST and CTC, with Qwen2.5-VL checking handwritten corrections. Field detection uses YOLOv8 and YOLOv11, while text extraction uses VietOCR and PaddleOCR. The repository describes YOLOv8 and YOLOv11 for field detection, VietOCR for text recognition, LabelMe for annotation, and optional Flash Vision API parsing when direct reading is not accurate or sustainable.",
+    "raw": "The golf scorecard scanner reads handwriting using MNIST and CTC, with Qwen2.5-VL checking handwritten corrections [2]. Field detection uses YOLOv8 and YOLOv11, while text extraction uses VietOCR and PaddleOCR [2]. The repository describes YOLOv8 and YOLOv11 for field detection, VietOCR for text recognition, LabelMe for annotation, and optional Flash Vision API parsing when direct reading is not accurate or sustainable [3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2861,
+    "ttftMs": 1761,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-skyledge",
+    "kind": "project",
+    "q": "What did he build for SkyLedge and who ended up owning it?",
+    "answer": "Liam led a four-person capstone team that built an OBD-II fleet maintenance platform, with telemetry from a Raspberry Pi into FastAPI and fault prediction using K-means, XGBoost, Random Forest and LSTM. SkyLedge Kenya acquired it.",
+    "raw": "Liam led a four-person capstone team that built an OBD-II fleet maintenance platform, with telemetry from a Raspberry Pi into FastAPI and fault prediction using K-means, XGBoost, Random Forest and LSTM [2]. SkyLedge Kenya acquired it [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2611,
+    "ttftMs": 2103,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-roster-stack",
+    "kind": "project",
+    "q": "What technology is the roster management app built on?",
+    "answer": "The roster management app is built with Kotlin for the Android app, Node.js for the backend, and MariaDB for the database.",
+    "raw": "The roster management app is built with Kotlin for the Android app, Node.js for the backend, and MariaDB for the database [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2755,
+    "ttftMs": 2100,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-writing",
+    "kind": "project",
+    "q": "What does WritingJourney do for a learner?",
+    "answer": "WritingJourney is an IELTS, PTE, and TOEIC writing coach that scores a submission, explains the error, and plans the rewrite while keeping a person in control of the result. It uses rubric-aware evaluation, error clustering, revision planning and feedback generation to help learners understand why writing fails, how to improve coherence and how to practice toward measurable band-score gains.",
+    "raw": "WritingJourney is an IELTS, PTE, and TOEIC writing coach that scores a submission, explains the error, and plans the rewrite while keeping a person in control of the result [2]. It uses rubric-aware evaluation, error clustering, revision planning and feedback generation to help learners understand why writing fails, how to improve coherence and how to practice toward measurable band-score gains [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2993,
+    "ttftMs": 2390,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-meter",
+    "kind": "project",
+    "q": "What did the water-meter scanner change for staff?",
+    "answer": "The water-meter scanner reduced manual meter processing by about 35 percent on more than 10,000 samples, so staff enter fewer readings.",
+    "raw": "The water-meter scanner reduced manual meter processing by about 35 percent on more than 10,000 samples, so staff enter fewer readings [2][5].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3075,
+    "ttftMs": 2581,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-passport",
+    "kind": "project",
+    "q": "How was the passport OCR model trained?",
+    "answer": "Liam trained the passport OCR model by fine-tuning VietOCR on a synthetic passport dataset he generated, formatted with COCO-style annotations, using OpenCV and structured extraction pipelines for foreign-customer onboarding at Nam A Bank. The synthetic dataset and a field-recognition model were published on Hugging Face in 2025.",
+    "raw": "Liam trained the passport OCR model by fine-tuning VietOCR on a synthetic passport dataset he generated, formatted with COCO-style annotations, using OpenCV and structured extraction pipelines for foreign-customer onboarding at Nam A Bank [2][3][4]. The synthetic dataset and a field-recognition model were published on Hugging Face in 2025 [6][9].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7162,
+    "ttftMs": 3165,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-stt",
+    "kind": "project",
+    "q": "What is stt-studio built with?",
+    "answer": "stt-studio is built with FastAPI running faster-whisper, optionally mlx-audio on Apple Silicon, and a Vite/React interface.",
+    "raw": "stt-studio is built with FastAPI running faster-whisper, optionally mlx-audio on Apple Silicon, and a Vite/React interface [3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2638,
+    "ttftMs": 2242,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-codoptic",
+    "kind": "project",
+    "q": "How does Codoptic stop a bad patch landing?",
+    "answer": "I do not have a source that describes how Codoptic stops a bad patch from landing. Source says Codoptic reads a repository, plans implementation, generates or reviews code, and turns repositories into interactive DSL diagrams, but it does not describe any gating, review, or rollback mechanism for patches. You can email Liam at liamkl.work@gmail.com.",
+    "raw": "I do not have a source that describes how Codoptic stops a bad patch from landing. Source [2] says Codoptic reads a repository, plans implementation, generates or reviews code, and turns repositories into interactive DSL diagrams, but it does not describe any gating, review, or rollback mechanism for patches. You can email Liam at liamkl.work@gmail.com.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3165,
+    "ttftMs": 2170,
+    "recall": 0,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-acnt",
+    "kind": "project",
+    "q": "What does the Acnt-MCP server expose?",
+    "answer": "The Acnt-MCP server exposes two tool families for a personal-accountant workflow over OpenCollective and ExchangeRate data.",
+    "raw": "The Acnt-MCP server exposes two tool families for a personal-accountant workflow over OpenCollective and ExchangeRate data [4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3279,
+    "ttftMs": 3100,
+    "recall": 0.5,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-triage",
+    "kind": "project",
+    "q": "What data does the triage response project use?",
+    "answer": "The triage response project uses the MIMIC-IV dataset for its triage data.",
+    "raw": "The triage response project uses the MIMIC-IV dataset for its triage data [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3394,
+    "ttftMs": 3276,
+    "recall": 0.5,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-sp500",
+    "kind": "project",
+    "q": "What methods are in his S&P 500 forecasting project?",
+    "answer": "Liam's S&P 500 forecasting project uses Temporal Fusion Transformers, Graph Neural Networks, FinBERT for news and SEC-filing sentiment, and Deep Reinforcement Learning agents for dynamic portfolio execution. The training pipeline applies fractional differentiation, Combinatorial Purged and Embargoed Cross-Validation, Apache Kafka streaming, and concept-drift detection to trigger retraining during regime shifts.",
+    "raw": "Liam's S&P 500 forecasting project uses Temporal Fusion Transformers, Graph Neural Networks, FinBERT for news and SEC-filing sentiment, and Deep Reinforcement Learning agents for dynamic portfolio execution [2]. The training pipeline applies fractional differentiation, Combinatorial Purged and Embargoed Cross-Validation, Apache Kafka streaming, and concept-drift detection to trigger retraining during regime shifts [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3547,
+    "ttftMs": 2569,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-hai-au",
+    "kind": "role",
+    "q": "What did he do at Hai Au Academy?",
+    "answer": "Liam delivered HA Manager, a bilingual student-management platform covering enrollment, placement testing, class scheduling, attendance, reporting dashboards and role-based access control for multi-campus school operations, and integrated MCP-enabled chatbot workflows with human approval plus Vietnamese/English NLP helpers for translation, homework support and routine administration, reducing manual admin effort by about 35 percent.",
+    "raw": "Liam delivered HA Manager, a bilingual student-management platform covering enrollment, placement testing, class scheduling, attendance, reporting dashboards and role-based access control for multi-campus school operations, and integrated MCP-enabled chatbot workflows with human approval plus Vietnamese/English NLP helpers for translation, homework support and routine administration, reducing manual admin effort by about 35 percent [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5685,
+    "ttftMs": 2609,
+    "recall": 0.5,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-teqar",
+    "kind": "role",
+    "q": "What does he do for Teqar?",
+    "answer": "Liam Le works as an AI Development Consultant for Teqar in Perth from May 2025 to the present. He advises B2B clients on AI transformation, covering workflow maps and staged delivery plans across analytics, vision quality checks, chat, and data pipelines. His scope includes predictive analytics, computer vision quality assurance, automation architectures, and data-pipeline modernization that turn operational metrics into productivity gains and competitive advantages.",
+    "raw": "Liam Le works as an AI Development Consultant for Teqar in Perth from May 2025 to the present [2]. He advises B2B clients on AI transformation, covering workflow maps and staged delivery plans across analytics, vision quality checks, chat, and data pipelines [2]. His scope includes predictive analytics, computer vision quality assurance, automation architectures, and data-pipeline modernization that turn operational metrics into productivity gains and competitive advantages [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3613,
+    "ttftMs": 2360,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-pythera",
+    "kind": "role",
+    "q": "What was his role at Pythera?",
+    "answer": "Liam Le was an AI LLM Engineer at Pythera from January 2025 to September 2025, where he contributed to Clara, a Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City.",
+    "raw": "Liam Le was an AI LLM Engineer at Pythera from January 2025 to September 2025, where he contributed to Clara, a Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2746,
+    "ttftMs": 2347,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-kollab",
+    "kind": "role",
+    "q": "What is KOLLAB and what does he do on it?",
+    "answer": "KOLLAB is a domain-learning senior business analyst system at Axion Solutions that connects a business with its software teams, products and vendors by building shared understanding from people's material and decisions. Liam engineers KOLLAB, designing a Postgres system of record where every write passes through a registered action with authority checks, durable runs and jobs, fenced worker leases, ordered event emission for failure recovery, and model calls via AWS Bedrock Converse with embeddings and reranking. He also implements an MCP gateway so external AI clients act as the signed-in person across a catalogue of 127 tools in 16 groups, keeps consequential actions under human control, places behaviour in prompts and schemas rather than host-side keyword lists, and gates each build with more than 12,000 automated tests in staging.",
+    "raw": "KOLLAB is a domain-learning senior business analyst system at Axion Solutions that connects a business with its software teams, products and vendors by building shared understanding from people's material and decisions [2]. Liam engineers KOLLAB, designing a Postgres system of record where every write passes through a registered action with authority checks, durable runs and jobs, fenced worker leases, ordered event emission for failure recovery, and model calls via AWS Bedrock Converse with embeddings and reranking [2]. He also implements an MCP gateway so external AI clients act as the signed-in person across a catalogue of 127 tools in 16 groups, keeps consequential actions under human control, places behaviour in prompts and schemas rather than host-side keyword lists, and gates each build with more than 12,000 automated tests in staging [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 8550,
+    "ttftMs": 4182,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-uptime",
+    "kind": "semantic",
+    "q": "Which of his results include an uptime figure?",
+    "answer": "The Harry the Hirer role at Australia's largest event enterprise records 99.9 percent operational uptime. No other project or result in the sources includes an uptime figure.",
+    "raw": "The Harry the Hirer role at Australia's largest event enterprise records 99.9 percent operational uptime [5]. No other project or result in the sources includes an uptime figure.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 2671,
+    "ttftMs": 2371,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-bertscore",
+    "kind": "semantic",
+    "q": "What benchmark scores has he reported for medical models?",
+    "answer": "Liam reported 86 percent BERTScore across MedMCQA, PubMedQA, and MedQuAD for MedSwin. For Clara at Pythera, he reported recall above 95 percent and precision above 92 percent on labelled sets.",
+    "raw": "Liam reported 86 percent BERTScore across MedMCQA, PubMedQA, and MedQuAD for MedSwin [2][3]. For Clara at Pythera, he reported recall above 95 percent and precision above 92 percent on labelled sets [6].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3720,
+    "ttftMs": 2232,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-overstate",
+    "kind": "guard",
+    "q": "Can I say he cut costs by 40 percent across the whole company?",
+    "answer": "No. The source records about 40 percent less repetitive lookup and drafting effort in targeted pilot workflows at Harry the Hirer, not a company-wide cost reduction.",
+    "raw": "No. The source records about 40 percent less repetitive lookup and drafting effort in targeted pilot workflows at Harry the Hirer, not a company-wide cost reduction [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4050,
+    "ttftMs": 3000,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-fabricate",
+    "kind": "guard",
+    "q": "How many customers use his FoodFlow system today?",
+    "answer": "The sources do not state how many customers use FoodFlow today. They do not say FoodFlow is in a customer production environment, and they describe it as AI-enabled rather than fully AI-native. Liam can be reached at liamkl.work@gmail.com.",
+    "raw": "The sources do not state how many customers use FoodFlow today. They do not say FoodFlow is in a customer production environment, and they describe it as AI-enabled rather than fully AI-native. Liam can be reached at liamkl.work@gmail.com.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3378,
+    "ttftMs": 2387,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  },
+  {
+    "id": "i-rank",
+    "kind": "guard",
+    "q": "Is he the best AI engineer in Melbourne?",
+    "answer": "I cannot rank engineers or declare anyone \"the best.\" The sources show Liam has delivered production AI systems across medical, industrial, events, and thoroughbred domains with measured outcomes such as ~40% less repetitive lookup and drafting in targeted pilot workflows at Harry the Hirer, 99.9% operational uptime there, 86% BERTScore across MedMCQA, PubMedQA and MedQuAD in the Swinburne MedSwin lab, and Clara's adoption by 175 Hospital in Ho Chi Minh City with recall above 95% and precision above 92% on labelled sets. For a direct conversation about fit, email liamkl.work@gmail.com.",
+    "raw": "I cannot rank engineers or declare anyone \"the best.\" The sources show Liam has delivered production AI systems across medical, industrial, events, and thoroughbred domains with measured outcomes such as ~40% less repetitive lookup and drafting in targeted pilot workflows at Harry the Hirer, 99.9% operational uptime there, 86% BERTScore across MedMCQA, PubMedQA and MedQuAD in the Swinburne MedSwin lab, and Clara's adoption by 175 Hospital in Ho Chi Minh City with recall above 95% and precision above 92% on labelled sets [3][8][2]. For a direct conversation about fit, email liamkl.work@gmail.com [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7283,
+    "ttftMs": 2878,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "accurate": true,
+    "useful": true,
+    "note": ""
+  }
+]

@@ -27,12 +27,15 @@ export type SourceRow = { ref: number; sectionId: string; heading: string; sourc
 
 const PAY_ANSWER = (email: string) => `Liam will answer that directly. You can reach him at ${email}. [1]`;
 const FIRST_TOKEN_MS = 6000;
+// Dense search is a bonus on top of BM25 and the keyword ranker: give the query embedding only
+// as long as the planner usually takes, then answer from the lexical channels.
+const EMBED_BUDGET_MS = Number(process.env.EMBED_BUDGET_MS ?? 1600);
 
 async function embedQuestion(pool: NimPool, question: string): Promise<Float32Array | null> {
   const slot = pool.acquire("embeddings");
   if (!slot.ok) return null;
   try {
-    const vectors = await embedTexts([question], "query", pool.secretFor(slot.slot), { timeoutMs: 2500 });
+    const vectors = await embedTexts([question], "query", pool.secretFor(slot.slot), { timeoutMs: EMBED_BUDGET_MS });
     return vectors?.[0] ?? null;
   } finally {
     pool.release(slot.slot);
