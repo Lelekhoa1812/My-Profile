@@ -155,7 +155,7 @@ function CaseStudy({ item, index }: { item: Case; index: number }) {
                       href={link.href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noreferrer" : undefined}
-                      className="data flex items-center gap-1.5 border-b border-white/40 pb-1 text-[11px] text-ink hover:border-white"
+                      className="data flex min-h-6 items-center gap-1.5 border-b border-white/40 pb-1 text-[11px] text-ink hover:border-white"
                     >
                       {link.label}
                       {external ? <ArrowUpRight aria-hidden className="h-3.5 w-3.5" strokeWidth={1.5} /> : <ArrowDownRight aria-hidden className="h-3.5 w-3.5" strokeWidth={1.5} />}

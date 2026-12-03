@@ -50,7 +50,7 @@ function ProjectEntry({ item }: { item: Project }) {
       {item.links.length > 0 ? (
         <p className="mt-5 flex flex-wrap gap-5">
           {item.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="data flex items-center gap-1.5 border-b border-white/35 pb-1 text-[11px] text-ink transition-colors hover:border-white">
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="data flex min-h-6 items-center gap-1.5 border-b border-white/35 pb-1 text-[11px] text-ink transition-colors hover:border-white">
               {link.label}
               <ArrowUpRight aria-hidden className="h-3 w-3" strokeWidth={1.5} />
             </a>

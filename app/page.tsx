@@ -133,7 +133,7 @@ export default function Home() {
                 <div>
                   <dt className="data text-[10px] text-white/50">Phone</dt>
                   <dd className="mt-2">
-                    <a href={person.phoneHref} className="text-ink hover:underline">
+                    <a href={person.phoneHref} className="inline-block min-h-6 text-ink hover:underline">
                       {person.phone}
                     </a>
                   </dd>
@@ -199,7 +199,7 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="data flex items-center gap-1.5 border-b border-white/35 pb-1 text-[11px] text-ink transition-colors hover:border-white">
+    <a href={href} target="_blank" rel="noreferrer" className="data flex min-h-6 items-center gap-1.5 border-b border-white/35 pb-1 text-[11px] text-ink transition-colors hover:border-white">
       {children}
       <ArrowUpRight aria-hidden className="h-3 w-3" strokeWidth={1.5} />
     </a>
