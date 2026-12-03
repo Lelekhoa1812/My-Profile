@@ -1,52 +1,58 @@
 import { describe, expect, it } from "vitest";
-import { anchorSegments, monthLabel, sourcesFromParts } from "./sources";
+import { citedAnswer, monthLabel, sourcesFromParts } from "./sources";
 
-describe("sourcesFromParts", () => {
-  it("prefers sections the agent read, then search hits, without duplicates", () => {
-    const sources = sourcesFromParts([
-      { type: "tool-search_sections", state: "output-available", output: { found: true, sections: [{ sectionId: "role-mizco", heading: "Mizco", sourceType: "role" }, { sectionId: "role-axion", heading: "Axion Solutions", sourceType: "role" }] } },
-      { type: "tool-read_section", state: "output-available", output: { found: true, sectionId: "role-axion", heading: "Axion Solutions", sourceType: "role" } },
-      { type: "tool-read_section", state: "input-available" },
-      { type: "text" },
-    ]);
-    expect(sources.map((source) => source.sectionId)).toEqual(["role-axion", "role-mizco"]);
-    expect(sources[0]).toMatchObject({ label: "Axion Solutions", href: "#role-axion" });
-    expect(sources[0].meta).toBe("AI Software Engineer · Jul 2026 – now");
+const record = {
+  type: "tool-search_record",
+  state: "output-available",
+  output: {
+    found: true,
+    numbers: ["40", "2025", "2026"],
+    sections: [
+      { ref: 1, sectionId: "facts", heading: "Profile facts", sourceType: "facts" },
+      { ref: 2, sectionId: "role-harry-senior", heading: "Harry the Hirer, Senior AI Engineer", sourceType: "role" },
+      { ref: 3, sectionId: "role-axion", heading: "Axion Solutions", sourceType: "role" },
+      { ref: 4, sectionId: "project-public-code", heading: "Public repositories", sourceType: "project" },
+    ],
+  },
+};
+
+describe("citedAnswer", () => {
+  it("orders sources by first citation and strips the markers", () => {
+    const cited = citedAnswer([record], "Liam built hybrid retrieval at Harry the Hirer [2]. It cut lookup about 40% [2][3]. Reach him by email [1].");
+    expect(cited.answer).toBe("Liam built hybrid retrieval at Harry the Hirer. It cut lookup about 40%. Reach him by email.");
+    expect(cited.sources.map((source) => source.sectionId)).toEqual(["role-harry-senior", "role-axion", "facts"]);
+    expect(cited.segments.filter((segment) => segment.ref !== undefined).map((segment) => segment.ref)).toEqual([0, 0, 2]);
   });
 
-  it("points a public repository chip at the archive", () => {
-    const sources = sourcesFromParts([
-      { type: "tool-read_section", state: "output-available", output: { found: true, sectionId: "project-public-code", heading: "Public repositories", sourceType: "project" } },
-    ]);
-    expect(sources[0]?.href).toBe("#archive");
+  it("drops a sentence with a number the evidence does not hold", () => {
+    const cited = citedAnswer([record], "Lookup fell about 40% [2]. Revenue rose 300% [3].");
+    expect(cited.answer).toBe("Lookup fell about 40%.");
   });
 
-  it("ignores lookups that found nothing", () => {
-    expect(sourcesFromParts([{ type: "tool-read_section", state: "output-available", output: { found: false } }])).toEqual([]);
+  it("labels the Axion role with its recorded title", () => {
+    const cited = citedAnswer([record], "He works at Axion Solutions [3].");
+    expect(cited.sources[0]).toMatchObject({ label: "Axion Solutions", href: "#role-axion" });
+    expect(cited.sources[0]?.meta).toBe("Senior AI Software Engineer · Jul 2026 – now");
+  });
+
+  it("ignores a citation number that no source carries", () => {
+    expect(citedAnswer([record], "Something [9].").sources).toEqual([]);
   });
 });
 
-describe("anchorSegments", () => {
-  it("marks the first mention of each source once", () => {
-    const sources = sourcesFromParts([
-      { type: "tool-read_section", state: "output-available", output: { found: true, sectionId: "role-mizco", heading: "Mizco", sourceType: "role" } },
-    ]);
-    const segments = anchorSegments("At Mizco he led RFQ work. Mizco again.", sources);
-    expect(segments).toEqual([{ text: "At " }, { text: "Mizco", ref: 0 }, { text: " he led RFQ work. Mizco again." }]);
+describe("sourcesFromParts", () => {
+  it("lists retrieved sections without the facts block", () => {
+    expect(sourcesFromParts([record]).map((source) => source.sectionId)).toEqual(["role-harry-senior", "role-axion", "project-public-code"]);
   });
 
-  it("does not mark the word public inside the archive sentence", () => {
-    const sources = sourcesFromParts([
-      { type: "tool-search_sections", state: "output-available", output: { found: true, sections: [{ sectionId: "project-public-code", heading: "Public repositories", sourceType: "project" }] } },
-    ]);
-    const segments = anchorSegments("The visitor page lists the full public archive.", sources);
-    expect(segments.some((segment) => segment.ref !== undefined)).toBe(false);
+  it("points a public repository chip at the archive", () => {
+    expect(sourcesFromParts([record])[2]?.href).toBe("#archive");
   });
 });
 
 describe("monthLabel", () => {
   it("formats a month and an open end", () => {
-    expect(monthLabel("2025-08")).toBe("Aug 2025");
+    expect(monthLabel("2025-12")).toBe("Dec 2025");
     expect(monthLabel(null)).toBe("now");
   });
 });

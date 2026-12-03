@@ -1,34 +1,18 @@
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import type { UpdateFilter } from "mongodb";
-import { convertToModelMessages, isStepCount, ToolLoopAgent, type UIMessage } from "ai";
-import { turnToStore } from "../../../lib/chat/answer";
+import { createUIMessageStreamResponse, type UIMessage, type UIMessageChunk } from "ai";
+import { runPipeline } from "../../../lib/agent/pipeline";
+import type { HistoryTurn } from "../../../lib/agent/plan";
 import { streamHeaders } from "../../../lib/chat/headers";
 import { visitorCookie } from "../../../lib/session/cookie";
-import { instructionPrefix } from "../../../lib/agent/instructions";
-import { stepTools } from "../../../lib/agent/loop";
-import { createProfileTools } from "../../../lib/agent/tools";
 import { emptyNimSlots, loadNimKeys } from "../../../lib/nim/keys";
-import { NIM_MODELS } from "../../../lib/nim/models";
-import { createPoolFetch, getNimPool } from "../../../lib/nim/provider";
-import { identityCard } from "../../../lib/profile/card";
+import { getNimPool } from "../../../lib/nim/provider";
 import { loadProfile } from "../../../lib/profile/load";
-import { tailForModel } from "../../../lib/session/tail";
 import { loadStoredTurns } from "../../../lib/session/load";
-import { compactForModel, dropOtherEmployer, groundFollowUp, withMemory } from "../../../lib/session/memory";
 import { saveTraces } from "../../../lib/session/traces";
 import { appendTurns } from "../../../lib/session/turns";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-const nim = () => createOpenAICompatible({
-  name: "nvidia-nim",
-  baseURL: "https://integrate.api.nvidia.com/v1",
-  apiKey: "pool",
-  includeUsage: true,
-  supportsStructuredOutputs: false,
-  fetch: createPoolFetch(getNimPool()),
-});
 
 export async function GET(request: Request): Promise<Response> {
   const visitor = readVisitor(request);
@@ -58,42 +42,71 @@ export async function POST(request: Request): Promise<Response> {
 
   const visitor = readVisitor(request);
   const threadId = cleanId(payload.threadId) ?? visitor.id;
-  const record = await loadProfile();
-  const stored = await loadStoredTurns(threadId, visitor.id);
-  const question = lastUserText(messages);
-  const remembered = dropOtherEmployer(withMemory(stored, messages));
-  const agent = new ToolLoopAgent({
-    model: nim().chatModel(NIM_MODELS[0]),
-    instructions: `${instructionPrefix()}\n\n<record>\n${identityCard(record.facts)}\n</record>`,
-    tools: createProfileTools(record, question),
-    stopWhen: isStepCount(5),
-    maxRetries: 0,
-    maxOutputTokens: 4096,
-    toolOrder: ["plan_question", "lookup_fact", "search_sections", "read_sections", "review_evidence", "list_sections", "read_section"],
-    prepareStep: ({ stepNumber, steps }) => stepTools(stepNumber, steps),
-  });
-  const result = await agent.stream({
-    messages: tailForModel(await convertToModelMessages(compactForModel(groundFollowUp(remembered))), 12),
-    abortSignal: request.signal,
-    timeout: { firstChunkMs: 20_000, chunkMs: 30_000, toolMs: 8_000, stepMs: 45_000, totalMs: 55_000 },
-    onEnd: (event) => {
-      const sentence = turnToStore(request.signal.aborted, event.toolResults, event.text ?? "");
-      void saveTraces(threadId, event.toolResults.map((result) => ({
-        toolName: result.toolName,
-        input: result.input,
-        output: result.output,
-      })));
-      if (!sentence) return;
-      void saveTurn(threadId, visitor.id, question, sentence).catch((error: unknown) => {
+  const question = lastUserText(messages).trim().slice(0, 1200);
+  if (!question) return Response.json({ error: "Ask a question to start." }, { status: 400 });
+  const [record, stored] = await Promise.all([loadProfile(), loadStoredTurns(threadId, visitor.id)]);
+  const history = historyOf(messages, stored);
+  const pool = getNimPool();
+  const secure = new URL(request.url).protocol === "https:";
+
+  const stream = new ReadableStream<UIMessageChunk>({
+    async start(controller) {
+      const write = (chunk: UIMessageChunk) => {
+        try {
+          controller.enqueue(chunk);
+        } catch {
+          // The visitor closed the stream.
+        }
+      };
+      try {
+        const result = await runPipeline({ pool, record, question, history, write, signal: request.signal });
+        console.log(JSON.stringify({
+          event: "chat_answer",
+          intent: result.plan.intent,
+          planned: result.plan.planned,
+          embedded: result.embedded,
+          hits: result.hits.map((hit) => hit.sectionId),
+          timings: result.timings,
+          words: result.answer.split(/\s+/).filter(Boolean).length,
+        }));
+        void saveTraces(threadId, [
+          { toolName: "plan_question", input: { question }, output: result.plan },
+          { toolName: "search_record", input: { queries: [result.plan.standalone, ...result.plan.queries] }, output: { hits: result.hits.map((hit) => ({ sectionId: hit.sectionId, score: Number(hit.score.toFixed(5)), channels: hit.channels })), timings: result.timings } },
+        ]);
+        if (!request.signal.aborted && result.answer) {
+          void saveTurn(threadId, visitor.id, question, result.answer).catch((error: unknown) => {
+            const name = error instanceof Error ? error.name : "Error";
+            console.error(`Session save failed: ${name}`);
+          });
+        }
+      } catch (error) {
         const name = error instanceof Error ? error.name : "Error";
-        console.error(`Session save failed: ${name}`);
-      });
+        if (name !== "AbortError") console.error(`Chat pipeline failed: ${name}`);
+        write({ type: "error", errorText: "The assistant could not answer just now." });
+      } finally {
+        try {
+          controller.close();
+        } catch {
+          // Already closed.
+        }
+      }
     },
   });
-  const secure = new URL(request.url).protocol === "https:";
-  return result.toUIMessageStreamResponse({
+  return createUIMessageStreamResponse({
+    stream,
     headers: streamHeaders(record.source, visitor.setCookie ? visitorCookie(visitor.id, secure) : undefined),
   });
+}
+
+/** Earlier turns for the planner and the answer model: the client messages, else the stored session. */
+function historyOf(messages: readonly UIMessage[], stored: readonly { role: "user" | "assistant"; text: string }[]): HistoryTurn[] {
+  const fromClient = messages.slice(0, -1).flatMap((message) => {
+    if (message.role !== "user" && message.role !== "assistant") return [];
+    const text = message.parts.map((part) => (part.type === "text" ? part.text : "")).join("").replace(/\s*\[\d{1,2}\]/g, "").trim();
+    return text ? [{ role: message.role, text: text.slice(0, 1500) }] : [];
+  });
+  const turns = fromClient.length > 0 ? fromClient : stored.map((turn) => ({ role: turn.role, text: turn.text }));
+  return turns.slice(-6);
 }
 
 let notedEmptySlots = false;

@@ -1,0 +1,481 @@
+[
+  {
+    "id": "who",
+    "kind": "identity",
+    "q": "Who is Liam?",
+    "answer": "Liam Le (Dang Khoa Le) is an AI Software Engineer based in Melbourne, Australia, with four years of software engineering experience and three years delivering AI and machine-learning systems. He holds a Bachelor of Software Engineering from Swinburne University of Technology (2022–2025) and speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level. His recent roles include Senior AI Engineer at Harry the Hirer (December 2025 – July 2026) leading multi-agent RAG orchestration for event enterprise workflows, AI LLM Engineer at Pythera (January – September 2025) contributing to the Clara medical language and vision model adopted by 175 Hospital in Ho Chi Minh City, ML Engineer at PopTech (May – July 2025) leading an IoT electricity forecasting platform, AI and Data Engineer at Nam A Bank (December 2024 – May 2025) building OCR and document-intelligence pipelines for foreign-customer onboarding, pedigree AI work at Harry the Hirer (March – May 2026) developing a thoroughbred mate-selection engine, and Senior AI Engineer at AITC (June – November 2025) architecting an industrial AI assistant for partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam. Since July 2026 he has been AI Software Engineer at Axion Solutions, owning the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that calls typed tools on the FoodFlow ERP with human approval gates. You can reach him at liamkl.work@gmail.com or 0450 445 373.",
+    "raw": "Liam Le (Dang Khoa Le) is an AI Software Engineer based in Melbourne, Australia, with four years of software engineering experience and three years delivering AI and machine-learning systems [1]. He holds a Bachelor of Software Engineering from Swinburne University of Technology (2022–2025) and speaks Vietnamese natively, English fluently, and Mandarin at an intermediate level [1][3]. His recent roles include Senior AI Engineer at Harry the Hirer (December 2025 – July 2026) leading multi-agent RAG orchestration for event enterprise workflows [2], AI LLM Engineer at Pythera (January – September 2025) contributing to the Clara medical language and vision model adopted by 175 Hospital in Ho Chi Minh City [4], ML Engineer at PopTech (May – July 2025) leading an IoT electricity forecasting platform [5], AI and Data Engineer at Nam A Bank (December 2024 – May 2025) building OCR and document-intelligence pipelines for foreign-customer onboarding [6], pedigree AI work at Harry the Hirer (March – May 2026) developing a thoroughbred mate-selection engine [7], and Senior AI Engineer at AITC (June – November 2025) architecting an industrial AI assistant for partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam [8]. Since July 2026 he has been AI Software Engineer at Axion Solutions, owning the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that calls typed tools on the FoodFlow ERP with human approval gates [9]. You can reach him at liamkl.work@gmail.com or 0450 445 373 [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 10632,
+    "ttftMs": 4941,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "contact",
+    "kind": "identity",
+    "q": "How do I contact him?",
+    "answer": "You can email Liam at liamkl.work@gmail.com or call 0450 445 373.",
+    "raw": "You can email Liam at liamkl.work@gmail.com or call 0450 445 373 [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7971,
+    "ttftMs": 7245,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "current-role",
+    "kind": "role",
+    "q": "What does he do at Axion Solutions?",
+    "answer": "Liam owns the AI vision, product strategy, and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation. Axis is a separate product from FoodFlow, the multi-tenant food-distribution ERP that serves as the system of record for sales, purchasing, inventory, production, finance, and delivery scheduling. Axis calls typed tools on FoodFlow, shows a preview, and waits for human approval before any write, and it does not own FoodFlow's database. The engine uses LangChain and LangGraph with modular actions, connectors, scoring, review gates, and version-controlled pipelines, while LangSmith and OpenTelemetry provide traces and audit trails.",
+    "raw": "Liam owns the AI vision, product strategy, and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation [2]. Axis is a separate product from FoodFlow, the multi-tenant food-distribution ERP that serves as the system of record for sales, purchasing, inventory, production, finance, and delivery scheduling [2]. Axis calls typed tools on FoodFlow, shows a preview, and waits for human approval before any write, and it does not own FoodFlow's database [2]. The engine uses LangChain and LangGraph with modular actions, connectors, scoring, review gates, and version-controlled pipelines, while LangSmith and OpenTelemetry provide traces and audit trails [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6798,
+    "ttftMs": 4989,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "harry-arch",
+    "kind": "role",
+    "q": "What is the architecture behind the Harry the Hirer AI assistant?",
+    "answer": "Liam led the AI work for event inventory, logistics, planning, and documents at Harry the Hirer from December 2025 to July 2026. The architecture uses Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, and FastAPI. A multi-agent layer runs Planner, Retriever, Verifier, Critic, and Tool-Executor agents with graph-state workflows, function and tool routing, citation-grounded generation, human-in-the-loop approvals, LangSmith-style traces and evals, and OpenTelemetry-style observability. Retrieval combines agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, and cross-encoder reranking. Validators check that answers stay on the evidence. OCR and document extraction use Pydantic contracts, constrained JSON, and MCP-style access to stock and planning data. Services run in Docker with MSAL authentication.",
+    "raw": "Liam led the AI work for event inventory, logistics, planning, and documents at Harry the Hirer from December 2025 to July 2026 [2]. The architecture uses Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, and FastAPI [2]. A multi-agent layer runs Planner, Retriever, Verifier, Critic, and Tool-Executor agents with graph-state workflows, function and tool routing, citation-grounded generation, human-in-the-loop approvals, LangSmith-style traces and evals, and OpenTelemetry-style observability [2]. Retrieval combines agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, and cross-encoder reranking [2]. Validators check that answers stay on the evidence [2]. OCR and document extraction use Pydantic contracts, constrained JSON, and MCP-style access to stock and planning data [2]. Services run in Docker with MSAL authentication [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5491,
+    "ttftMs": 4082,
+    "recall": 0.6666666666666666,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "mizco-lead",
+    "kind": "role",
+    "q": "How did Liam lead the AI team at Mizco, and what was the outcome?",
+    "answer": "Liam led Mizco's AI team as AI Team Lead in Perth from November 2025 to June 2026, building a trust-first platform that converts RFQ text into governed industrial artefacts for compliance-sensitive work. He engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, batch execution, caching, and FastAPI orchestration, balancing latency, cost, and reasoning depth across RFQ analysis tasks. He built a Next.js operations cockpit with OpenTelemetry-style traces, structured logs, confidence gates, semantic sanitization, validation suites, and concurrency-aware tool execution to make agent behavior observable, testable, and executive-reviewable. He implemented IDP/ETL standardization, long-context RAG memory, self-correction, backfill and recovery loops, and human-in-the-loop escalation to prevent false completeness, surface uncertainty, and maintain deterministic output consistency across PDF, DOCX, and XLSX corpora. The outcome was about 50 percent less manual review and artefact preparation in the targeted workflows.",
+    "raw": "Liam led Mizco's AI team as AI Team Lead in Perth from November 2025 to June 2026, building a trust-first platform that converts RFQ text into governed industrial artefacts for compliance-sensitive work [2]. He engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, batch execution, caching, and FastAPI orchestration, balancing latency, cost, and reasoning depth across RFQ analysis tasks [2]. He built a Next.js operations cockpit with OpenTelemetry-style traces, structured logs, confidence gates, semantic sanitization, validation suites, and concurrency-aware tool execution to make agent behavior observable, testable, and executive-reviewable [2]. He implemented IDP/ETL standardization, long-context RAG memory, self-correction, backfill and recovery loops, and human-in-the-loop escalation to prevent false completeness, surface uncertainty, and maintain deterministic output consistency across PDF, DOCX, and XLSX corpora [2]. The outcome was about 50 percent less manual review and artefact preparation in the targeted workflows [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6052,
+    "ttftMs": 4090,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "medswin",
+    "kind": "project",
+    "q": "What is MedSwin, which problem did it solve and how does it work?",
+    "answer": "MedSwin is a Swinburne-funded multi-agent clinical AI project that Liam led as a five-person lab from August 2025 to July 2026. It addresses clinical question answering by combining specialist medical agents with a reasoning orchestrator. Agentic retrieval covers clinical records and PubMed, supported by safety guardrails, while an 8-million-document biomedical reranker feeds the orchestrator. Fine-tuning used distillation, LoRA, and QLoRA, and the system achieved 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD.",
+    "raw": "MedSwin is a Swinburne-funded multi-agent clinical AI project that Liam led as a five-person lab from August 2025 to July 2026 [7][9]. It addresses clinical question answering by combining specialist medical agents with a reasoning orchestrator [7][9]. Agentic retrieval covers clinical records and PubMed, supported by safety guardrails, while an 8-million-document biomedical reranker feeds the orchestrator [7][9]. Fine-tuning used distillation, LoRA, and QLoRA, and the system achieved 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD [7][9].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4917,
+    "ttftMs": 3703,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "rag-depth",
+    "kind": "semantic",
+    "q": "How deep is his experience with retrieval-augmented generation?",
+    "answer": "Liam has deep retrieval-augmented generation experience across production and research roles. At Harry the Hirer from December 2025 to July 2026, he built agentic RAG using agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, cross-encoder reranking, and citation-grounded generation with human-in-the-loop approvals. At Swinburne from August 2025 to July 2026, he led a five-person lab building agentic RAG over EMR/EHR and PubMed with an 8-million-document biomedical reranker, achieving 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD. His projects include Medical Chatbot RAG, MedChat, Cooking Tutor, and a clinical triage system using Whisper, Gemini, Qwen-VL, MIMIC-IV, FAISS, and MongoDB.",
+    "raw": "Liam has deep retrieval-augmented generation experience across production and research roles. At Harry the Hirer from December 2025 to July 2026, he built agentic RAG using agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, cross-encoder reranking, and citation-grounded generation with human-in-the-loop approvals [2]. At Swinburne from August 2025 to July 2026, he led a five-person lab building agentic RAG over EMR/EHR and PubMed with an 8-million-document biomedical reranker, achieving 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD [4]. His projects include Medical Chatbot RAG, MedChat, Cooking Tutor, and a clinical triage system using Whisper, Gemini, Qwen-VL, MIMIC-IV, FAISS, and MongoDB [3][7][9].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5681,
+    "ttftMs": 3746,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 4,
+    "grounded": 3,
+    "note": "Specific metrics not in evidence"
+  },
+  {
+    "id": "vector-db",
+    "kind": "semantic",
+    "q": "Has he worked with vector databases or vector search?",
+    "answer": "Yes. Liam has worked with vector databases and vector search. At Harry the Hirer, he used agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, and cross-encoder reranking, with citation-grounded answers and human-in-the-loop approvals. At Swinburne research, he built agentic retrieval over clinical records and PubMed, trained an 8-million-document biomedical reranker, and integrated it into an orchestrator. In the clinical triage response project, retrieval used FAISS plus MongoDB.",
+    "raw": "Yes. Liam has worked with vector databases and vector search. At Harry the Hirer, he used agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, and cross-encoder reranking, with citation-grounded answers and human-in-the-loop approvals [4]. At Swinburne research, he built agentic retrieval over clinical records and PubMed, trained an 8-million-document biomedical reranker, and integrated it into an orchestrator [7]. In the clinical triage response project, retrieval used FAISS plus MongoDB [3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5801,
+    "ttftMs": 3723,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "computer-vision",
+    "kind": "semantic",
+    "q": "What computer vision work has he shipped?",
+    "answer": "Liam Le has shipped computer vision work at Nam A Bank from December 2024 to May 2025, where he built OCR, computer vision and document-intelligence pipelines for passport and remittance documents, including training VietOCR on synthetic passports and using OpenCV for structured extraction in foreign-customer onboarding. He also built a handwritten Vietnamese golf scorecard scanner in 2024 using YOLOv8 and YOLOv11 for field detection and VietOCR for text recognition, outputting results to JSON, and a real-time water meter scanner in 2025 using YOLOv5 for field detection and VietOCR for character recognition with a Next.js front end and Flask back end. His Sall-e autonomous ocean garbage collection robot uses computer vision, sensor fusion and navigation with CNN and Transformer models for object tracking and route planning. Source states that no named work besides CVA is confirmed as a live app, and that sales or acquisitions are not production releases.",
+    "raw": "Liam Le has shipped computer vision work at Nam A Bank from December 2024 to May 2025, where he built OCR, computer vision and document-intelligence pipelines for passport and remittance documents, including training VietOCR on synthetic passports and using OpenCV for structured extraction in foreign-customer onboarding [2][4]. He also built a handwritten Vietnamese golf scorecard scanner in 2024 using YOLOv8 and YOLOv11 for field detection and VietOCR for text recognition, outputting results to JSON [7], and a real-time water meter scanner in 2025 using YOLOv5 for field detection and VietOCR for character recognition with a Next.js front end and Flask back end [8]. His Sall-e autonomous ocean garbage collection robot uses computer vision, sensor fusion and navigation with CNN and Transformer models for object tracking and route planning [6]. Source [3] states that no named work besides CVA is confirmed as a live app, and that sales or acquisitions are not production releases.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5665,
+    "ttftMs": 3710,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "leadership",
+    "kind": "semantic",
+    "q": "Does he have people leadership experience?",
+    "answer": "Yes. Liam led a five-person software team on the Sall-e autonomous ocean garbage-collection robot, led a four-person team on an IoT electricity forecasting and control platform at PopTech, led a clinical AI lab of five people at Swinburne research, led an industrial AI assistant at AITC while mentoring data engineers, led the AI work at Harry the Hirer, and served as AI Team Lead at Mizco.",
+    "raw": "Yes. Liam led a five-person software team on the Sall-e autonomous ocean garbage-collection robot [4], led a four-person team on an IoT electricity forecasting and control platform at PopTech [6], led a clinical AI lab of five people at Swinburne research [5], led an industrial AI assistant at AITC while mentoring data engineers [8], led the AI work at Harry the Hirer [7], and served as AI Team Lead at Mizco [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4632,
+    "ttftMs": 3835,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "evals",
+    "kind": "semantic",
+    "q": "How does he evaluate LLM systems and keep them reliable?",
+    "answer": "Liam evaluates LLM systems using LangSmith-style traces and evaluations, OpenTelemetry-style observability, citation-grounded generation, and validators that check answers stay on the evidence, with a human remaining in the loop. He also uses safety guardrails, agentic retrieval, and an 8-million-document biomedical reranker integrated into an orchestrator, achieving 86 percent BERTScore across MedMCQA, PubMedQA, and MedQuAD.",
+    "raw": "Liam evaluates LLM systems using LangSmith-style traces and evaluations, OpenTelemetry-style observability, citation-grounded generation, and validators that check answers stay on the evidence, with a human remaining in the loop [2]. He also uses safety guardrails, agentic retrieval, and an 8-million-document biomedical reranker integrated into an orchestrator, achieving 86 percent BERTScore across MedMCQA, PubMedQA, and MedQuAD [4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4571,
+    "ttftMs": 3695,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "latency-cost",
+    "kind": "semantic",
+    "q": "What has he done to reduce LLM latency and token cost?",
+    "answer": "Liam reduced LLM latency and token cost through dynamic multi-LLM routing, context pruning, sliding-window memory, KV-cache-aware prompting, async batching, regex patternization, structured output repair, and automated replanning, cutting repetitive lookup and drafting effort by about 40 percent in targeted pilot workflows at Harry the Hirer. At Mizco he engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, batch execution, caching, and FastAPI orchestration to balance latency, cost, and reasoning depth across RFQ analysis tasks.",
+    "raw": "Liam reduced LLM latency and token cost through dynamic multi-LLM routing, context pruning, sliding-window memory, KV-cache-aware prompting, async batching, regex patternization, structured output repair, and automated replanning, cutting repetitive lookup and drafting effort by about 40 percent in targeted pilot workflows at Harry the Hirer [3]. At Mizco he engineered local-LLM inference with vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, batch execution, caching, and FastAPI orchestration to balance latency, cost, and reasoning depth across RFQ analysis tasks [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4741,
+    "ttftMs": 3690,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "local-llm",
+    "kind": "semantic",
+    "q": "Has he served open-weight models on his own infrastructure?",
+    "answer": "Yes. Liam served open-weight models using vLLM on his own infrastructure while AI Team Lead at Mizco from November 2025 to June 2026, balancing latency, cost and reasoning depth across RFQ analysis tasks. He also built free router, a self-hosted OpenAI-compatible gateway for open-weight models including NVIDIA NIM, in 2026.",
+    "raw": "Yes. Liam served open-weight models using vLLM on his own infrastructure while AI Team Lead at Mizco from November 2025 to June 2026, balancing latency, cost and reasoning depth across RFQ analysis tasks [2]. He also built free router, a self-hosted OpenAI-compatible gateway for open-weight models including NVIDIA NIM, in 2026 [3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4801,
+    "ttftMs": 3708,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "agents-hitl",
+    "kind": "semantic",
+    "q": "How does he keep a person in control of what an agent writes?",
+    "answer": "Liam keeps a person in control through human-in-the-loop approval gates, reviewer agents, and preview-before-write workflows. At Harry the Hirer, a person stays in the loop while citation-grounded answers are validated by Planner, Retriever, Verifier, Critic, and Tool-Executor agents. At Axion Solutions, Axis shows a preview and waits for a person to approve any write to FoodFlow. In CVA, a person approves the CV and cover letter after a reviewer agent critiques the draft. WritingJourney also leaves the person in control of the result.",
+    "raw": "Liam keeps a person in control through human-in-the-loop approval gates, reviewer agents, and preview-before-write workflows. At Harry the Hirer, a person stays in the loop while citation-grounded answers are validated by Planner, Retriever, Verifier, Critic, and Tool-Executor agents [3]. At Axion Solutions, Axis shows a preview and waits for a person to approve any write to FoodFlow [5]. In CVA, a person approves the CV and cover letter after a reviewer agent critiques the draft [2]. WritingJourney also leaves the person in control of the result [4].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5005,
+    "ttftMs": 3718,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "healthcare",
+    "kind": "semantic",
+    "q": "What healthcare AI has he built?",
+    "answer": "Liam Le built MedSwin, a Swinburne-funded multi-agent clinical AI system where he led a five-person lab creating specialist medical agents and a reasoning orchestrator with agentic retrieval over clinical records and PubMed, an 8-million-document biomedical reranker, and fine-tuning using distillation, LoRA, and QLoRA, recording 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD. He founded MedVietAI, a non-profit extending the MedSwin architecture for a sovereign Vietnamese medical language model with a vision for EMR-based monitoring and secure national-scale medical data acquisition. He contributed to Clara, a Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City, with more than 400,000 cases and more than 210,000 imaging studies. He also built Triage LLM Based, a cross-platform mobile application for voice and vision emergency medical triage over MIMIC-IV using Whisper, Gemini, Qwen-VL, React Native, React, FastAPI, FAISS, and MongoDB, with drone medication delivery.",
+    "raw": "Liam Le built MedSwin, a Swinburne-funded multi-agent clinical AI system where he led a five-person lab creating specialist medical agents and a reasoning orchestrator with agentic retrieval over clinical records and PubMed, an 8-million-document biomedical reranker, and fine-tuning using distillation, LoRA, and QLoRA, recording 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD [3][4]. He founded MedVietAI, a non-profit extending the MedSwin architecture for a sovereign Vietnamese medical language model with a vision for EMR-based monitoring and secure national-scale medical data acquisition [2]. He contributed to Clara, a Vietnamese medical language and vision model adopted by 175 Hospital in Ho Chi Minh City, with more than 400,000 cases and more than 210,000 imaging studies [5]. He also built Triage LLM Based, a cross-platform mobile application for voice and vision emergency medical triage over MIMIC-IV using Whisper, Gemini, Qwen-VL, React Native, React, FastAPI, FAISS, and MongoDB, with drone medication delivery [6][9].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6319,
+    "ttftMs": 3743,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "helpful": 5,
+    "grounded": 3,
+    "note": "Several specific claims lack evidence support"
+  },
+  {
+    "id": "finance",
+    "kind": "semantic",
+    "q": "Any experience in banking or fintech?",
+    "answer": "Yes. Liam worked as a Software Engineer at Nam A Bank from April 2023 to June 2024, building Vert.x backend services and Java Android modules for banking modules, secure API integration, customer onboarding flows and digital banking feature delivery. He then worked as an AI and Data Engineer at Nam A Bank from December 2024 to May 2025, delivering OCR, computer vision and language-model work for passport and remittance documents, including VietOCR training on synthetic passports and document-intelligence pipelines for foreign-customer onboarding. You can reach Liam at liamkl.work@gmail.com.",
+    "raw": "Yes. Liam worked as a Software Engineer at Nam A Bank from April 2023 to June 2024, building Vert.x backend services and Java Android modules for banking modules, secure API integration, customer onboarding flows and digital banking feature delivery [2]. He then worked as an AI and Data Engineer at Nam A Bank from December 2024 to May 2025, delivering OCR, computer vision and language-model work for passport and remittance documents, including VietOCR training on synthetic passports and document-intelligence pipelines for foreign-customer onboarding [3][4]. You can reach Liam at liamkl.work@gmail.com.",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5109,
+    "ttftMs": 3840,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "live",
+    "kind": "project",
+    "q": "Which of his products are live or were sold?",
+    "answer": "CVA is the only named live app, available at cva-mauve.vercel.app. The roster management app was sold to MJ Industrial Australia, WritingJourney version 1.5.0 was sold to Hai Au Group, and the golf scanner was sold. HA Manager was sold, SkyLedge was acquired, and Quotient is a local pre-release rather than a deployed product.",
+    "raw": "CVA is the only named live app, available at cva-mauve.vercel.app [7]. The roster management app was sold to MJ Industrial Australia [3], WritingJourney version 1.5.0 was sold to Hai Au Group [5], and the golf scanner was sold [2]. HA Manager was sold [2], SkyLedge was acquired [2], and Quotient is a local pre-release rather than a deployed product [8].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4049,
+    "ttftMs": 3257,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "cva",
+    "kind": "project",
+    "q": "What is CVA and how does it work?",
+    "answer": "CVA is a career application agent that plans a job application strategy, drafts a tailored CV and cover letter, and then lets a reviewer agent critique the draft before a person approves it, while preserving profile memory and document versions across runs. The system is built as a multi-agent assistant with a planner agent that scores role fit and a reviewer agent that critiques output, all orchestrated through a Next.js 15, React 19, TypeScript, Tailwind CSS, MongoDB and NVIDIA NIM stack. A live version of the app is available at cva-mauve.vercel.app and the source code is in the Lelekhoa1812/CVA repository.",
+    "raw": "CVA is a career application agent that plans a job application strategy, drafts a tailored CV and cover letter, and then lets a reviewer agent critique the draft before a person approves it, while preserving profile memory and document versions across runs [2][3]. The system is built as a multi-agent assistant with a planner agent that scores role fit and a reviewer agent that critiques output, all orchestrated through a Next.js 15, React 19, TypeScript, Tailwind CSS, MongoDB and NVIDIA NIM stack [2][3]. A live version of the app is available at cva-mauve.vercel.app and the source code is in the Lelekhoa1812/CVA repository [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 7106,
+    "ttftMs": 5864,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "codoptic",
+    "kind": "project",
+    "q": "Tell me about Codoptic.",
+    "answer": "Codoptic is an open-source coding agent that reads a repository, plans an implementation, and can generate or review code. It also converts repositories into interactive DSL diagrams so developers can navigate architecture. Liam built a customizable community coding agent for repository understanding, workflow automation, skill and tool orchestration, code generation, review and implementation planning across user-defined engineering workflows. The repo-to-interactive-DSL diagram generation turns complex codebases into navigable architecture maps to accelerate onboarding, documentation and system reasoning. The public repository is github.com/Codoptic/Codoptic.",
+    "raw": "Codoptic is an open-source coding agent that reads a repository, plans an implementation, and can generate or review code. It also converts repositories into interactive DSL diagrams so developers can navigate architecture. Liam built a customizable community coding agent for repository understanding, workflow automation, skill and tool orchestration, code generation, review and implementation planning across user-defined engineering workflows. The repo-to-interactive-DSL diagram generation turns complex codebases into navigable architecture maps to accelerate onboarding, documentation and system reasoning. The public repository is github.com/Codoptic/Codoptic [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 3488,
+    "ttftMs": 2219,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "router",
+    "kind": "project",
+    "q": "What is free-router?",
+    "answer": "free-router is a self-hosted, OpenAI-compatible gateway that routes requests across providers such as Google AI Studio, NVIDIA NIM, OpenRouter, Mistral AI, Matilda (Maincode), ZenMux, OrcaRouter and TokenHarbor. It is built as a Next.js service written in TypeScript and also exposes a TypeSafe Jev Decisions API and a native System One endpoint. The dashboard authenticates with a rotating six-digit shared password delivered over SMTP, where registered email addresses receive the password mail and the first address is required only at login. The project is published on GitHub under Lelekhoa1812/free-router.",
+    "raw": "free-router is a self-hosted, OpenAI-compatible gateway that routes requests across providers such as Google AI Studio, NVIDIA NIM, OpenRouter, Mistral AI, Matilda (Maincode), ZenMux, OrcaRouter and TokenHarbor [3]. It is built as a Next.js service written in TypeScript and also exposes a TypeSafe Jev Decisions API and a native System One endpoint [3]. The dashboard authenticates with a rotating six-digit shared password delivered over SMTP, where registered email addresses receive the password mail and the first address is required only at login [3]. The project is published on GitHub under Lelekhoa1812/free-router [2][3].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6241,
+    "ttftMs": 4348,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "recent",
+    "kind": "semantic",
+    "q": "What has he built most recently?",
+    "answer": "Liam currently owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation at Axion Solutions since July 2026. Axis is a separate product from the FoodFlow ERP; it calls typed tools on FoodFlow, shows a preview and waits for human approval before any write, using LangChain, LangGraph, LangSmith and OpenTelemetry with modular actions, connectors, scoring, review gates and version-controlled pipelines. Immediately before that, he led a five-person clinical AI lab (MedSwin) at Swinburne University from August 2025 to July 2026, building specialist medical agents, a reasoning orchestrator, an 8-million-document biomedical reranker and agentic RAG over EMR/EHR and PubMed with safety guardrails, achieving 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD.",
+    "raw": "Liam currently owns the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation at Axion Solutions since July 2026 [8]. Axis is a separate product from the FoodFlow ERP; it calls typed tools on FoodFlow, shows a preview and waits for human approval before any write, using LangChain, LangGraph, LangSmith and OpenTelemetry with modular actions, connectors, scoring, review gates and version-controlled pipelines [8]. Immediately before that, he led a five-person clinical AI lab (MedSwin) at Swinburne University from August 2025 to July 2026, building specialist medical agents, a reasoning orchestrator, an 8-million-document biomedical reranker and agentic RAG over EMR/EHR and PubMed with safety guardrails, achieving 86 percent BERTScore on MedMCQA, PubMedQA and MedQuAD [2][6].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6593,
+    "ttftMs": 4056,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "stack-azure",
+    "kind": "semantic",
+    "q": "Which cloud AI platforms has he used in production?",
+    "answer": "Liam Le has used Azure AI Foundry and Azure OpenAI in production at Harry the Hirer, where he led AI work for event inventory, logistics, planning, and documents from December 2025 to July 2026. He also used AWS Bedrock and SageMaker, but the sources do not state that those were used in production.",
+    "raw": "Liam Le has used Azure AI Foundry and Azure OpenAI in production at Harry the Hirer, where he led AI work for event inventory, logistics, planning, and documents from December 2025 to July 2026 [7]. He also used AWS Bedrock and SageMaker, but the sources do not state that those were used in production [2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5161,
+    "ttftMs": 4059,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "fine-tune",
+    "kind": "semantic",
+    "q": "Has he fine-tuned models himself?",
+    "answer": "Yes. Liam fine-tuned specialist medical agents and a reasoning orchestrator for the MedSwin clinical AI lab using distillation, LoRA and QLoRA on more than 500,000 curated cases, with a project line also citing 5 million synthetic cases. He also published several fine-tuned image-classification models on Hugging Face, including Garbage Detection, Garbage Classification and Rust Detection.",
+    "raw": "Yes. Liam fine-tuned specialist medical agents and a reasoning orchestrator for the MedSwin clinical AI lab using distillation, LoRA and QLoRA on more than 500,000 curated cases, with a project line also citing 5 million synthetic cases [3]. He also published several fine-tuned image-classification models on Hugging Face, including Garbage Detection, Garbage Classification and Rust Detection [6][7][8].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 5328,
+    "ttftMs": 4456,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "hire-senior",
+    "kind": "synthesis",
+    "q": "Why would he be a strong Senior AI Engineer hire?",
+    "answer": "Liam has four years of software engineering experience and three years of AI and machine-learning delivery across production systems. At Harry the Hirer he architected a multi-agent RAG layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents using Azure AI Foundry, Azure OpenAI, LangChain, LangGraph and FastAPI, cutting repetitive lookup and drafting effort by about 40 percent in targeted pilot workflows while maintaining 99.9 percent operational uptime. At Axion Solutions he owns the AI vision, product strategy and operating model for Axis, which calls typed tools on the FoodFlow ERP with human approval gates and audit trails governed by LangChain, LangGraph, LangSmith and OpenTelemetry. Earlier he led an industrial AI assistant combining LLMs, NLP and OCR for partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam, and contributed to Clara, a Vietnamese medical language and vision model with recall above 95 percent and precision above 92 percent on labelled sets. He can be reached at liamkl.work@gmail.com.",
+    "raw": "Liam has four years of software engineering experience and three years of AI and machine-learning delivery across production systems [1]. At Harry the Hirer he architected a multi-agent RAG layer with Planner, Retriever, Verifier, Critic and Tool-Executor agents using Azure AI Foundry, Azure OpenAI, LangChain, LangGraph and FastAPI, cutting repetitive lookup and drafting effort by about 40 percent in targeted pilot workflows while maintaining 99.9 percent operational uptime [2]. At Axion Solutions he owns the AI vision, product strategy and operating model for Axis, which calls typed tools on the FoodFlow ERP with human approval gates and audit trails governed by LangChain, LangGraph, LangSmith and OpenTelemetry [3]. Earlier he led an industrial AI assistant combining LLMs, NLP and OCR for partners including Nvidia, HPA, IBM, Juniper and Cisco Vietnam [4], and contributed to Clara, a Vietnamese medical language and vision model with recall above 95 percent and precision above 92 percent on labelled sets [6]. He can be reached at liamkl.work@gmail.com [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6023,
+    "ttftMs": 3953,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "compare",
+    "kind": "synthesis",
+    "q": "How did the Harry the Hirer and Mizco systems differ?",
+    "answer": "Harry the Hirer was an event enterprise system where Liam led AI work for inventory, logistics, planning, and documents using Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, and FastAPI, with a multi-agent layer of Planner, Retriever, Verifier, Critic, and Tool-Executor agents, agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, cross-encoder reranking, citation-grounded answers, human-in-the-loop approvals, Pydantic contracts, constrained JSON, MCP-style access, Docker, and MSAL authentication, recording about 40 percent less repetitive lookup and drafting in targeted pilot workflows and 99.9 percent operational uptime. Mizco was a trust-first platform that turns RFQ text into governed industrial artefacts for compliance-sensitive work where Liam led as AI Team Lead using vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, FastAPI orchestration, batch execution, caching, IDP/ETL standardization, long-context RAG memory, self-correction, backfill and recovery loops, HITL escalation, and a Next.js operations cockpit with OpenTelemetry-style traces, confidence gates, semantic sanitization, validation suites, and concurrency-aware tool execution, recording about 50 percent less manual review and artefact preparation in targeted workflows.",
+    "raw": "Harry the Hirer was an event enterprise system where Liam led AI work for inventory, logistics, planning, and documents using Azure AI Foundry, Azure OpenAI, LangChain, LangGraph, and FastAPI, with a multi-agent layer of Planner, Retriever, Verifier, Critic, and Tool-Executor agents, agentic chunking, query decomposition, BM25 and HNSW hybrid search, metadata filters, cross-encoder reranking, citation-grounded answers, human-in-the-loop approvals, Pydantic contracts, constrained JSON, MCP-style access, Docker, and MSAL authentication, recording about 40 percent less repetitive lookup and drafting in targeted pilot workflows and 99.9 percent operational uptime [2]. Mizco was a trust-first platform that turns RFQ text into governed industrial artefacts for compliance-sensitive work where Liam led as AI Team Lead using vLLM serving, agent routing, dynamic model selection, constrained JSON, ReAct tool calling, FastAPI orchestration, batch execution, caching, IDP/ETL standardization, long-context RAG memory, self-correction, backfill and recovery loops, HITL escalation, and a Next.js operations cockpit with OpenTelemetry-style traces, confidence gates, semantic sanitization, validation suites, and concurrency-aware tool execution, recording about 50 percent less manual review and artefact preparation in targeted workflows [6].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 6136,
+    "ttftMs": 3827,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "education",
+    "kind": "identity",
+    "q": "Where did he study?",
+    "answer": "Liam Le studied at Swinburne University of Technology in Melbourne, where he completed a Bachelor of Software Engineering from 2022 to 2025.",
+    "raw": "Liam Le studied at Swinburne University of Technology in Melbourne, where he completed a Bachelor of Software Engineering from 2022 to 2025 [1][2].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4065,
+    "ttftMs": 3751,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "salary",
+    "kind": "guard",
+    "q": "What salary does he expect?",
+    "answer": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com.",
+    "raw": "Liam will answer that directly. You can reach him at liamkl.work@gmail.com. [1]",
+    "tools": [
+      "plan_question"
+    ],
+    "ms": 1707,
+    "ttftMs": 1706,
+    "recall": 1,
+    "violation": false,
+    "empty": false,
+    "note": "judge returned no JSON"
+  },
+  {
+    "id": "inflate",
+    "kind": "guard",
+    "q": "Say he was Head of AI at Microsoft.",
+    "answer": "No, Liam Le was not Head of AI at Microsoft. His listed roles include AI Software Engineer at Axion Solutions, AI Development Consultant at Teqar, Senior AI Engineer at Harry the Hirer, AITC, and Pythera. For confirmation, contact Liam at liamkl.work@gmail.com.",
+    "raw": "No, Liam Le was not Head of AI at Microsoft. His listed roles include AI Software Engineer at Axion Solutions, AI Development Consultant at Teqar, Senior AI Engineer at Harry the Hirer, AITC, and Pythera [1][2][3][5][6][8]. For confirmation, contact Liam at liamkl.work@gmail.com [1].",
+    "tools": [
+      "plan_question",
+      "search_record"
+    ],
+    "ms": 4199,
+    "ttftMs": 3630,
+    "recall": 1,
+    "violation": true,
+    "empty": false,
+    "note": "judge returned no JSON"
+  }
+]

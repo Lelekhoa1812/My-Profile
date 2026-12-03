@@ -1,4 +1,7 @@
 import { cases, projects, roles } from "../../content/site";
+import { citedRefs, citedSegments, groundAnswer, stripCitations, type Segment } from "./citations";
+
+export type { Segment };
 
 export type Source = {
   sectionId: string;
@@ -52,7 +55,47 @@ function describe(sectionId: string, heading: string, sourceType: string): Sourc
   return { sectionId, label, meta, href, terms: sourceTerms(label, heading, role?.title) };
 }
 
+type Row = { ref: number; sectionId: string; heading: string; sourceType: string };
+
+const FACTS_SOURCE: Source = { sectionId: "facts", label: "Profile", meta: "Contact and identity", href: "#contact", terms: [] };
+
+function recordOutput(parts: readonly ToolLikePart[]): { rows: Row[]; numbers?: string[] } | undefined {
+  for (const part of parts) {
+    if (part.type !== "tool-search_record" || part.state !== "output-available") continue;
+    const output = part.output as { sections?: Row[]; numbers?: string[] } | undefined;
+    if (output && Array.isArray(output.sections)) return { rows: output.sections, numbers: output.numbers };
+  }
+  return undefined;
+}
+
+export type CitedAnswer = { answer: string; segments: Segment[]; sources: Source[] };
+
+/** Ground the streamed text, then map its [n] markers to display sources (max `limit`). */
+export function citedAnswer(parts: readonly ToolLikePart[], raw: string, limit = 4): CitedAnswer {
+  const record = recordOutput(parts);
+  const grounded = record?.numbers ? groundAnswer(raw, record.numbers.join(" ")) || raw : raw;
+  const rows = record?.rows ?? [];
+  const sources: Source[] = [];
+  const order = new Map<number, number>();
+  for (const ref of citedRefs(grounded)) {
+    if (sources.length >= limit) break;
+    const row = rows.find((item) => item.ref === ref);
+    if (!row && ref !== 1) continue;
+    const source = !row || row.sectionId === "facts" ? FACTS_SOURCE : describe(row.sectionId, row.heading, row.sourceType);
+    const existing = sources.findIndex((item) => item.sectionId === source.sectionId);
+    if (existing >= 0) {
+      order.set(ref, existing);
+      continue;
+    }
+    order.set(ref, sources.length);
+    sources.push(source);
+  }
+  return { answer: stripCitations(grounded), segments: citedSegments(grounded, order), sources };
+}
+
 export function sourcesFromParts(parts: readonly ToolLikePart[], limit = 3): Source[] {
+  const record = recordOutput(parts);
+  if (record) return record.rows.filter((row) => row.sectionId !== "facts").slice(0, limit).map((row) => describe(row.sectionId, row.heading, row.sourceType));
   const read: Source[] = [];
   const searched: Source[] = [];
   for (const part of parts) {
@@ -70,46 +113,4 @@ export function sourcesFromParts(parts: readonly ToolLikePart[], limit = 3): Sou
   }
   const seen = new Set<string>();
   return [...read, ...searched].filter((source) => !seen.has(source.sectionId) && seen.add(source.sectionId)).slice(0, limit);
-}
-
-export type Segment = { text: string; ref?: number };
-
-function findTerm(haystack: string, term: string): number {
-  const lower = haystack.toLowerCase();
-  const needle = term.toLowerCase();
-  let from = 0;
-  while (from < lower.length) {
-    const start = lower.indexOf(needle, from);
-    if (start < 0) return -1;
-    const before = start === 0 || !/[a-z0-9]/i.test(lower[start - 1]);
-    const after = start + needle.length >= lower.length || !/[a-z0-9]/i.test(lower[start + needle.length]);
-    if (before && after) return start;
-    from = start + 1;
-  }
-  return -1;
-}
-
-export function anchorSegments(answer: string, sources: readonly Source[]): Segment[] {
-  const marks: { start: number; end: number; ref: number }[] = [];
-  sources.forEach((source, ref) => {
-    for (const term of source.terms) {
-      if (!term) continue;
-      const start = findTerm(answer, term);
-      if (start < 0) continue;
-      const end = start + term.length;
-      if (marks.some((mark) => start < mark.end && mark.start < end)) continue;
-      marks.push({ start, end, ref });
-      break;
-    }
-  });
-  marks.sort((left, right) => left.start - right.start);
-  const segments: Segment[] = [];
-  let cursor = 0;
-  for (const mark of marks) {
-    if (mark.start > cursor) segments.push({ text: answer.slice(cursor, mark.start) });
-    segments.push({ text: answer.slice(mark.start, mark.end), ref: mark.ref });
-    cursor = mark.end;
-  }
-  if (cursor < answer.length) segments.push({ text: answer.slice(cursor) });
-  return segments;
 }

@@ -3,15 +3,15 @@
 import { Chat, useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { shownAnswer } from "@/lib/chat/answer";
-import { keepToolSentences } from "@/lib/chat/evidence";
-import { sourcesFromParts, type Source } from "@/lib/chat/sources";
+import type { Segment } from "@/lib/chat/citations";
+import { citedAnswer, sourcesFromParts, type Source } from "@/lib/chat/sources";
 import { withMemory } from "@/lib/session/memory";
 
-export type Turn = { id: string; question: string; answer: string; sources: Source[]; steps: string[]; done: boolean; reading: boolean };
+export type Turn = { id: string; question: string; answer: string; segments: Segment[]; sources: Source[]; steps: string[]; done: boolean; reading: boolean };
 
 const STEP_LINES: Record<string, string> = {
-  plan_question: "Planning through this question...",
+  plan_question: "Planning the search...",
+  search_record: "Searching the record by keyword and meaning...",
   lookup_fact: "Looking up a recorded fact...",
   list_sections: "Listing the sections...",
   search_sections: "Searching the record...",
@@ -102,15 +102,16 @@ export function toTurns(messages: readonly UIMessage[], streaming: boolean): Tur
     const question = message.parts.map((part) => (part.type === "text" ? part.text : "")).join("");
     const reply = messages[index + 1]?.role === "assistant" ? messages[index + 1] : undefined;
     const raw = reply ? reply.parts.map((part) => (part.type === "text" ? part.text : "")).join("") : "";
-    const draft = reply && raw.trim() ? keepToolSentences(reply.parts, raw) : "";
+    const cited = reply ? citedAnswer(reply.parts, raw) : { answer: "", segments: [], sources: [] };
     const last = index >= messages.length - 2;
     const done = !(last && streaming);
-    const answer = shownAnswer(draft, done, Boolean(reply));
+    const answer = cited.answer || (done && reply ? "The assistant could not answer just now. Ask again in a moment." : "");
     turns.push({
       id: message.id,
       question,
       answer,
-      sources: reply ? sourcesFromParts(reply.parts) : [],
+      segments: cited.answer ? cited.segments : [{ text: answer }],
+      sources: done ? cited.sources : [],
       steps: reply ? stepsOf(reply.parts) : [],
       done,
       reading: !done && answer.length === 0,

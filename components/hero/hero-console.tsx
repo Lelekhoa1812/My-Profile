@@ -3,7 +3,7 @@
 import { ArrowDownRight, CornerDownLeft, MessagesSquare, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { toTurns, useRecordChat, type Turn } from "@/components/chat/record-chat";
-import { anchorSegments } from "@/lib/chat/sources";
+import type { Segment } from "@/lib/chat/citations";
 
 type Props = {
   positioning: string;
@@ -142,7 +142,7 @@ type Line = { x1: number; y1: number; x2: number; y2: number; n: number };
 function Answer({ turn, error, email, onClear, onContinue }: { turn: Turn; error?: Error; email: string; onClear: () => void; onContinue: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState<Line[]>([]);
-  const segments = anchorSegments(turn.answer, turn.done ? turn.sources : []);
+  const segments: Segment[] = turn.done ? turn.segments : turn.segments.map((segment) => ({ text: segment.text }));
 
   useLayoutEffect(() => {
     const element = root.current;

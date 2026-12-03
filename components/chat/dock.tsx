@@ -194,7 +194,16 @@ export function ChatDock({ questions }: { questions: string[] }) {
                     <span aria-hidden className="blink ml-1 inline-block h-[0.9em] w-[0.4em] translate-y-[0.1em] bg-white" />
                   </p>
                 ) : null}
-                {turn.answer ? <p className="pretty mt-2.5 text-[0.9875rem] font-light leading-relaxed text-ink">{turn.answer}</p> : null}
+                {turn.answer ? (
+                  <p className="pretty mt-2.5 text-[0.9875rem] font-light leading-relaxed text-ink">
+                    {turn.segments.map((segment, index) => (
+                      <span key={index}>
+                        {segment.text}
+                        {turn.done && segment.ref !== undefined ? <sup className="ml-0.5 font-mono text-[9px] text-white/55">{segment.ref + 1}</sup> : null}
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
                 {turn.done && turn.sources.length > 0 ? (
                   <ul className="mt-3 flex flex-wrap gap-2" aria-label="Sources">
                     {turn.sources.map((source, n) => (
