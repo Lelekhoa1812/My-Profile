@@ -32,7 +32,7 @@ describe("citedAnswer", () => {
   it("labels the Axion role with its recorded title", () => {
     const cited = citedAnswer([record], "He works at Axion Solutions [3].");
     expect(cited.sources[0]).toMatchObject({ label: "Axion Solutions", href: "#role-axion" });
-    expect(cited.sources[0]?.meta).toBe("Senior AI Software Engineer · Jul 2026 – now");
+    expect(cited.sources[0]?.meta).toBe("AI Software Engineer · Jul 2026 – now");
   });
 
   it("ignores a citation number that no source carries", () => {

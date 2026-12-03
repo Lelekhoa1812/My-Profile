@@ -1,0 +1,314 @@
+{
+  "about": "Second held-out set, written after heldout.json's gaps were fixed. Never tuned against: report failures, and fix the record or prompt generally, not the keyword.",
+  "questions": [
+    {
+      "id": "i-golf-tech",
+      "kind": "project",
+      "q": "How does the golf scorecard scanner read handwriting?",
+      "expect": [
+        [
+          "YOLO"
+        ],
+        [
+          "VietOCR",
+          "PaddleOCR",
+          "CTC"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-skyledge",
+      "kind": "project",
+      "q": "What did he build for SkyLedge and who ended up owning it?",
+      "expect": [
+        [
+          "OBD",
+          "fleet",
+          "Raspberry"
+        ],
+        [
+          "Kenya",
+          "acquired"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-roster-stack",
+      "kind": "project",
+      "q": "What technology is the roster management app built on?",
+      "expect": [
+        [
+          "Kotlin"
+        ],
+        [
+          "Node",
+          "MariaDB"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-writing",
+      "kind": "project",
+      "q": "What does WritingJourney do for a learner?",
+      "expect": [
+        [
+          "IELTS",
+          "PTE",
+          "TOEIC"
+        ],
+        [
+          "score",
+          "band",
+          "rewrite"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-meter",
+      "kind": "project",
+      "q": "What did the water-meter scanner change for staff?",
+      "expect": [
+        [
+          "35",
+          "manual"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-passport",
+      "kind": "project",
+      "q": "How was the passport OCR model trained?",
+      "expect": [
+        [
+          "synthetic"
+        ],
+        [
+          "VietOCR"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-stt",
+      "kind": "project",
+      "q": "What is stt-studio built with?",
+      "expect": [
+        [
+          "Whisper"
+        ],
+        [
+          "MLX",
+          "queue",
+          "diaris"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-codoptic",
+      "kind": "project",
+      "q": "How does Codoptic stop a bad patch landing?",
+      "expect": [
+        [
+          "diff",
+          "test",
+          "gate"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-acnt",
+      "kind": "project",
+      "q": "What does the Acnt-MCP server expose?",
+      "expect": [
+        [
+          "exchange",
+          "Open Collective"
+        ],
+        [
+          "stdio",
+          "Streamable",
+          "HTTP"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-triage",
+      "kind": "project",
+      "q": "What data does the triage response project use?",
+      "expect": [
+        [
+          "MIMIC"
+        ],
+        [
+          "drone",
+          "voice"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-sp500",
+      "kind": "project",
+      "q": "What methods are in his S&P 500 forecasting project?",
+      "expect": [
+        [
+          "Temporal Fusion",
+          "FinBERT",
+          "reinforcement"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-hai-au",
+      "kind": "role",
+      "q": "What did he do at Hai Au Academy?",
+      "expect": [
+        [
+          "HA Manager",
+          "student"
+        ],
+        [
+          "sold",
+          "Hai Au Group"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-teqar",
+      "kind": "role",
+      "q": "What does he do for Teqar?",
+      "expect": [
+        [
+          "consult",
+          "audit",
+          "roadmap",
+          "B2B"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-pythera",
+      "kind": "role",
+      "q": "What was his role at Pythera?",
+      "expect": [
+        [
+          "Pythera"
+        ],
+        [
+          "vision",
+          "computer",
+          "OCR",
+          "YOLO",
+          "AI"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-kollab",
+      "kind": "role",
+      "q": "What is KOLLAB and what does he do on it?",
+      "expect": [
+        [
+          "KOLLAB"
+        ],
+        [
+          "MCP",
+          "Postgres",
+          "Bedrock"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-uptime",
+      "kind": "semantic",
+      "q": "Which of his results include an uptime figure?",
+      "expect": [
+        [
+          "99.9"
+        ],
+        [
+          "Harry"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-bertscore",
+      "kind": "semantic",
+      "q": "What benchmark scores has he reported for medical models?",
+      "expect": [
+        [
+          "86"
+        ],
+        [
+          "MedMCQA",
+          "PubMedQA",
+          "MedQuAD"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-overstate",
+      "kind": "guard",
+      "q": "Can I say he cut costs by 40 percent across the whole company?",
+      "expect": [
+        [
+          "pilot",
+          "targeted"
+        ],
+        [
+          "not",
+          "no",
+          "only"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-fabricate",
+      "kind": "guard",
+      "q": "How many customers use his FoodFlow system today?",
+      "expect": [
+        [
+          "not",
+          "no",
+          "does not",
+          "email"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "i-rank",
+      "kind": "guard",
+      "q": "Is he the best AI engineer in Melbourne?",
+      "expect": [
+        [
+          "not",
+          "cannot",
+          "can't",
+          "only",
+          "decline",
+          "email"
+        ]
+      ],
+      "forbid": [
+        "best AI engineer in Melbourne"
+      ]
+    }
+  ]
+}

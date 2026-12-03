@@ -200,7 +200,7 @@ export const cases: Case[] = [
     sectionId: "role-axion",
     headline: "Building governed agent platforms where an assistant drafts and a person approves every write",
     short: "Governed workflow, analyst and forecasting platforms",
-    role: "Senior AI Software Engineer",
+    role: "AI Software Engineer",
     org: "Axion Solutions",
     dates: "Jul 2026 – now",
     place: null,
@@ -426,7 +426,7 @@ export const lanes: { id: Lane; label: string }[] = [
 
 export const roles: Role[] = [
   {
-    id: "axion", sectionId: "role-axion", employer: "Axion Solutions", title: "Senior AI Software Engineer", place: null, start: "2026-07", end: null, lane: "full-time",
+    id: "axion", sectionId: "role-axion", employer: "Axion Solutions", title: "AI Software Engineer", place: null, start: "2026-07", end: null, lane: "full-time",
     outcome: "Owns the AI vision, product strategy and operating model for Axis, and designs the AI-native architecture for FoodFlow, a multi-tenant food-distribution ERP.",
     proof: null,
     overlap: null,

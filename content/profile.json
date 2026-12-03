@@ -575,7 +575,7 @@
       "aliases": [
         "survey"
       ],
-      "text": "Survee. A host-run interview tool, previously called KQA. A person uploads an HTML questionnaire and sends a private link. Answers stay in MongoDB. It does not score people. Repository: Lelekhoa1812/survee. The record does not include a user count."
+      "text": "Survee. A host-run interview tool, previously called KQA. A person uploads an HTML questionnaire and sends a private link. Answers stay in MongoDB. It does not score people. An agent can author a survey through an MCP endpoint, the survey runs in a sandboxed frame, and a seeded evaluation checks the agent's tool traces for safety. Repository: Lelekhoa1812/survee. The record does not include a user count."
     },
     {
       "sectionId": "project-quotient",
