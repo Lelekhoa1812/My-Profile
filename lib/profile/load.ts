@@ -10,19 +10,36 @@ export type ProfileRecord = {
   source: "database" | "file";
 };
 
+// The stored record is seeded from content/profile.json at deploy time, so one instance can
+// keep what it read for a while: warm requests then skip the database entirely.
+const CACHE_MS = 10 * 60 * 1000;
+const cache = globalThis as unknown as { profileRecord?: { at: number; record: ProfileRecord } };
+
+export function resetProfileCache(): void {
+  cache.profileRecord = undefined;
+}
+
 export async function loadProfile(): Promise<ProfileRecord> {
   if (!process.env.MONGODB_URI || mongoIsQuiet()) return fileRecord();
+  const held = cache.profileRecord;
+  if (held && Date.now() - held.at < CACHE_MS) return held.record;
   try {
     const db = getDb();
-    let facts = await db.collection<ProfileFact>("profile_facts").find({ visibility: "public" }).toArray();
-    let sections = await db.collection<ProfileSection>("chunks").find({ visibility: "public" }).toArray();
-    const stored = await db.collection<{ hash?: string }>("profile_meta").findOne({ key: "content" });
+    const readAll = () => Promise.all([
+      db.collection<ProfileFact>("profile_facts").find({ visibility: "public" }).toArray(),
+      db.collection<ProfileSection>("chunks").find({ visibility: "public" }).toArray(),
+      db.collection<{ hash?: string }>("profile_meta").findOne({ key: "content" }),
+    ] as const);
+    let [facts, sections, stored] = await readAll();
     if (needsRefresh(facts.length, sections.length, stored?.hash ?? null, profileHash())) {
       await seedProfile(db);
-      facts = await db.collection<ProfileFact>("profile_facts").find({ visibility: "public" }).toArray();
-      sections = await db.collection<ProfileSection>("chunks").find({ visibility: "public" }).toArray();
+      [facts, sections, stored] = await readAll();
     }
-    if (facts.length > 0 && sections.length > 0) return { facts, sections: withArchive(sections), source: "database" };
+    if (facts.length > 0 && sections.length > 0) {
+      const record: ProfileRecord = { facts, sections: withArchive(sections), source: "database" };
+      cache.profileRecord = { at: Date.now(), record };
+      return record;
+    }
   } catch (error) {
     const name = error instanceof Error ? error.name : "Error";
     console.error(`Profile database unavailable: ${name}`);

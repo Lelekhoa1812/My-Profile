@@ -40,3 +40,11 @@ export function getDb(): Db {
   const client = getMongoClient();
   return name ? client.db(name) : client.db();
 }
+
+/** Start the connection handshake at module load so the first request does not pay for it. */
+export function warmMongo(): void {
+  if (!process.env.MONGODB_URI || mongoIsQuiet()) return;
+  getMongoClient().connect().catch(() => {
+    // The loaders report and back off on their own; a failed warm-up changes nothing.
+  });
+}

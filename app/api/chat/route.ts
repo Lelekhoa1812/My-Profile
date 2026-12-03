@@ -4,6 +4,7 @@ import { runPipeline } from "../../../lib/agent/pipeline";
 import type { HistoryTurn } from "../../../lib/agent/plan";
 import { streamHeaders } from "../../../lib/chat/headers";
 import { visitorCookie } from "../../../lib/session/cookie";
+import { warmMongo } from "../../../lib/db/client";
 import { emptyNimSlots, loadNimKeys } from "../../../lib/nim/keys";
 import { getNimPool } from "../../../lib/nim/provider";
 import { loadProfile } from "../../../lib/profile/load";
@@ -13,6 +14,11 @@ import { appendTurns } from "../../../lib/session/turns";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
+
+warmMongo();
+
+/** A stored session only matters when the browser sent no earlier turns, and it must never hold up the answer. */
+const STORED_TURNS_MS = 1200;
 
 export async function GET(request: Request): Promise<Response> {
   const visitor = readVisitor(request);
@@ -44,7 +50,11 @@ export async function POST(request: Request): Promise<Response> {
   const threadId = cleanId(payload.threadId) ?? visitor.id;
   const question = lastUserText(messages).trim().slice(0, 1200);
   if (!question) return Response.json({ error: "Ask a question to start." }, { status: 400 });
-  const [record, stored] = await Promise.all([loadProfile(), loadStoredTurns(threadId, visitor.id)]);
+  const needsStored = messages.length <= 1;
+  const [record, stored] = await Promise.all([
+    loadProfile(),
+    needsStored ? withDeadline(loadStoredTurns(threadId, visitor.id), STORED_TURNS_MS, []) : Promise.resolve([]),
+  ]);
   const history = historyOf(messages, stored);
   const pool = getNimPool();
   const secure = new URL(request.url).protocol === "https:";
@@ -170,4 +180,11 @@ async function saveTurn(threadId: string, visitorId: string, userText: string, a
     markMongoDown();
     throw error;
   }
+}
+
+function withDeadline<T>(work: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    work.then((value) => resolve(value), () => resolve(fallback)).finally(() => clearTimeout(timer));
+  });
 }
