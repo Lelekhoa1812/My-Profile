@@ -21,15 +21,27 @@ const VERTEX = /* glsl */ `
 
 const FRAGMENT = /* glsl */ `
   uniform float uOpacity;
+  uniform vec3 uColor;
   varying float vGlow;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float core = smoothstep(0.5, 0.0, d);
     float alpha = pow(core, 1.6) * (uOpacity + vGlow * 0.6);
     if (alpha < 0.01) discard;
-    gl_FragColor = vec4(vec3(0.95, 0.96, 0.95), alpha);
+    gl_FragColor = vec4(uColor, alpha);
   }
 `;
+
+// Light mode needs dark ink on normal blending: white points added onto a pale page vanish.
+const INK = { dark: 0xf2f4f2, light: 0x1b1d1a } as const;
+const STRENGTH = {
+  dark: { edge: [0.13, 0.07], core: 0.32, ring: 0.2, beam: 0.6, node: [0.95, 0.5], dust: 0.45 },
+  light: { edge: [0.3, 0.17], core: 0.6, ring: 0.4, beam: 0.85, node: [1, 0.7], dust: 0.6 },
+} as const;
+
+function isLight(): boolean {
+  return document.documentElement.dataset.theme === "light";
+}
 
 function hash(value: string): number {
   let h = 2166136261;
@@ -107,7 +119,7 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
     const nodeMaterial = new THREE.ShaderMaterial({
       vertexShader: VERTEX,
       fragmentShader: FRAGMENT,
-      uniforms: { uPixelRatio: { value: ratio }, uOpacity: { value: 0.95 } },
+      uniforms: { uPixelRatio: { value: ratio }, uOpacity: { value: 0.95 }, uColor: { value: new THREE.Color(INK.dark) } },
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -135,10 +147,8 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
     const edgeMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.13, depthWrite: false });
     sphere.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
 
-    const core = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.85, 1)),
-      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, depthWrite: false }),
-    );
+    const coreMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, depthWrite: false });
+    const core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.85, 1)), coreMaterial);
     sphere.add(core);
 
     const ringMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, depthWrite: false });
@@ -171,7 +181,6 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
     dustGeometry.setAttribute("aSize", new THREE.BufferAttribute(dustSizes, 1));
     dustGeometry.setAttribute("aGlow", new THREE.BufferAttribute(new Float32Array(dustCount), 1));
     const dustMaterial = nodeMaterial.clone();
-    dustMaterial.uniforms.uOpacity.value = 0.45;
     const dustPoints = new THREE.Points(dustGeometry, dustMaterial);
     scene.add(dustPoints);
 
@@ -185,6 +194,34 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
     const target = new Float32Array(total);
     let busy = false;
     let beamTarget = 0;
+    let wide = true;
+    let light = false;
+
+    // Re-colours every material for the current theme and layout.
+    const paint = () => {
+      light = isLight();
+      const mode = STRENGTH[light ? "light" : "dark"];
+      const ink = new THREE.Color(INK[light ? "light" : "dark"]);
+      const blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      for (const material of [nodeMaterial, dustMaterial]) {
+        (material.uniforms.uColor.value as THREE.Color).copy(ink);
+        material.blending = blending;
+        material.needsUpdate = true;
+      }
+      nodeMaterial.uniforms.uOpacity.value = wide ? mode.node[0] : mode.node[1];
+      dustMaterial.uniforms.uOpacity.value = mode.dust;
+      edgeMaterial.color.copy(ink);
+      coreMaterial.color.copy(ink);
+      ringMaterial.color.copy(ink);
+      beamMaterial.color.copy(ink);
+      edgeMaterial.opacity = wide ? mode.edge[0] : mode.edge[1];
+      coreMaterial.opacity = mode.core;
+      ringMaterial.opacity = mode.ring;
+      if (beamTarget > 0) beamTarget = mode.beam;
+      if (reduced) render(0);
+    };
+    const themeObserver = new MutationObserver(paint);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const onFocus = (event: Event) => {
       const detail = (event as CustomEvent<FocusDetail>).detail;
@@ -198,7 +235,7 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
         beam.setXYZ(n * 2 + 1, positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]);
       });
       beam.needsUpdate = true;
-      beamTarget = hits.length > 0 ? 0.6 : 0;
+      beamTarget = hits.length > 0 ? STRENGTH[light ? "light" : "dark"].beam : 0;
       if (reduced) render(0);
     };
     window.addEventListener(FOCUS_EVENT, onFocus);
@@ -216,13 +253,11 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
       renderer.domElement.style.width = `${width}px`;
       renderer.domElement.style.height = `${height}px`;
       camera.aspect = width / height;
-      const wide = camera.aspect > 1.15;
+      wide = camera.aspect > 1.15;
       rig.position.set(wide ? 2.35 : 1.5, wide ? 0.15 : 2.6, 0);
       rig.scale.setScalar(wide ? 1 : 0.72);
-      nodeMaterial.uniforms.uOpacity.value = wide ? 0.95 : 0.5;
-      edgeMaterial.opacity = wide ? 0.13 : 0.07;
       camera.updateProjectionMatrix();
-      if (reduced) render(0);
+      paint();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(element);
@@ -268,6 +303,7 @@ export default function RecordScene({ sectionIds, archiveCount }: Props) {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      themeObserver.disconnect();
       visibility.disconnect();
       window.removeEventListener(FOCUS_EVENT, onFocus);
       window.removeEventListener("pointermove", onPointer);
