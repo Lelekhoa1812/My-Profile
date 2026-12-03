@@ -167,7 +167,7 @@ test("judge agreement with the owner's labels", async () => {
 
   const labelled = items.filter((item) => typeof labels[item.id]?.accurate === "boolean" && typeof labels[item.id]?.useful === "boolean");
   if (labelled.length < items.length) throw new Error(`${items.length - labelled.length} items still need a label.`);
-  const splits = INCLUDE_TEST ? (["dev", "test"] as const) : (["dev"] as const);
+  const splits: readonly Item["split"][] = INCLUDE_TEST ? ["dev", "test"] : ["dev"];
   const scope = labelled.filter((item) => splits.includes(item.split));
 
   const report: string[] = [`# Judge agreement with owner labels`, ``, `Judge model ${MODEL}. Splits: ${splits.join(", ")}. Pass is the positive class.`, ``];
