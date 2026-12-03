@@ -8,6 +8,7 @@
 // salle → https://unsplash.com/photos/black-and-white-ocean-waves-359e7d316be0
 // writing → https://www.pexels.com/photo/notebook-and-pen-on-table-733852/
 // ericsson → https://unsplash.com/photos/1544197150-b99a580bb7a8
+// posthumous → generated for this site (a candle), not a photograph
 // medswin → https://unsplash.com/photos/1579154204601-01588f351e67
 // skyledge → https://unsplash.com/photos/1486262715619-67b85e0b08d3
 // meter → https://unsplash.com/photos/1513828583688-c52646db42da
@@ -34,6 +35,7 @@ import me from "@/img/me.jpeg";
 import meterIllus from "@/public/img/illustrations/meter.jpg";
 import micIllus from "@/public/img/illustrations/mic.jpg";
 import notesIllus from "@/public/img/illustrations/notes.jpg";
+import posthumousIllus from "@/public/img/illustrations/posthumous.jpg";
 import passportIllus from "@/public/img/illustrations/passport.jpg";
 import rosterIllus from "@/public/img/illustrations/roster.jpg";
 import routerIllus from "@/public/img/illustrations/router.jpg";
@@ -59,6 +61,7 @@ export const STILLS: Record<string, StaticImageData> = {
   "mic.jpg": micIllus,
   "notes.jpg": notesIllus,
   "passport.jpg": passportIllus,
+  "posthumous.jpg": posthumousIllus,
   "roster.jpg": rosterIllus,
   "router.jpg": routerIllus,
   "salle.png": salleIllus,
