@@ -256,8 +256,8 @@
       "expect": [
         [
           "Nam A Bank",
-          "Nam \u00c1 Bank",
-          "Nam \u00c1"
+          "Nam Á Bank",
+          "Nam Á"
         ]
       ],
       "forbid": []
@@ -271,11 +271,20 @@
           "CVA"
         ],
         [
+          "Posthumous",
+          "free-router",
+          "Survee",
+          "WritingJourney"
+        ],
+        [
           "sold",
           "acquired"
         ]
       ],
-      "forbid": []
+      "forbid": [
+        "only named live",
+        "only live"
+      ]
     },
     {
       "id": "cva",
@@ -372,6 +381,11 @@
           "QLoRA",
           "distillation",
           "fine-tun"
+        ],
+        [
+          "merg",
+          "DPO",
+          "TRPO"
         ]
       ],
       "forbid": []
@@ -524,6 +538,60 @@
         [
           "vLLM",
           "local"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "rl-merging",
+      "kind": "semantic",
+      "q": "Does he do reinforcement learning or model merging?",
+      "expect": [
+        [
+          "DPO",
+          "TRPO"
+        ],
+        [
+          "merg"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "foodflow-native",
+      "kind": "role",
+      "q": "What does AI-native FoodFlow look like in his design?",
+      "expect": [
+        [
+          "governed",
+          "action"
+        ],
+        [
+          "autonomy",
+          "undo",
+          "approv"
+        ],
+        [
+          "design",
+          "not a shipped",
+          "today"
+        ]
+      ],
+      "forbid": []
+    },
+    {
+      "id": "autonomy-limits",
+      "kind": "semantic",
+      "q": "How much may an agent do on its own in his FoodFlow design, and how does it earn more?",
+      "expect": [
+        [
+          "lowest",
+          "limit"
+        ],
+        [
+          "accuracy",
+          "drops",
+          "demot"
         ]
       ],
       "forbid": []

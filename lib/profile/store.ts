@@ -436,6 +436,7 @@ function pinnedSections(pool: readonly { section: ProfileSection; title: string;
     { when: /\bsegment/.test(text) && /\b(do|does|is|use|uses|for|what)\b/.test(text), ids: ["project-hf-models"] },
     { when: /\bclassif/.test(text) && /\b(do|does|is|use|uses|for|what)\b/.test(text) && !/\bsall-?e/.test(text) && !namedEmployer(text), ids: ["project-hf-models"] },
     { when: /\baccounting\b/.test(text), ids: ["project-acnt"] },
+    { when: /\b(fine-?tun\w*|distill\w*|lora|qlora|merg(?:e|es|ed|ing)|dpo|trpo|rlhf|rlaif|grpo|reinforcement|post-?train\w*)\b/.test(text) && !namedEmployer(text), ids: ["skills-adaptation", "role-swinburne-research"] },
     { when: /\b(download|rank)\b/.test(text) && text.includes("medswin"), ids: ["project-medswin"] },
     { when: /\bagents?\b/.test(text) && /\b(lab|clinical|medswin)\b/.test(text), ids: ["role-swinburne-research", "project-medswin"] },
     { when: /\borchestrator\b/.test(text), ids: ["role-swinburne-research", "project-medswin"] },

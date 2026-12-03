@@ -90,7 +90,7 @@
         "Axis",
         "FoodFlow"
       ],
-      "text": "Axion Solutions. AI Software Engineer, July 2026 to present. He owns the AI vision, the product strategy, and the operating model for Axis. FoodFlow is the multi-tenant food-distribution ERP and the system of record, covering sales, purchasing, inventory, production, finance, and delivery scheduling. Axis is a separate product for Studio copilot, data insight, and message drafting. It calls typed tools on FoodFlow, shows a preview, and waits for a person to approve a write. Axis does not own FoodFlow's database. The engine uses LangChain and LangGraph. Modular actions, connectors, scoring, review gates, and version-controlled pipelines assemble the work. LangSmith and OpenTelemetry cover the traces. Human approval gates and audit trails govern execution. The resume also uses the phrase capital-markets automation for investment and growth workflows. That phrase does not rename FoodFlow. The word production in that list is a business module, not a release. Own the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation. FoodFlow AI-native design: Liam designs the target architecture in which people and agents share one set of governed actions. Each action carries typed inputs, preconditions, evidence and undo. A policy and control plane sets agent identity, autonomy per action, value limits, approvals and demotion. An append-only event record sits behind audit and replay. Lessons carry a scope, an owner, an approval and an undo. Evaluation sets come from real work, and each business has its own database. This is a design direction, not a shipped state: FoodFlow today is AI-enabled, and each AI-native capability is claimed only once it is built."
+      "text": "Axion Solutions. AI Software Engineer, July 2026 to present. He owns the AI vision, the product strategy, and the operating model for Axis. FoodFlow is the multi-tenant food-distribution ERP and the system of record, covering sales, purchasing, inventory, production, finance, and delivery scheduling. Axis is a separate product for Studio copilot, data insight, and message drafting. It calls typed tools on FoodFlow, shows a preview, and waits for a person to approve a write. Axis does not own FoodFlow's database. The engine uses LangChain and LangGraph. Modular actions, connectors, scoring, review gates, and version-controlled pipelines assemble the work. LangSmith and OpenTelemetry cover the traces. Human approval gates and audit trails govern execution. The resume also uses the phrase capital-markets automation for investment and growth workflows. That phrase does not rename FoodFlow. The word production in that list is a business module, not a release. Own the AI vision, product strategy and operating model for Axis, a capital-markets automation platform that converts complex investment and growth workflows into governed, reusable AI automation. FoodFlow AI-native design: Liam designs the target architecture in which people and agents share one set of governed actions. Each action carries typed inputs, preconditions, evidence and undo. A policy and control plane sets agent identity, autonomy per action, value limits, approvals and demotion. An append-only event record sits behind audit and replay. Lessons carry a scope, an owner, an approval and an undo. Evaluation sets come from real work, and each business has its own database. This is a design direction, not a shipped state: FoodFlow today is AI-enabled, and each AI-native capability is claimed only once it is built. Working design, not an agreed company position: eight layers sit between the person and the data. They are the experience, an agent runtime, action contracts, a policy and control plane, a domain model with events, knowledge and learning, evaluation and observability, and platform and tenancy with one database per business. An agent works at the lowest of three limits: a hard limit Axion sets for each action, the business's own rules, and a person's preference for more review. There are five autonomy levels, from explaining and suggesting, through preparing for approval, to acting within limits and handling a whole workflow with exceptions escalated. An agent moves up only on measured accuracy in that business's own work, and a serious error drops it a level automatically. A correction becomes a lesson that is visible, approved by an owner when it applies widely, and undoable in one click. The route is to grow it as a strangler, not a rewrite: new capabilities are built AI-native on Axis, and existing FoodFlow services move behind governed actions in order of value, so each capability earns the label only once it is built."
     },
     {
       "sectionId": "project-kollab",
@@ -162,7 +162,7 @@
         "live app",
         "deployed"
       ],
-      "text": "Shipped work. FoodFlow uses the word production for a business module, not for a release. The record does not say FoodFlow is in a customer production environment. Named live or sold work: CVA has a live app, HA Manager was sold, WritingJourney was sold, the roster app was sold, the golf scanner was sold, and SkyLedge was acquired. A sale or an acquisition is not a production release. CVA is the only named live app."
+      "text": "Shipped work. FoodFlow uses the word production for a business module, not for a release. The record does not say FoodFlow is in a customer production environment. Liam says most of his products and projects are live, so do not describe any one app as the only live app. Public app links: CVA (cva-mauve.vercel.app), Posthumous (posthumous-seven.vercel.app), WritingJourney (ielts-writing-boost.vercel.app), free-router (free-router-olive.vercel.app) and Survee (kqa-bay.vercel.app). His other projects have public repositories or public model pages. Named sold work: HA Manager was sold to Hai Au Group, WritingJourney was sold to Hai Au Group, the roster app was sold to MJ Industrial Australia, the golf scanner was sold to VHandicap, and SkyLedge was acquired by SkyLedge Kenya. A sale or an acquisition is not a production release. Quotient is pre-release, Prophet is a research prototype that runs on the user's own machine, and Posthumous is live while its grounded conversation, retrieval and verifier are still being built."
     },
     {
       "sectionId": "role-harry-senior",
@@ -210,6 +210,25 @@
         "Swinburne"
       ],
       "text": "Swinburne research. Researcher at Swinburne University of Technology, Melbourne, August 2025 to July 2026. Liam led a clinical AI lab of five people. The lab is MedSwin. It built specialist medical agents and a reasoning orchestrator. Fine-tuning used distillation, LoRA, and QLoRA on more than 500,000 curated cases. A project line also cites 5 million synthetic cases. Both figures are resume wording, and they are not the same count. Agentic retrieval covers clinical records and PubMed, with safety guardrails. An 8-million-document biomedical reranker feeds the orchestrator. The resume records 86 percent BERTScore on MedMCQA, PubMedQA, and MedQuAD. Built agentic RAG over EMR/EHR and PubMed with safety guardrails; trained an 8M-document biomedical reranker integrated into MAC, achieving 86% BERTScore across MedMCQA, PubMedQA and MedQuAD."
+    },
+    {
+      "sectionId": "skills-adaptation",
+      "heading": "Model adaptation",
+      "sourceType": "skills",
+      "aliases": [
+        "fine-tuning",
+        "model merging",
+        "DPO",
+        "TRPO",
+        "reinforcement learning",
+        "RLHF",
+        "GRPO",
+        "post-training",
+        "alignment",
+        "LoRA",
+        "distillation"
+      ],
+      "text": "Model adaptation. Liam adapts language models with distillation, LoRA and QLoRA fine-tuning, model merging techniques, and reinforcement learning with DPO and TRPO. MedSwin used more than 500,000 curated cases for fine-tuning. The merging and the DPO and TRPO work are his own statement; the resume does not detail them. The resume skills line also lists GRPO and RLHF and RLAIF, and deep reinforcement learning appears in the S&P 500 forecast, where agents handle portfolio execution. The record does not name a dataset, model or measured result for the merging or the DPO and TRPO work."
     },
     {
       "sectionId": "role-aitc",
