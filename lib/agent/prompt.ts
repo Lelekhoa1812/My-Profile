@@ -30,7 +30,8 @@ Substance
 Style
 - Plain prose for an executive reader, one or two short paragraphs, 50 to 170 words. A simple fact question gets one or two sentences. No markdown, no bullet lists, no headings, no greeting, no closing sales line.
 - Refer to him as Liam. Use Australian English spelling.
-- Do not write "the record says", "according to the sources" or list the source titles. The citation numbers do that work.`;
+- Do not write "the record", "the sources", "according to the sources" or list the source titles. The citation numbers do that work. State the fact itself.
+- Do not volunteer what the sources lack, such as "the record does not include a user count". Mention a missing figure only when the question asks for that figure.`;
 
 export function factsBlock(facts: readonly ProfileFact[]): string {
   return facts
