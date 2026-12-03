@@ -3,6 +3,7 @@
 
 import type { UIMessageChunk } from "ai";
 import { groundAnswer, stripCitations } from "../chat/citations";
+import { createPlainWriter } from "../chat/plain";
 import { postNimChat } from "../nim/fetch";
 import { NIM_MODELS } from "../nim/models";
 import type { NimPool } from "../nim/pool";
@@ -143,14 +144,18 @@ export async function runPipeline(options: {
 
   let raw = "";
   let model = "";
-  const emit = (text: string) => {
+  const out = (text: string) => {
     if (!raw && text) mark("ttft");
     raw += text;
     write({ type: "text-delta", id: "answer", delta: text });
   };
+  // Phrases that name the sources are rewritten as the text streams, so the visitor reads the fact.
+  const plain = createPlainWriter(out);
+  const emit = (text: string) => plain.push(text);
 
   if (plan.intent === "pay") {
     emit(PAY_ANSWER(email));
+    plain.flush();
   } else {
     const messages = answerMessages({ facts: record.facts, hits, history, question, standalone: plan.standalone, today: options.today ?? new Date().toISOString().slice(0, 10) });
     // Try each model in turn. A model that has not produced its first token within the
@@ -159,9 +164,13 @@ export async function runPipeline(options: {
       if (raw.trim() || signal?.aborted) break;
       const deadline = attempt < NIM_MODELS.length - 1 ? FIRST_TOKEN_MS : 20_000;
       const outcome = await streamAnswer(pool, candidate, messages, deadline, emit, signal);
+      plain.flush();
       if (outcome === "streamed") model = candidate;
     }
-    if (!raw.trim()) emit(`The assistant could not reach its model just now. Please ask again, or write to Liam at ${email}. [1]`);
+    if (!raw.trim()) {
+      emit(`The assistant could not reach its model just now. Please ask again, or write to Liam at ${email}. [1]`);
+      plain.flush();
+    }
   }
   mark("done");
   write({ type: "text-end", id: "answer" });
