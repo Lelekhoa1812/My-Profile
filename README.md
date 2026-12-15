@@ -30,7 +30,7 @@ I finished a Bachelor of Software Engineering at Swinburne University of Technol
 
 - **Clara** (Pythera). Vietnamese medical language and vision model used at 175 Hospital.
 - **MedSwin**. Models, datasets, and Spaces from the Swinburne lab.
-- **CVA**. Career application agent that drafts, critiques, and waits for approval. [Live](https://cva-mauve.vercel.app) · [GitHub](https://github.com/Lelekhoa1812/CVA)
+- **CVA**. Career application agent that drafts, critiques, and waits for approval. [Live](https://cva-pi.vercel.app) · [GitHub](https://github.com/Lelekhoa1812/CVA)
 - **WritingJourney**. IELTS, PTE, and TOEIC writing coach, sold to Hai Au Group. [Live](https://ielts-writing-boost.vercel.app)
 - **SkyLedge fleet maintenance**. OBD-II capstone. SkyLedge Kenya acquired it.
 - **Water-meter scanner**, **Passport OCR**, **Golf scorecard scanner**, and **Sall-e**. Document and vision tools with public repos.
